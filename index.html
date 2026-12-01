@@ -7,31 +7,206 @@
 <style>
     body {
         background-color: #121212; color: #ffffff; font-family: Arial, sans-serif;
-        text-align: center; padding: 30px;
+        text-align: center;
     }
-    .logo{ 
-        max-width: 300px; margin-bottom: 20px;
+    /* 2-inch top banner */
+    .top-banner {
+        height: 96px;
+        background-color: #1f1f1f;
+        border-bottom: 2px solid #333333;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 30px;
     }
-    .gallery img {
-        width: 90%; max-width: 600px; border-radius: 10px; margin: 15px 0; display: block;
-        margin-left: auto; margin-right: auto;
+    .top-banner h1 {
+        margin: 0;
+        font-size: 28px
     }
-</style>
-</head>
-<body>
-    <img src="LYCAN.png" alt="Lycan Stables Logo" class="logo">
+    .top-banner .logo {
+        height: 75px;
+        width: auto;
+    }
+    .content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+    .intro {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    /*Side-byside layout: image on left, Details Centered on right*/
+    .horse-card {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        background-color: #1a1a;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+    .horse-card img {
+        width: 55%;
+        max-width: 450px;
+        border-radius: 10px;
+        display: block;
+    }
+    .horse-info {
+        text-align: left;
+        flex: 1;
+    }
+    .horse-info h2 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-size: 24px;
+    }
+    .horse-info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        line-height: 1.8;
+        font-size: 16px;
+    }
+    .extra-design img {
+        width: 90%;
+        max-width: 600px;
+        border-radius: 10px;
+    }
+    /* Stacks Neatly on small phone screens*/
+    @media (max-width: 650px) {
+        .horse-card {
+            flex-direction: column;
+        }
+        .horse-card img {
+            width: 100%;
+        }
+        .horse-info {
+            width: 100%;
+        }
+    }
+    </style>
+    </head>
+    <body>
+    <!-- Top Banner with Title on Left & Logo on Right -->
+     <header class="top-banner">
+        <h1>Lycan Stables</h1>
+        <img src="LYCAN.png" alt="Lycan Stables Logo" class="logo">
+     </header>
+
+     <!-- Main Page Content -->
+    
+    
     <h1>Lycan Stables</h1>
     <p>Welcome to Lycan Stables, where we specialize in the care and training of majestic horses. Explore our gallery below to see our beautiful stables and the horses we nurture.</p>
-    <div class="gallery">
+    <!-- Banshee -->
+    <div class="horse-card">
         <img src="20261201_090732.jpg" alt="Banshee">
+        <div class="horse-info">
+            <h2>Banshee</h2>
+            <ul>
+                <li><strong>Breed:</strong> Murgese</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Mare</li>
+            </ul>
+        </div>
+    <div>
+    <!-- Diego -->
+    <div class="horse-card">
         <img src="20261201_090738.jpg" alt="Diego">
+        <div class="horse-info">
+            <h2>Diego</h2>
+            <ul>
+                <li><strong>Breed:</strong> Kladruber</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Stallion</li>
+            </ul>
+        </div>
+    <div>
+    <!-- Cherry -->
+     <div class="horse-card">
         <img src="20261201_090745.jpg" alt="Cherry">
+        <div class="horse-info">
+            <h2>Cherry</h2>
+            <ul>
+                <li><strong>Breed:</strong> Ardennes</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Mare</li>
+            </ul>
+        </div>
+     </div>
+    <!-- Pizza -->  
+    <div class="horse-card">
         <img src="20261201_090753.jpg" alt="Pizza">
+        <div class="horse-info">
+            <h2>Pizza</h2>
+            <ul>
+                <li><strong>Breed:</strong> Lipizzaner</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Stallion</li>
+            </ul>
+        </div>
+     </div>
+    <!-- Shimmer -->
+    <div class="horse-card">
         <img src="20261201_090801.jpg" alt="Shimmer">
+        <div class="horse-info">
+            <h2>Shimmer</h2>
+            <ul>
+                <li><strong>Breed:</strong> Breton</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Mare</li>
+            </ul>
+        </div>
+     </div>
+    <!-- Spot -->
+    <div class="horse-card">
         <img src="20261201_090807.jpg" alt="Spot">
+        <div class="horse-info">
+            <h2>Spot</h2>
+            <ul>
+                <li><strong>Breed:</strong> Appaloosa</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Stallion</li>
+            </ul>
+        </div>
+     </div>
+    <!-- Boo -->
+     <div class="horse-card">
         <img src="20261201_091340.jpg" alt="Boo">
+        <div class="horse-info">
+            <h2>Boo</h2>
+            <ul>
+                <li><strong>Breed:</strong> Nokota</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Stallion</li>
+            </ul>
+        </div>
+     </div>
+    <!-- Casper -->
+     <div class="horse-card">
         <img src="20261201_091345.jpg" alt="Casper">
-        <img src="Untitled design.png" alt="Unknown">
-    </div>  
-</body>
+        <div class="horse-info">
+            <h2>Casper</h2>
+            <ul>
+                <li><strong>Breed:</strong> Nokota</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Mare</li>
+            </ul>
+        </div>
+     </div>
+    <!-- Unknown Horse/No Image-->
+     <div class="horse-card">
+        <img src="Untitled design.png" alt="Photo coming soon">
+        <div class="horse-info">
+            <h2>Ghost</h2>
+            <ul>
+                <li><strong>Breed:</strong> Ardennes</li>
+                <li><strong>Brand:</strong> {LS}</li>
+                <li><strong>Gender:</strong> Stallion</li>
+            </ul>
+        </div>
+     </div>
+    </main>
+ </body>
 </html>
