@@ -182,7 +182,7 @@
     <h1>Lycan Stables</h1>
     <p>Welcome to Lycan Stables, where we specialize in the care and training of majestic horses. Explore our gallery below to see our beautiful stables and the horses we nurture.</p>
     <!-- Banshee -->
-    <div class="horse-card">
+    <div class="horse-card" data-name="Banshee" data-breed="Murgese" data-gender="Mare">
         <img src="20261201_090732.jpg" alt="Banshee">
         <div class="horse-info">
             <h2>Banshee</h2>
@@ -195,7 +195,7 @@
     </div>
 
     <!-- Diego -->
-    <div class="horse-card">
+    <div class="horse-card" data-name="Diego" data-breed="Kladruber" data-gender="Stallion">
         <img src="20261201_090738.jpg" alt="Diego">
         <div class="horse-info">
             <h2>Diego</h2>
@@ -207,7 +207,7 @@
         </div>
     </div>
     <!-- Cherry -->
-    <div class="horse-card">
+    <div class="horse-card" data-name="Cherry" data-breed="Ardennes", data-gender="Mare">
         <img src="20261201_090745.jpg" alt="Cherry">
         <div class="horse-info">
             <h2>Cherry</h2>
@@ -219,7 +219,7 @@
         </div>
     </div>
     <!-- Pizza -->  
-    <div class="horse-card">
+    <div class="horse-card" data-name="Pizza" data-breed="Lipizzaner" data-gender="Stallion">
         <img src="20261201_090753.jpg" alt="Pizza">
         <div class="horse-info">
             <h2>Pizza</h2>
@@ -231,7 +231,7 @@
         </div>
     </div>
     <!-- Shimmer -->
-    <div class="horse-card">
+    <div class="horse-card" data-name="Shimmer" data-breed="Breton" data-gender="Mare">
         <img src="20261201_090801.jpg" alt="Shimmer">
         <div class="horse-info">
             <h2>Shimmer</h2>
@@ -243,7 +243,7 @@
         </div>
     </div>
     <!-- Spot -->
-    <div class="horse-card">
+    <div class="horse-card" data-name="Spot" data-breed="Appaloosa" data-gender="Stallion">
         <img src="20261201_090807.jpg" alt="Spot">
         <div class="horse-info">
             <h2>Spot</h2>
@@ -255,7 +255,7 @@
         </div>
     </div>
     <!-- Boo -->
-    <div class="horse-card">
+    <div class="horse-card" data-name="Boo" data-breed="Nokota" data-gender="Stallion">
         <img src="20261201_091340.jpg" alt="Boo">
         <div class="horse-info">
             <h2>Boo</h2>
@@ -267,7 +267,7 @@
         </div>
     </div>
     <!-- Casper -->
-    <div class="horse-card">
+    <div class="horse-card" data-name="Casper" data-breed="Nokota" data-gender="Mare">
         <img src="20261201_091345.jpg" alt="Casper">
         <div class="horse-info">
             <h2>Casper</h2>
@@ -278,8 +278,8 @@
             </ul>
         </div>
     </div>
-    <!-- Unknown Horse/No Image-->
-    <div class="horse-card">
+    <!-- Ghost -->
+    <div class="horse-card" data-name="Ghost" data-breed="Ardennes" data-gender="Stallion">
         <img src="Untitled design.png" alt="Photo coming soon">
         <div class="horse-info">
             <h2>Ghost</h2>
@@ -294,12 +294,12 @@
 </main>
 <!-- Live Search & Filter Script -->
  <script>
-    const searchInput = document.getElementById(searchInput);
-    const genderFilter = document.getElementById(genderFilter);
-    const breedFilter = document.getElementById(breedFilter);
-    const resetBtn = document.getElementById(resetBtn);
+    const searchInput = document.getElementById('searchInput');
+    const genderFilter = document.getElementById('genderFilter');
+    const breedFilter = document.getElementById('breedFilter');
+    const resetBtn = document.getElementById('resetBtn');
     const cards = document.querySelectorAll('.horse-card');
-    const noResults = document.getElementById(noResults);
+    const noResults = document.getElementById('noResults');
 
     function filterHorses() {
         const searchText = searchInput.value.toLowerCase();
@@ -308,9 +308,9 @@
         let visibleCount = 0;
 
         cards.forEach(card => {
-            const name = card.dataset.name.toLowerCase();
-            const gender = card.dataet.gender;
-            const breed = card.dataset.breed;
+            const name = (card.dataset.name || '').toLowerCase();
+            const gender = card.dataet.gender || '';
+            const breed = card.dataset.breed || '';
 
             const matchesName = name.includes(searchText);
             const matchesGender = (selectedGender === 'all' || gender === selectedGender);
