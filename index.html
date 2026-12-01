@@ -318,10 +318,10 @@
             const matchesBreed = (selectedBreed === 'all' || breed === selectedBreed);
 
             if (matchesName && matchesGender && matchesBreed) {
-                card.style.display = 'flex';
+                card.style.setProperty('display', 'flex', 'important');
                 visibleCount++;
             } else {
-                card.style.display = 'none';
+                card.style.setProperty('display', 'none', 'important');
             }
         });
 
