@@ -22,27 +22,25 @@
         gap: 18px;
         padding: 0 30px;
     }
-    .top-banner h1 {
-        margin: 0;
-        font-family: Brush Script MT, Segoe Script, cursive;
-        font-size: 40px;
-        font-weight: normal;
-        letter-spacing: 2px;
-        animation: textcolorShift 8s infinite alternate ease-in-out;
-        @keyframes colorShift {
-        0% { background-color: #780000; }
-        20% { background-color: #9b2226; }
-        40% { background-color: #5a189a; }
-        60% { background-color: #1d3557; }
-        80% { background-color: #005f73; }
-        100% { background-color: #2b2d42; }
-        }
-    }
-
     .top-banner .logo {
         height: 75px;
         width: auto;
+        border-radius: 8px;
     }
+    .top-banner h1 {
+        margin: 0;
+        font-family: Brush Script MT, Segoe Script, cursive;
+        font-size: 46px;
+        font-weight: normal;
+        color: #780000;
+        animation: textColorShift 8s infinite alternate ease-in-out;
+    }
+@keyframes colorShift {
+        0% { background-color: #780000; }
+        50% { background-color: #9b2226; }
+        100% { background-color: #1d3557; }
+        }
+
     /* Fits Cards Side-by-side and wraps neatly*/
     .content {
         display: grid;
