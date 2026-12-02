@@ -268,10 +268,11 @@
             text-align: center;
         }
     }
-    .modal-box {
+    .modal-right {
         flex: 1;
+        display: flex;
         flex-direction: column;
-        text-align: center;
+        justify-content: space-between;
     }
     /* 2 Gen Pedigree */
     .pedigree-section {
@@ -697,7 +698,7 @@
 </div>
 <!-- Horse Modal popup -->
     <div id="profileModal" class="modal-overlay">
-        <div class="modal-box">
+        <div class="modal-right">
             <button type="button" class="close-btn" id="closeModal">&times;</button>
             <div class="modal-left">
             <img id="modalImg" src="" alt="Horse Photo">
