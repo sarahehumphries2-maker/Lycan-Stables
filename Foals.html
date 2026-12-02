@@ -73,7 +73,7 @@
         transition: translateY(-4px);
         border-color: #4895ef;
     }
-    
+
      /* Fits Cards Side-by-side and wraps neatly*/
     .content {
         display: grid;
@@ -392,6 +392,130 @@
         return Array.from(cards).find(
             c => (c.dataset.name || '').toLowerCase() === name.toLowerCase()
         );
+    }
+    function formatHorseNode(name) {
+        if (!name || name.toLowerCase() === 'unknown') {
+            return '<span>Unknown</span>';
+        }
+        const match = findCardByName(name);
+        if (match) {
+            return `<span class="pedigree-link" onclick="openHorseByName('${match.dataset.name}')">${match.dataset.name}</span>`;
+        } 
+        return `<span>${name}</span>`;
+    }
+
+    function openHorseModal(card, isFromParentClick = false) {
+        if(!isFromParentClick) previousHorse = null;
+
+        const img = card.querySelector('img');
+        modalImg.src = img.src;
+        modalImg.alt = card.dataset.name || '';
+        modalName.textContent = card.dataset.name || '';
+
+        const sireName = card.dataset.sire || 'Unknown';
+        const damName = card.dataset.dam || 'Unknown';
+
+        const sireCard = findCardByName(sireName);
+        const damCard = findCardByName(damName);
+
+        const sireSire = (sireCard && sireCard.dataset.sire) || card.dataset.ss || 'Unknown';
+        const sireDam = (sireCard && sireCard.dataset.dam) || card.dataset.sd || 'Unknown';
+        const damSire = (damCard && damCard.dataset.sire) || card.dataset.ds || 'Unknown';
+        const damDam = (damCard && damCard.dataset.dam) || card.dataset.dd || 'Unknown';
+        
+        modalStats.innerHTML = `
+            <li><strong>Availability:</strong> ${card.dataset.availability || '❌'}</li>
+            <li><strong>Breed:</strong> ${card.dataset.breed || 'N/A'}</li>
+            <li><strong>Brand:</strong> ${card.dataset.brand || '{LS}'}</li>
+            <li><strong>Gender:</strong> ${card.dataset.gender || 'TBD'}</li>
+            <li><strong>Origin:</strong> ${card.dataset.origin || 'TBD'}</li>
+            <li><strong>Sire:</strong> ${card.dataset.sire || 'Unknown'}</li>
+            <li><strong>Dam:</strong> ${card.dataset.dam || 'Unknown'}</li>
+            <li><strong>Personality:</strong> ${card.dataset.personality || 'TBD'}</li>
+            <li><strong>Height:</strong> ${card.dataset.height || 'TBD'}</li>
+            <li><strong>Bonding Level:</strong> ${card.dataset.bonding || 'N/A'}</li>
+            <li><strong>Handling Level:</strong> ${card.dataset.handling || 'N/A'}</li>
+            <li><strong>Speed:</strong> ${card.dataset.speed || 'N/A'}</li>
+            <li><strong>Acceleration:</strong> ${card.dataset.acceleration || 'TBD'}</li>
+            <li><strong>Price:</strong> ${card.dataset.price || 'TBD'}</li>
+        `;
+
+        // Builds the 2-Gen Pedigree Bracket (parents -> gransparents)
+
+        modalPedigree.innerHTML = `
+        <h3>2-Generation Pedigree</h3>
+        <div class="pedigree-grid">
+            <div class="pedigree-col">
+                <div class="pedigree-node">
+                    <span class="pedigree-label">Sire</span>
+                    ${formatHorseNode(sireName)}
+                </div>
+                <div class="pedigree-node dam">
+                    <span class="pedigree-label">Dam</span>
+                    ${formatHorseNode(damName)}
+                </div>
+            </div>
+            <div class="pedigree-col">
+                <div class="pedigree-node">
+                    <span class="pedigree-label">Sire's Sire</span>
+                    ${formatHorseNode(sireSire)}
+                </div>
+                <div class="pedigree-node dam">
+                    <span class="pedigree-label">Sire's Dam</span>
+                    ${formatHorseNode(sireDam)}
+                </div>
+                <div class="pedigree-node">
+                    <span class="pedigree-label">Dam's Sire</span>
+                    ${formatHorseNode(damSire)}
+                </div>
+                <div class="pedigree-node dam">
+                    <span class="pedigree-label">Dam's Dam</span>
+                    ${formatHorseNode(damDam)}
+                </div>
+            </div>
+        </div>
+    `;
+    const inquireBtn = document.getElementById('modelInquireBtn');
+    if (inquireBtn) {
+        inquireBtn.href = `Ordering Info and Processes.html?horse=${encodeURIComponent(card.dataset.name || '')}`;
+    }
+
+    profileModal.style.display = 'flex';
+    }
+    
+    function openHorseByName(name, isBack = false) {
+        if (!isBack) {
+            previousHorse = modalName.textContent;
+        }
+
+        const targetCard = findCardByName(name);
+        if (targetCard) {
+            openHorseModal(targetCard, !isBack);
+        }
+    }
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => openHorseModal(card));
+    });
+
+    closeModal.addEventListener('click', () => {
+        profileModal.style.display = 'none';
+    });
+    profileModal.addEventListener('click', (e) => {
+        if (e.target === profileModal) {
+            profileModal.style.display = 'none';
+        }
+    });
+    function jumpToArchive(statusSymbol) {
+        const archive = document.getElementById('stableArchive');
+        if (archive) {
+            archive.open = true;
+            archive.scrollIntoView({ behavior: 'smooth' });
+        }
+        if(statusFilter && statusSymbol) {
+            statusFilter.value = statusSymbol;
+            filterHorses();
+        }
     }
 </script>
 </body>
