@@ -198,6 +198,7 @@
         background: none;
         color: #ffffff;
         cursor: pointer;
+        z-index: 10;
     }
     .close-btn:hover {
         color: #780000;
@@ -446,7 +447,10 @@
         });
     });
 
-    closeModal.addEventListener('click', () => (e) => {
+    closeModal.addEventListener('click', () => {
+        profileModal.style.display = 'none';
+    });
+    profileModal.addEventListener('click', (e) => {
         if (e.target === profileModal) {
             profileModal.style.display = 'none';
         }
