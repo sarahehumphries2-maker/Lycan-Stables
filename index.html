@@ -426,7 +426,7 @@
             modalImg.alt = card.dataset.name || '';
             modalName.textContent = card.dataset.name || '';
 
-            modalStats.innerHTML = `
+        modalStats.innerHTML = `
             <li><strong>Breed:</strong> ${card.dataset.breed || 'N/A'}</li>
             <li><strong>Brand:</strong> ${card.dataset.brand || '{LS}'}</li>
             <li><strong>Gender:</strong> ${card.dataset.gender || 'TBD'}</li>
@@ -440,8 +440,16 @@
             <li><strong>Speed:</strong> ${card.dataset.speed || 'N/A'}</li>
             <li><strong>Acceleration:</strong> ${card.dataset.acceleration || 'TBD'}</li>
             <li><strong>Price:</strong> ${card.dataset.price || 'TBD'}</li>
-            `;
+        `;
+
+            profileModal.style.display = 'flex';
         });
+    });
+
+    closeModal.addEventListener('click', () => (e) => {
+        if (e.target === profileModal) {
+            profileModal.style.display = 'none';
+        }
     });
  </script>
 </body>
