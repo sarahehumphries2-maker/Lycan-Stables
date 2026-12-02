@@ -922,6 +922,13 @@
             filterHorses();
         }
     }
+    const urlParams = new URLSearchParams(windo.location.search);
+    const linkedHorse = urlParams.get('horse');
+    if (linkedHorse) {
+        const archive = document.getElementById('stabledArchive');
+        if (archive) archive.open = true;
+        openHorseByName(linkedHorse);
+    }
  </script>
 </body>
 </html>
