@@ -925,7 +925,7 @@
     const urlParams = new URLSearchParams(window.location.search);
     const linkedHorse = urlParams.get('horse');
     if (linkedHorse) {
-        const archive = document.getElementById('stabledArchive');
+        const archive = document.getElementById('stableArchive');
         if (archive) {
             archive.open = true; 
             archive.scrollIntoView({ behavior: 'smooth'});
