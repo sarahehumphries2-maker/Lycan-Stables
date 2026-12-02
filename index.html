@@ -147,6 +147,67 @@
             width: 100%;
         }
     }
+    /* Clickable Horse Cards */
+    .horse-card {
+        cursor: pointer;
+        transition: translateY(-4px);
+        border-color: #4895ef;
+    }
+
+    /* Dark Backdrop */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        box-sizing: border-box;
+        z-index: 1000;
+    }
+    /* Pop-up profile Box*/
+    .modal-box {
+        background-color: #1f1f1f;
+        border: 2px solid #9b2226;
+        border-radius: 14px;
+        max-width: 600px;
+        width: 100%;
+        padding: 25px;
+        position: relative;
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        color: #ffffff;
+    }
+    .modal-box img {
+        width: 220px;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+    .close-btn {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 28px;
+        background: none;
+        color: #ffffff;
+        cursor: pointer
+    }
+    .close-btn:hover {
+        color: #780000;
+    }
+    @media (max-width: 600px) {
+        .modal-box {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
     </style>
     </head>
     <body>
@@ -196,7 +257,7 @@
     </div>
 
     <!-- Diego -->
-    <div class="horse-card" data-name="Diego" data-breed="Kladruber" data-gender="Stallion">
+    <div class="horse-card" data-name="Diego" data-breed="Kladruber" data-gender="Stallion" data-origin="Wild Caught" data-personality="Attached" data-height="16.2 hh" data-bonding="4/4" data-handling="Elite" data-speed="5/7" data-acceleration="5/7" data-sire="Unknown" data-dam="Unknown" data-price="NOT FOR SALE">
         <img src="20261201_090738.jpg" alt="Diego">
         <div class="horse-info">
             <h2>Diego</h2>
@@ -293,6 +354,19 @@
     </div>
     <p id="noResults">No Horses Available Sorry</p>
 </main>
+
+<!-- Horse Modal popup -->
+    <div id="profileModal" class="modal-overlay">
+        <div class="modal-box">
+            <button type="button" class="close-btn" id="closeModal">&times;</button>
+            <img id="modalImg" src="" alt="Horse Photo">
+            <div class="horse-info">
+                <h2 id="modalName"></h2>
+                <ul id="modalStats"></ul>
+            </div>
+        </div>
+    </div>
+
 <!-- Live Search & Filter Script -->
  <script>
     const searchInput = document.getElementById('searchInput');
@@ -337,6 +411,37 @@
         genderFilter.value = 'all';
         breedFilter.value = 'all';
         filterHorses();
+    });
+
+    const profileModal = document.getElementById('profileModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalImg = document.getElementById ('modalImg');
+    const modalName = document.getElementById ('modalName');
+    const modalStats = document.getElementById ('modalStats');
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const img = card.querySelector('img');
+            modalImg.src = img.src;
+            modalImg.alt = card.dataset.name || '';
+            modalName.textContent = card.dataset.name || '';
+
+            modalStats.innerHTML = `
+            <li><strong>Breed:</strong> ${card.dataset.breed || 'N/A'}</li>
+            <li><strong>Brand:</strong> ${card.dataset.brand || '{LS}'}</li>
+            <li><strong>Gender:</strong> ${card.dataset.gender || 'TBD'}</li>
+            <li><strong>Origin:</strong> ${card.dataset.origin || 'TBD'}</li>
+            <li><strong>Sire:</strong> ${card.dataset.sire || 'Unknown'}</li>
+            <li><strong>Dam:</strong> ${card.dataset.dam || 'Unknown'}</li>
+            <li><strong>Personality:</strong> ${card.dataset.personality || 'TBD'}</li>
+            <li><strong>Height:</strong> ${card.dataset.height || 'TBD'}</li>
+            <li><strong>Bonding Level:</strong> ${card.dataset.bonding || 'N/A'}</li>
+            <li><strong>Handling Level:</strong> ${card.dataset.handling || 'N/A'}</li>
+            <li><strong>Speed:</strong> ${card.dataset.speed || 'N/A'}</li>
+            <li><strong>Acceleration:</strong> ${card.dataset.acceleration || 'TBD'}</li>
+            <li><strong>Price:</strong> ${card.dataset.price || 'TBD'}</li>
+            `;
+        });
     });
  </script>
 </body>
