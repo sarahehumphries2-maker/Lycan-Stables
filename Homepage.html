@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lycan Stables</title>
+<style>
+    body { 
+        background-color: #121212;
+        color: #ffffff; 
+        font-family: Arial, sans-serif;
+        margin: 0;
+    }
+    /* 2-inch top banner */
+    .top-banner {
+        min-height: 96px;
+        height: auto;
+        background-color: #1f1f1f;
+        border-bottom: 2px solid #780000;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 18px;
+        padding: 10px 30px;
+    }
+
+    .nav-links {
+        margin-left: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px 20px;
+        max-width: 720px;
+    }
+
+    .nav-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .nav-links a:hover, 
+    .nav-links a.active {
+        color: #4895ef
+    }
+
+    .top-banner .logo {
+        height: 75px;
+        width: auto;
+        border-radius: 8px;
+    }
+    .top-banner h1 {
+        margin: 0;
+        font-family: Brush Script MT, Segoe Script, cursive;
+        font-size: 46px;
+        font-weight: normal;
+        animation: textColorShift 12s infinite alternate ease-in-out;
+    }
+@keyframes textColorShift {
+        0% { color: #780000; }
+        20% { color: red; }
+        40% { color: #c77dff; }
+        60% { color: #4895ef }
+        80% { color: #00b4d8 }
+        100% { color: #72efdd }
+        }
+        
