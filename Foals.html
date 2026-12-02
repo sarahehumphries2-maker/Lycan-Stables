@@ -506,17 +506,6 @@
             profileModal.style.display = 'none';
         }
     });
-    function jumpToArchive(statusSymbol) {
-        const archive = document.getElementById('stableArchive');
-        if (archive) {
-            archive.open = true;
-            archive.scrollIntoView({ behavior: 'smooth' });
-        }
-        if(statusFilter && statusSymbol) {
-            statusFilter.value = statusSymbol;
-            filterHorses();
-        }
-    }
 </script>
 </body>
 </html>
