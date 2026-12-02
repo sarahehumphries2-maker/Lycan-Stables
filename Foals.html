@@ -401,7 +401,7 @@
         if (match) {
             return `<span class="pedigree-link" onclick="openHorseByName('${match.dataset.name}')">${match.dataset.name}</span>`;
         } 
-        return `<span>${name}</span>`;
+        return `<a class="pedigree-link" href="index.html?horse=${encodeURIComponent(name)}">${name}</a>`;
     }
 
     function openHorseModal(card, isFromParentClick = false) {
@@ -502,6 +502,13 @@
             profileModal.style.display = 'none';
         }
     });
+    const urlParams = new URLSearchParams(windo.location.search);
+    const linkedHorse = urlParams.get('horse');
+    if (linkedHorse) {
+        const archive = document.getElementById('stabledArchive');
+        if (archive) archive.open = true;
+        openHorseByName(linkedHorse);
+    }
 </script>
 </body>
 </html>
