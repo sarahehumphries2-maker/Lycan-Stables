@@ -215,6 +215,73 @@
             text-align: center;
         }
     }
+    .modal-box {
+        max-width: 720px;
+        flex-wrap: wrap;
+    }
+    /* 2 Gen Pedigree */
+    .pedigree-section {
+        width: 100%;
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid #333333;
+    }
+
+    .pedigree-section h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+        color: #780000;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .pedigree-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .pedigree-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .pedigree-node {
+        background-color: #121212;
+        border: 1px solid transparent;
+        border-left: 3px solid #4895ef;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .pedigree-node.dam {
+        border-left-color: #780000;
+    }
+
+    .pedigree-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: #999999;
+        margin-bottom: 2px;
+    }
+
+    .pedigree-link {
+        color: #4cc9f0;
+        text-decoration: underline;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .pedigree-link:hover {
+        color: #ff4d6d;
+    }
     </style>
     </head>
     <body>
@@ -371,6 +438,8 @@
                 <h2 id="modalName"></h2>
                 <ul id="modalStats"></ul>
             </div>
+            <!-- 2- Gen Mini Pedigree Bracket -->
+             <div id="modalPedigree" class="pedigree-section"></div>
         </div>
     </div>
 
@@ -426,13 +495,46 @@
     const modalName = document.getElementById ('modalName');
     const modalStats = document.getElementById ('modalStats');
 
-    cards.forEach(card => {
-        card.addEventListener('click', () => {
-            const img = card.querySelector('img');
-            modalImg.src = img.src;
-            modalImg.alt = card.dataset.name || '';
-            modalName.textContent = card.dataset.name || '';
+    const modalPedigree = document.getElementById('modalPedigree');
+    let previousHorse = null;
 
+    function findCardByName(name) {
+        if(!name || name.toLowerCase() === 'unknown') return null;
+        return Array.from(cards).find(
+            c => (c.dataset.name || '').toLowerCase() === name.toLowerCase()
+        );
+    }
+
+    function formatHorseNode(name) {
+        if (!name || name.toLowerCase() === 'unknown') {
+            return '<span>Unknown</span>';
+        }
+        const match = findCardByName(name);
+        if (match) {
+            return `<span class="pedigree-link" onclick="openHorseByName('${match.dataset.name}')">${match.dataset.name}</span>`;
+        } 
+        return `<span>${name}</span>`;
+    }
+
+    function openHorseModal(card, isFromParentClick = false) {
+        if(!isFromParentClick) previousHorse = null;
+
+        const img = card.querySelector('img');
+        modalImg.src = img.src;
+        modalImg.alt = card.dataset.name || '';
+        modalName.textContent = card.dataset.name || '';
+
+        const sireName = card.dataset.sire || 'Unknown';
+        const damName = card.dataset.dam || 'Unknown';
+
+        const sireCard = findCardByName(sireName);
+        const damCard = findCardByName(damName);
+
+        const sireSire = (sireCard && sireCard.dataset.sire) || card.dataset.ss || 'Unknown';
+        const sireDam = (sireCard && sireCard.dataset.dam) || card.dataset.sd || 'Unknown';
+        const damSire = (damCard && damCard.dataset.sire) || card.dataset.ds || 'Unknown';
+        const damDam = (damCard && damCard.dataset.dam) || card.dataset.dd || 'Unknown';
+        
         modalStats.innerHTML = `
             <li><strong>Breed:</strong> ${card.dataset.breed || 'N/A'}</li>
             <li><strong>Brand:</strong> ${card.dataset.brand || '{LS}'}</li>
@@ -449,8 +551,58 @@
             <li><strong>Price:</strong> ${card.dataset.price || 'TBD'}</li>
         `;
 
-            profileModal.style.display = 'flex';
-        });
+        // Builds the 2-Gen Pedigree Bracket (parents -> gransparents)
+
+        modalPedigree.innerHTML = `
+        <h3>2-Generation Pedigree</h3>
+        <div class="pedigree-grid">
+            <div class="pedigree-col">
+                <div class="pedigree-node">
+                    <span class="pedigree-label">Sire</span>
+                    ${formatHorseNode(sireName)}
+                </div>
+                <div class="pedigree-node dam">
+                    <span class="pedigree-label">Dam<</span>
+                    ${formatHorseNode(damName)}
+                </div>
+            </div>
+            <div class="pedigree-col">
+                <div class="pedigree-node">
+                    <span class="pedigree-label">Sire's Sire</span>
+                    ${formatHorseNode(sireSire)}
+                </div>
+                <div class="pedigree-node dam">
+                    <span class="pedigree-label">Sire's Dam</span>
+                    ${formatHorseNode(sireDam)}
+                </div>
+                <div class="pedigree-node">
+                    <span class="pedigree-label">Dam's Sire</span>
+                    ${formatHorseNode(damSire)}
+                </div>
+                <div class="pedigree-node dam">
+                    <span class="pedigree-label">Dam's Dam</span>
+                    ${formatHorseNode(damDam)}
+                </div>
+            </div>
+        </div>
+    `;
+
+    profileModal.style.display = 'flex';
+    }
+    
+    function openHorseByName(name, isBack = false) {
+        if (!isBack) {
+            previousHorse = modalName.textContent;
+        }
+
+        const targetCard = findCardByName(name);
+        if (targetCard) {
+            openHorseModal(targetCard, !isBack);
+        }
+    }
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => openHorseModal(card));
     });
 
     closeModal.addEventListener('click', () => {
