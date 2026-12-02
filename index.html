@@ -13,15 +13,39 @@
     }
     /* 2-inch top banner */
     .top-banner {
-        height: 96px;
+        min-height: 96px;
+        height: auto;
         background-color: #1f1f1f;
         border-bottom: 2px solid #780000;
         display: flex;
         justify-content: flex-start;
         align-items: center;
         gap: 18px;
-        padding: 0 30px;
+        padding: 10px 30px;
     }
+
+    .nav-links {
+        margin-left: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px 20px;
+        max-width: 720px;
+    }
+
+    .nav-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .nav-links a:hover, 
+    .nav-links a.active {
+        color: #4895ef
+    }
+
     .top-banner .logo {
         height: 75px;
         width: auto;
@@ -85,11 +109,32 @@
         margin: 0 auto;
         padding: 25px 20px;
     }
-    .intro {
-        grid-column: 1 / -1; /* Makes intro span full width across top*/
+
+    /* Full-Width Catalogue Title + Intro Under Search Bar*/
+    .catalogue-header {
+        grid-column: 1 / -1;
         text-align: center;
-        margin-bottom: 5px;
+        background-color: #1a1a1a;
+        border: 1px solid #333333;
+        border-left: 4px solid #9b2226;
+        border-radius: 10px;
+        padding: 18px 25px;
+        margin-bottom: 10px;
     }
+    .catalogue-header h2 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        color: #ff4d6d;
+        letter-spacing: 1px;
+    }
+    .catalogue-header p {
+        margin: 0 auto;
+        max-width: 850px;
+        color:#dddddd;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+    
     /*Side-byside layout: image on left, Details Centered on right*/
     .horse-card {
         display: flex;
@@ -309,6 +354,15 @@
      <header class="top-banner">
         <img src="LYCAN.png" alt="Lycan Stables Logo" class="logo">
         <h1>Lycan Stables</h1>
+
+        <nav class="nav-links">
+            <a href="Homepage.html">Home</a>
+            <a href="index.html" class="active">Stable Catalogue</a>
+            <a href="Horses For Sale.html">Horses for Sale</a>
+            <a href="Foals.html">Foals</a>
+            <a href="Breeds&Disaplines.html">Breeds &amp; Disaplines</a>
+            <a href="Ordering Info and Processes.html">Order Details &amp; Processes</a>
+        </nav>
      </header>
 
      <!-- Search & Filter Bar -->
@@ -335,8 +389,10 @@
         
      <!-- Main Page Content -->
 <main class="content">
-    <p>Welcome to Lycan Stables, where we specialize in the care and training of majestic horses. Explore our gallery below to see our beautiful stables and the horses we nurture.</p>
-    
+    <div class="catalogue-header">
+        <h2>Stable Catalogue</h2>
+        <p>Welcome to Lycan Stables, where we specialize in the care and training of majestic horses. Explore our gallery below to see our beautiful stables and the horses we nurture.</p>
+    </div>
     <!-- Banshee -->
     <div class="horse-card" data-name="Banshee" data-breed="Murgese" data-gender="Mare">
         <img src="20261201_090732.jpg" alt="Banshee">
