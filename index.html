@@ -384,6 +384,14 @@
             <option value="Murgese">Murgese</option>
             <option value="Nokota">Nokota</option>
         </select>
+
+        <select id="statusFilter">
+            <option value="all">Any Availability</option>
+            <option value="✅">✅ Available</option>
+            <option value="❌">❌ Not Available</option>
+            <option value="💸">💸 Sold</option>
+            <option value="⌛">⌛ Reserved/Awaiting Pickup</option>
+        </select>
         <button type="button" id="resetBtn">Reset</button>
       </section>
         
@@ -394,7 +402,7 @@
         <p>Welcome to Lycan Stables, where we specialize in the care and training of majestic horses. Explore our gallery below to see our beautiful stables and the horses we nurture.</p>
     </div>
     <!-- Banshee -->
-    <div class="horse-card" data-name="Banshee" data-breed="Murgese" data-gender="Mare">
+    <div class="horse-card" data-name="Banshee" data-breed="Murgese" data-gender="Mare" data-availability="❌">
         <img src="20261201_090732.jpg" alt="Banshee">
         <div class="horse-info">
             <h2>Banshee</h2>
@@ -526,6 +534,7 @@
     const searchInput = document.getElementById('searchInput');
     const genderFilter = document.getElementById('genderFilter');
     const breedFilter = document.getElementById('breedFilter');
+    const statusFilter = document.getElementById('statusFilter');
     const resetBtn = document.getElementById('resetBtn');
     const cards = document.querySelectorAll('.horse-card');
     const noResults = document.getElementById('noResults');
@@ -533,6 +542,7 @@
     function filterHorses() {
         const searchText = searchInput.value.toLowerCase();
         const selectedGender = genderFilter.value;
+        const selectedStatus = statusFilter.value;
         const selectedBreed = breedFilter.value;
         let visibleCount = 0;
 
@@ -540,12 +550,14 @@
             const name = (card.dataset.name || '').toLowerCase();
             const gender = card.dataset.gender || '';
             const breed = card.dataset.breed || '';
-
+            const availability = card.dataset.availability || '❌';
+            
             const matchesName = name.includes(searchText);
             const matchesGender = (selectedGender === 'all' || gender === selectedGender);
             const matchesBreed = (selectedBreed === 'all' || breed === selectedBreed);
+            const matchesStatus = (selectedStatus === 'all' || availability === selectedStatus)
 
-            if (matchesName && matchesGender && matchesBreed) {
+            if (matchesName && matchesGender && matchesBreed && matchesStatus) {
                 card.style.setProperty('display', 'flex', 'important');
                 visibleCount++;
             } else {
@@ -559,11 +571,13 @@
     searchInput.addEventListener('input', filterHorses);
     genderFilter.addEventListener('change', filterHorses);
     breedFilter.addEventListener('change', filterHorses);
+    statusFilter.addEventListener('change', filterHorses);
 
     resetBtn.addEventListener('click', () => {
         searchInput.value = '';
         genderFilter.value = 'all';
         breedFilter.value = 'all';
+        statusFilter.value = 'all';
         filterHorses();
     });
 
@@ -614,6 +628,7 @@
         const damDam = (damCard && damCard.dataset.dam) || card.dataset.dd || 'Unknown';
         
         modalStats.innerHTML = `
+            <li><strong>Availability:</strong> ${card.dataset.availability || '❌'}</li>
             <li><strong>Breed:</strong> ${card.dataset.breed || 'N/A'}</li>
             <li><strong>Brand:</strong> ${card.dataset.brand || '{LS}'}</li>
             <li><strong>Gender:</strong> ${card.dataset.gender || 'TBD'}</li>
