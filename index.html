@@ -79,7 +79,7 @@
     /* Fits Cards Side-by-side and wraps neatly*/
     .content {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        grid-template-columns: repeat(4, 1fr));
         gap: 20 px;
         max-width: 1400px;
         margin: 0 auto;
@@ -93,35 +93,52 @@
     /*Side-byside layout: image on left, Details Centered on right*/
     .horse-card {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 20px;
+        text-align: center;
+        gap: 12px;
         background-color: #1a1a1a;
         border-radius: 12px;
         padding: 15px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .horse-card:hover {
+        transform:translateY(-4px);
+        border-color:#4895ef;
     }
     .horse-card img {
-        width: 180px;
-        height: 220px;
+        width: 100%;
+        aspect-ratio: 1 / 1;
         object-fit: cover;
-        flex-shrink: 0;
         border-radius: 10px;
         display: block;
     }
     .horse-info {
-        text-align: left;
-        flex: 1;
+        width:100%;
     }
     .horse-info h2 {
-        margin-top: 0;
-        margin-bottom: 10px;
-        font-size: 22px;
+        margin: 0 0 8px;
+        font-size: 20px;
     }
     .horse-info ul {
         list-style: none;
         padding: 0;
         margin: 0;
-        line-height: 1.7;
-        font-size: 15px;
+        line-height: 1.6;
+        font-size: 14px;
+        color: #dddddd;
+    }
+    @media (max-width: 950px) {
+        .content{
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (max-width: 550px) {
+        .content {
+            grid-template-columns: 1fr;
+        }
     }
     #noResults {
         grid-column: 1 / -1;
