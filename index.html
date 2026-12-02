@@ -180,22 +180,30 @@
         background-color: #1f1f1f;
         border: 2px solid #9b2226;
         border-radius: 14px;
-        max-width: 600px;
+        max-width: 900px;
         width: 100%;
         padding: 25px;
         position: relative;
         display: flex;
         gap: 24px;
-        align-items: center;
+        align-items: flex-start;
         color: #ffffff;
     }
-    .modal-box img {
-        width: 220px;
-        height: 220px;
+
+    .modal-left {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 240px;
+    }
+
+    .modal-left img {
+        width: 200px;
+        height: 200px;
         object-fit: cover;
         border-radius: 10px;
-        flex-shrink: 0;
     }
+    
     .close-btn {
         position: absolute;
         top: 12px;
@@ -221,10 +229,22 @@
     }
     /* 2 Gen Pedigree */
     .pedigree-section {
-        width: 100%;
-        margin-top: 18px;
-        padding-top: 15px;
-        border-top: 1px solid #333333;
+        flex: 1;
+        margin-top: 10px;
+        padding-left: 24px;
+        border-left: 1px solid #333333;
+    }
+    @media (max-width: 750px) {
+        .modal-box {
+            flex-direction: column;
+        }
+        .pedigree-section {
+            width: 100%;
+            padding-left: 0;
+            border-left: none;
+            border-top: 1px solid #333333;
+            padding-top: 15px;
+        }
     }
 
     .pedigree-section h3 {
@@ -433,13 +453,15 @@
     <div id="profileModal" class="modal-overlay">
         <div class="modal-box">
             <button type="button" class="close-btn" id="closeModal">&times;</button>
+            <div class="modal-left">
             <img id="modalImg" src="" alt="Horse Photo">
             <div class="horse-info">
                 <h2 id="modalName"></h2>
                 <ul id="modalStats"></ul>
             </div>
+            </div>
             <!-- 2- Gen Mini Pedigree Bracket -->
-             <div id="modalPedigree" class="pedigree-section"></div>
+            <div id="modalPedigree" class="pedigree-section"></div>
         </div>
     </div>
 
