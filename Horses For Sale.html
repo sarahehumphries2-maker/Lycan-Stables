@@ -280,6 +280,9 @@
       padding: 8px 12px;
       font-size: 13px;
     }
+    .pedigree-node.dam {
+        border-left-color: #780000;
+    }
 
     .pedigree-node small {
       display: block;
@@ -328,7 +331,6 @@
             <a href="Breeds&Disaplines.html">Breeds &amp; Disciplines</a>
             <a href="Ordering Info and Processes.html">Order Details &amp; Processes</a>
         </nav>
-        </body>
      </header>
     <!-- Sales Header -->
   <div class="sales-header">
@@ -346,14 +348,14 @@
       <div class="modal-left">
         <img id="modalImg" src="" alt="Horse Photo">
         <h2 id="modalName"></h2>
-        <ul id="modalDetails"></ul>
+        <ul id="modalStats"></ul>
       </div>
       <div class="modal-right">
         <div class="pedigree-section">
           <h3>2-Generation Pedigree</h3>
           <div id="modalPedigree"></div>
         </div>
-        <a id="inquireLink" href="Ordering Info and Processes.html" class="inquire-btn">Inquire About This Horse</a>
+        <a id="modalInquireBtn" href="Ordering Info and Processes.html" class="inquire-btn">Inquire About This Horse</a>
       </div>
     </div>
   </div>
