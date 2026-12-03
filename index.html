@@ -138,6 +138,7 @@
     /*Side-byside layout: image on left, Details Centered on right*/
     .horse-card {
         display: flex;
+        position: relative;
         flex-direction: column;
         align-items: center;
         text-align: center;
@@ -153,6 +154,19 @@
         transform:translateY(-4px);
         border-color:#4895ef;
     }
+    .horse-card::after {
+        content:attr(data-availability);
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: rgba(18, 18, 18, 0.85);
+        border: 1px solid #333333;
+        border-radius: 8px;
+        padding: 4px 7px;
+        font-size: 16px;
+        line-height: 1;
+    }
+
     .horse-card img {
         width: 140px;
         height: 140px;
@@ -638,7 +652,7 @@
         </div>
     </div>
     <!-- Pizza -->  
-    <div class="horse-card" data-name="Pizza" data-breed="Lipizzaner" data-gender="Stallion">
+    <div class="horse-card" data-name="Pizza" data-availability="✅" data-breed="Lipizzaner" data-gender="Stallion">
         <img src="20261201_090753.jpg" alt="Pizza">
         <div class="horse-info">
             <h2>Pizza</h2>
@@ -650,7 +664,7 @@
         </div>
     </div>
     <!-- Shimmer -->
-    <div class="horse-card" data-name="Shimmer" data-breed="Breton" data-gender="Mare">
+    <div class="horse-card" data-name="Shimmer" data-availability="✅" data-breed="Breton" data-gender="Mare">
         <img src="20261201_090801.jpg" alt="Shimmer">
         <div class="horse-info">
             <h2>Shimmer</h2>
@@ -662,7 +676,7 @@
         </div>
     </div>
     <!-- Spot -->
-    <div class="horse-card" data-name="Spot" data-breed="Appaloosa" data-gender="Stallion">
+    <div class="horse-card" data-name="Spot" data-availability="✅" data-breed="Appaloosa" data-gender="Stallion">
         <img src="20261201_090807.jpg" alt="Spot">
         <div class="horse-info">
             <h2>Spot</h2>
@@ -674,7 +688,7 @@
         </div>
     </div>
     <!-- Boo -->
-    <div class="horse-card" data-name="Boo" data-breed="Nokota" data-gender="Stallion" data-sire="Diego" data-dam="Silver">
+    <div class="horse-card" data-name="Boo" data-availability="❌" data-breed="Nokota" data-gender="Stallion" data-sire="Diego" data-dam="Silver">
         <img src="20261201_091340.jpg" alt="Boo">
         <div class="horse-info">
             <h2>Boo</h2>
@@ -686,7 +700,7 @@
         </div>
     </div>
     <!-- Casper -->
-    <div class="horse-card" data-name="Casper" data-breed="Nokota" data-gender="Mare" data-sire="Ghost" data-dam="Musket">
+    <div class="horse-card" data-name="Casper" data-availability="❌" data-breed="Nokota" data-gender="Mare" data-sire="Ghost" data-dam="Musket">
         <img src="20261201_091345.jpg" alt="Casper">
         <div class="horse-info">
             <h2>Casper</h2>
@@ -710,7 +724,7 @@
         </div>
     </div>
     <!-- Nutmeg -->
-    <div class="horse-card" data-name="Nutmeg" data-breed="Suffolk Punch" data-gender="Mare">
+    <div class="horse-card" data-name="Nutmeg" data-availability="" data-breed="Suffolk Punch" data-gender="Mare">
         <img src="Untitled design.png" alt="Photo coming soon">
         <div class="horse-info">
             <h2>Nutmeg</h2>
@@ -722,7 +736,7 @@
         </div>
     </div>
     <!-- Biscoff -->
-    <div class="horse-card" data-name="Biscoff" data-breed="Kentucky Saddler" data-gender="Mare">
+    <div class="horse-card" data-name="Biscoff" data-availability="✅" data-breed="Kentucky Saddler" data-gender="Mare">
         <img src="Untitled design.png" alt="Photo coming soon">
         <div class="horse-info">
             <h2>Biscoff</h2>
@@ -734,7 +748,7 @@
         </div>
     </div>
     <!-- Luna -->
-    <div class="horse-card" data-name="Luna" data-breed="Friesian" data-gender="Mare">
+    <div class="horse-card" data-name="Luna" data-availability="❌" data-breed="Friesian" data-gender="Mare">
         <img src="Untitled design.png" alt="Photo coming soon">
         <div class="horse-info">
             <h2>Luna</h2>
@@ -746,7 +760,7 @@
         </div>
     </div>
     <!-- Shadow -->
-    <div class="horse-card" data-name="Shadow" data-breed="Friesian" data-gender="Stallion">
+    <div class="horse-card" data-name="Shadow" data-availability="❌" data-breed="Friesian" data-gender="Stallion">
         <img src="Untitled design.png" alt="Photo coming soon">
         <div class="horse-info">
             <h2>Shadow</h2>
@@ -758,7 +772,7 @@
         </div>
     </div>
     <!-- Musket -->
-    <div class="horse-card" data-name="Musket" data-breed="Nokota" data-gender="Mare">
+    <div class="horse-card" data-name="Musket" data-availability="✅" data-breed="Nokota" data-gender="Mare">
         <img src="Untitled design.png" alt="Photo coming soon">
         <div class="horse-info">
             <h2>Musket</h2>
@@ -770,7 +784,7 @@
         </div>
     </div>
     <!-- Silver -->
-    <div class="horse-card" data-name="Silver" data-breed="Nokotoa" data-gender="Mare">
+    <div class="horse-card" data-name="Silver" data-availability="✅" data-breed="Nokotoa" data-gender="Mare">
         <img src="Untitled design.png" alt="Photo coming soon">
         <div class="horse-info">
             <h2>Shadow</h2>
