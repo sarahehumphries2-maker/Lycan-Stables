@@ -1,7 +1,7 @@
 // Shared Lycan Stables Breeding Herd (auto-climbs unlimited generations via sire & dam!)
 const herd = [
   // Stallions (M)
-  { name: "Diego",    gender: "M", breed: "Kladruber",       img: "20261201_090801.jpg", sire: "",       dam: "" },
+  { name: "Diego",    gender: "M", breed: "Kladruber",       img: "20261201_090738.jpg", sire: "",       dam: "" },
   { name: "Shadow",   gender: "M", breed: "Friesian",       img: "20261202_200952.jpg",           sire: "",       dam: "" },
   { name: "Spot",     gender: "M", breed: "Appaloosa",      img: "20261201_090807.jpg",           sire: "",       dam: "" },
   { name: "Pizza",    gender: "M", breed: "Lipizzaner",  img: "20261201_090753.jpg",           sire: "",       dam: "" },
