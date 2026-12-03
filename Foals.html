@@ -348,81 +348,8 @@
         <p>Welcome to Lycan Stables, Explore our foal gallery below to see our beautiful stables and the horses we currently are raising and future foals.</p>
     </div>
     
-<main class="content">
-<!-- Oreo -->
-    <div class="horse-card" data-name="Oreo" data-availability="❌" data-breed="Murgese" data-gender="Stallion" data-origin="Bred" data-sire="Diego" data-dam="Banshee" data-price="NOT FOR SALE">
-        <img src="20261202_213857.jpg" alt="Oreo">
-        <div class="horse-info">
-            <h2>Oreo</h2>
-            <ul>
-                <li><strong>Breed:</strong> Murgese</li>
-                <li><strong>Brand:</strong> {LS}</li>
-                <li><strong>Gender:</strong> Stallion</li>
-            </ul>
-        </div>
-    </div>
-    <!-- Shade -->
-    <div class="horse-card" data-name="Shade" data-availability="❌" data-breed="Friesian" data-gender="Mare" data-origin="Bred" data-sire="Shadow" data-dam="Luna" data-price="NOT FOR SALE">
-        <img src="20261202_213720.jpg" alt="Oreo">
-        <div class="horse-info">
-            <h2>Shade</h2>
-            <ul>
-                <li><strong>Breed:</strong> Friesian</li>
-                <li><strong>Brand:</strong> {LS}</li>
-                <li><strong>Gender:</strong> Mare</li>
-            </ul>
-        </div>
-    </div>
-    <!-- Nugget -->
-    <div class="horse-card" data-name="Nugget" data-availability="❌" data-breed="Lipizzaner" data-gender="Mare" data-origin="Bred" data-sire="Pizza" data-dam="Cherry" data-price="NOT FOR SALE">
-        <img src="20261202_213833.jpg" alt="Oreo">
-        <div class="horse-info">
-            <h2>Nugget</h2>
-            <ul>
-                <li><strong>Breed:</strong> Lipizzaner</li>
-                <li><strong>Brand:</strong> {LS}</li>
-                <li><strong>Gender:</strong> Mare</li>
-            </ul>
-        </div>
-    </div>
+<main class="content" id="horseGrid"></main>
 
-<!-- Sterling -->
-    <div class="horse-card" data-name="Sterling" data-availability="❌" data-breed="Appaloosa" data-gender="Stallion" data-origin="Bred" data-sire="Spot" data-dam="Shimmer" data-price="NOT FOR SALE">
-        <img src="20261202_213753.jpg" alt="Oreo">
-        <div class="horse-info">
-            <h2>Sterling</h2>
-            <ul>
-                <li><strong>Breed:</strong> Murgese</li>
-                <li><strong>Brand:</strong> {LS}</li>
-                <li><strong>Gender:</strong> Stallion</li>
-            </ul>
-        </div>
-    </div>
-    <!-- Phantom -->
-    <div class="horse-card" data-name="Phantom" data-ss="Diego" data-sd="Silver" data-ds="Ghost" data-dd="Musket" data-availability="❌" data-breed="N/A" data-gender="N/A" data-origin="Bred" data-sire="Boo" data-dam="Casper" data-price="NOT FOR SALE">
-        <img src="Untitled design.png" alt="Oreo">
-        <div class="horse-info">
-            <h2>Phantom</h2>
-            <ul>
-                <li><strong>Breed:</strong> Unknown</li>
-                <li><strong>Brand:</strong> {LS}</li>
-                <li><strong>Gender:</strong> Unknown</li>
-            </ul>
-        </div>
-    </div>
-    <!-- Ember -->
-    <div class="horse-card" data-name="Oreo" data-availability="❌" data-breed="N/A" data-gender="N/A" data-origin="Bred" data-sire="Shadow" data-dam="Nutmeg" data-price="NOT FOR SALE">
-        <img src="Untitled design.png" alt="Oreo">
-        <div class="horse-info">
-            <h2>Ember</h2>
-            <ul>
-                <li><strong>Breed:</strong> Unknown</li>
-                <li><strong>Brand:</strong> {LS}</li>
-                <li><strong>Gender:</strong> Unknown</li>
-            </ul>
-        </div>
-    </div>
-</main>
 <!-- Horse Modal popup -->
     <div id="profileModal" class="modal-overlay">
         <div class="modal-box">
@@ -441,133 +368,119 @@
     </div>
 </div>
 
-<script>
-    const cards = document.querySelectorAll('.horse-card');
+<script src="herd.js"></script>
+
+  <script>
+    const grid = document.getElementById('horseGrid');
     const profileModal = document.getElementById('profileModal');
     const closeModal = document.getElementById('closeModal');
-    const modalImg = document.getElementById ('modalImg');
-    const modalName = document.getElementById ('modalName');
-    const modalStats = document.getElementById ('modalStats');
-
+    const modalImg = document.getElementById('modalImg');
+    const modalName = document.getElementById('modalName');
+    const modalStats = document.getElementById('modalStats');
     const modalPedigree = document.getElementById('modalPedigree');
-    let previousHorse = null;
 
-    function findCardByName(name) {
-        if(!name || name.toLowerCase() === 'unknown') return null;
-        return Array.from(cards).find(
-            c => (c.dataset.name || '').toLowerCase() === name.toLowerCase()
-        );
-    }
-    function formatHorseNode(name) {
-        if (!name || name.toLowerCase() === 'unknown') {
-            return '<span>Unknown</span>';
-        }
-        const match = findCardByName(name);
-        if (match) {
-            return `<span class="pedigree-link" onclick="openHorseByName('${match.dataset.name}')">${match.dataset.name}</span>`;
-        } 
-        return `<a class="pedigree-link" href="index.html?horse=${encodeURIComponent(name)}">${name}</a>`;
-    }
+    const foalHorses = herd.filter(h => h.stage === 'Foal' || h.stage === 'Weanling');
 
-    function openHorseModal(card, isFromParentClick = false) {
-        if(!isFromParentClick) previousHorse = null;
-
-        const img = card.querySelector('img');
-        modalImg.src = img.src;
-        modalImg.alt = card.dataset.name || '';
-        modalName.textContent = card.dataset.name || '';
-
-        const sireName = card.dataset.sire || 'Unknown';
-        const damName = card.dataset.dam || 'Unknown';
-
-        const sireCard = findCardByName(sireName);
-        const damCard = findCardByName(damName);
-
-        const sireSire = (sireCard && sireCard.dataset.sire) || card.dataset.ss || 'Unknown';
-        const sireDam = (sireCard && sireCard.dataset.dam) || card.dataset.sd || 'Unknown';
-        const damSire = (damCard && damCard.dataset.sire) || card.dataset.ds || 'Unknown';
-        const damDam = (damCard && damCard.dataset.dam) || card.dataset.dd || 'Unknown';
-        
-        modalStats.innerHTML = `
-            <li><strong>Availability:</strong> ${card.dataset.availability || '❌'}</li>
-            <li><strong>Breed:</strong> ${card.dataset.breed || 'N/A'}</li>
-            <li><strong>Brand:</strong> ${card.dataset.brand || '{LS}'}</li>
-            <li><strong>Gender:</strong> ${card.dataset.gender || 'TBD'}</li>
-            <li><strong>Origin:</strong> ${card.dataset.origin || 'TBD'}</li>
-            <li><strong>Sire:</strong> ${card.dataset.sire || 'Unknown'}</li>
-            <li><strong>Dam:</strong> ${card.dataset.dam || 'Unknown'}</li>
-            <li><strong>Personality:</strong> ${card.dataset.personality || 'TBD'}</li>
-            <li><strong>Height:</strong> ${card.dataset.height || 'TBD'}</li>
-            <li><strong>Bonding Level:</strong> ${card.dataset.bonding || 'N/A'}</li>
-            <li><strong>Handling Level:</strong> ${card.dataset.handling || 'N/A'}</li>
-            <li><strong>Speed:</strong> ${card.dataset.speed || 'N/A'}</li>
-            <li><strong>Acceleration:</strong> ${card.dataset.acceleration || 'TBD'}</li>
-            <li><strong>Price:</strong> ${card.dataset.price || 'TBD'}</li>
+    if (foalHorses.length === 0) {
+      grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #cccccc; padding: 30px;">No foals or weanlings in the nursery right now—check back soon!</p>`;
+    } else {
+      foalHorses.forEach(horse => {
+        const genderText = horse.gender === 'M' ? 'Colt' : horse.gender === 'F' ? 'Filly' : 'TBD';
+        const card = document.createElement('div');
+        card.className = 'horse-card';
+        card.innerHTML = `
+          <img src="${horse.img}" alt="${horse.name}">
+          <div class="horse-info">
+            <h2>${horse.name}</h2>
+            <ul>
+              <li><strong>Breed:</strong> ${horse.breed}</li>
+              <li><strong>Brand:</strong> ${horse.brand || '{LS}'}</li>
+              <li><strong>Gender:</strong> ${genderText}</li>
+            </ul>
+          </div>
         `;
+        card.addEventListener('click', () => openHorseModal(horse));
+        grid.appendChild(card);
+      });
+    }
 
-        // Builds the 2-Gen Pedigree Bracket (parents -> gransparents)
+    function findHorse(name) {
+      if (!name || name.toLowerCase() === 'unknown') return null;
+      return herd.find(h => h.name.toLowerCase() === name.trim().toLowerCase()) || null;
+    }
 
-        modalPedigree.innerHTML = `
+    function formatHorseNode(name) {
+      if (!name || name.toLowerCase() === 'unknown') return `<span>Unknown</span>`;
+      const match = findHorse(name);
+      if (match) {
+        if (match.stage === 'Foal' || match.stage === 'Weanling') {
+          return `<span class="pedigree-link" onclick="openHorseByName('${match.name}')">${match.name}</span>`;
+        }
+        return `<a class="pedigree-link" href="index.html?horse=${encodeURIComponent(match.name)}">${match.name}</a>`;
+      }
+      return `<span>${name}</span>`;
+    }
+
+    function openHorseModal(horse) {
+      const genderText = horse.gender === 'M' ? 'Colt' : horse.gender === 'F' ? 'Filly' : 'TBD';
+      const sireObj = findHorse(horse.sire);
+      const damObj = findHorse(horse.dam);
+
+      modalImg.src = horse.img;
+      modalName.textContent = horse.name;
+      modalStats.innerHTML = `
+        <li><strong>Availability:</strong> ${horse.availability || '❌'}</li>
+        <li><strong>Breed:</strong> ${horse.breed}</li>
+        <li><strong>Brand:</strong> ${horse.brand || '{LS}'}</li>
+        <li><strong>Gender:</strong> ${genderText}</li>
+        <li><strong>Origin:</strong> ${horse.origin || 'Bred at Lycan Stables'}</li>
+        <li><strong>Sire:</strong> ${formatHorseNode(horse.sire)}</li>
+        <li><strong>Dam:</strong> ${formatHorseNode(horse.dam)}</li>
+        <li><strong>Personality:</strong> ${horse.personality || 'N/A'}</li>
+        <li><strong>Height:</strong> ${horse.height || 'N/A'}</li>
+        <li><strong>Life Stage:</strong> ${horse.stage}</li>
+        <li><strong>Bonding Level:</strong> ${horse.bonding || 'N/A'}</li>
+        <li><strong>Handling Level:</strong> ${horse.handing || 'N/A'}</li>
+        <li><strong>Speed:</strong> ${horse.speed || 'N/A'}</li>
+        <li><strong>Acceleration:</strong> ${horse.acceleration || 'N/A'}</li>
+        <li><strong>Price:</strong> ${horse.price || 'NOT FOR SALE'}</li>
+      `;
+
+      modalPedigree.innerHTML = `
         <h3>2-Generation Pedigree</h3>
-        <div class="pedigree-grid">
-            <div class="pedigree-col">
-                <div class="pedigree-node">
-                    <span class="pedigree-label">Sire</span>
-                    ${formatHorseNode(sireName)}
-                </div>
-                <div class="pedigree-node dam">
-                    <span class="pedigree-label">Dam</span>
-                    ${formatHorseNode(damName)}
-                </div>
-            </div>
-            <div class="pedigree-col">
-                <div class="pedigree-node">
-                    <span class="pedigree-label">Sire's Sire</span>
-                    ${formatHorseNode(sireSire)}
-                </div>
-                <div class="pedigree-node dam">
-                    <span class="pedigree-label">Sire's Dam</span>
-                    ${formatHorseNode(sireDam)}
-                </div>
-                <div class="pedigree-node">
-                    <span class="pedigree-label">Dam's Sire</span>
-                    ${formatHorseNode(damSire)}
-                </div>
-                <div class="pedigree-node dam">
-                    <span class="pedigree-label">Dam's Dam</span>
-                    ${formatHorseNode(damDam)}
-                </div>
-            </div>
+        <div class="pedigree-bracket">
+          <div class="pedigree-col">
+            <div class="pedigree-node"><small>SIRE</small>${formatHorseNode(horse.sire)}</div>
+            <div class="pedigree-node dam"><small>DAM</small>${formatHorseNode(horse.dam)}</div>
+          </div>
+          <div class="pedigree-col">
+            <div class="pedigree-node"><small>SIRE'S SIRE</small>${formatHorseNode(sireObj && sireObj.sire)}</div>
+            <div class="pedigree-node dam"><small>SIRE'S DAM</small>${formatHorseNode(sireObj && sireObj.dam)}</div>
+            <div class="pedigree-node"><small>DAM'S SIRE</small>${formatHorseNode(damObj && damObj.sire)}</div>
+            <div class="pedigree-node dam"><small>DAM'S DAM</small>${formatHorseNode(damObj && damObj.dam)}</div>
+          </div>
         </div>
-    `;
+      `;
 
-    profileModal.style.display = 'flex';
-    }
-    
-    function openHorseByName(name, isBack = false) {
-        if (!isBack) {
-            previousHorse = modalName.textContent;
-        }
-
-        const targetCard = findCardByName(name);
-        if (targetCard) {
-            openHorseModal(targetCard, !isBack);
-        }
+      profileModal.style.display = 'flex';
     }
 
-    cards.forEach(card => {
-        card.addEventListener('click', () => openHorseModal(card));
-    });
+    function openHorseByName(name) {
+      const match = findHorse(name);
+      if (match) openHorseModal(match);
+    }
 
-    closeModal.addEventListener('click', () => {
-        profileModal.style.display = 'none';
-    });
+    const urlParams = new URLSearchParams(window.location.search);
+    const linkedHorse = urlParams.get('horse');
+    if (linkedHorse) {
+      openHorseByName(linkedHorse);
+    }
+
+    closeModal.addEventListener('click', () => profileModal.style.display = 'none');
     profileModal.addEventListener('click', (e) => {
-        if (e.target === profileModal) {
-            profileModal.style.display = 'none';
-        }
+      if (e.target === profileModal) profileModal.style.display = 'none';
     });
-</script>
+  </script>
 </body>
 </html>
       

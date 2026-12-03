@@ -10,7 +10,7 @@ const herd = [
     brand: "{LS}",
     personality: "Attached",
     height: "16.2 hh",
-    stage: "Adult", 
+    stage: "Foal", 
     bonding: "4/4",
     handing: "Elite",
     acceleration: "5/7",
@@ -42,7 +42,13 @@ const herd = [
     img: "20261202_200834.jpg",           
     sire: "Diego",  
     dam: "Silver" },
-  { name: "Oreo",     gender: "M", breed: "Murgese",        img: "20261202_213857.jpg",           sire: "Diego",  dam: "Banshee" },
+  { name: "Oreo",     
+    gender: "M", 
+    breed: "Murgese",        
+    img: "20261202_213857.jpg",           
+    sire: "Diego",  
+    dam: "Banshee", 
+    stage: "Foal" },
   { name: "Sterling", gender: "M", breed: "Appaloosa",      img: "20261202_213753.jpg",           sire: "Spot",   dam: "Shimmer" },
 
   // Mares (F)
