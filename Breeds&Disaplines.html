@@ -215,7 +215,7 @@
     <!-- Page Intro -->
     <div class="bd-intro">
       <h2>Breeds &amp; Disciplines</h2>
-      <p>Explore the 5 primary discipline categories at Lycan Stables—Dressage, Jumping, Speed, Utility, and Work—along with the breeds suited for each specialty.</p>
+      <p>Explore all 37 horse breeds grouped across the 5 primary discipline categories at Lycan Stables—Dressage, Jumping, Speed, Utility, and Work.</p>
     </div>
 
     <!-- Quick-Jump Alphabetical Discipline Buttons -->
@@ -231,96 +231,106 @@
     <section id="dressage" class="discipline-section">
       <h3>Dressage</h3>
       <p class="discipline-desc">Precision flatwork, collection, and rhythm showcasing balance, responsiveness, and elegance.</p>
-      <div class="breed-grid">
-        <div class="breed-card">
-          <h4>Friesian</h4>
-          <span class="breed-tag">Primary Discipline: Dressage</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-        <div class="breed-card">
-          <h4>Lipizzaner</h4>
-          <span class="breed-tag">Primary Discipline: Dressage</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-        <div class="breed-card">
-          <h4>Kladruber</h4>
-          <span class="breed-tag">Primary Discipline: Dressage</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-      </div>
+      <div class="breed-grid" id="grid-Dressage"></div>
     </section>
 
     <!-- 2. JUMPING -->
     <section id="jumping" class="discipline-section">
       <h3>Jumping</h3>
       <p class="discipline-desc">Courses and obstacles testing clean jump clearance, stride control, and sharp agility.</p>
-      <div class="breed-grid">
-        <div class="breed-card">
-          <h4>Murgese</h4>
-          <span class="breed-tag">Primary Discipline: Jumping</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-      </div>
+      <div class="breed-grid" id="grid-Jumping"></div>
     </section>
 
     <!-- 3. SPEED -->
     <section id="speed" class="discipline-section">
       <h3>Speed</h3>
       <p class="discipline-desc">Flat-out pace, quick acceleration, and responsive handling built for racing and sprint events.</p>
-      <div class="breed-grid">
-        <div class="breed-card">
-          <h4>Quarter Horse</h4>
-          <span class="breed-tag">Primary Discipline: Speed</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-        <div class="breed-card">
-          <h4>Nokota</h4>
-          <span class="breed-tag">Primary Discipline: Speed</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-      </div>
+      <div class="breed-grid" id="grid-Speed"></div>
     </section>
 
     <!-- 4. UTILITY -->
     <section id="utility" class="discipline-section">
       <h3>Utility</h3>
       <p class="discipline-desc">Versatile all-rounders capable of adapting across trail, arena, and multi-discipline tasks.</p>
-      <div class="breed-grid">
-        <div class="breed-card">
-          <h4>Appaloosa</h4>
-          <span class="breed-tag">Primary Discipline: Utility</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-        <div class="breed-card">
-          <h4>Kentucky Saddler</h4>
-          <span class="breed-tag">Primary Discipline: Utility</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-      </div>
+      <div class="breed-grid" id="grid-Utility"></div>
     </section>
 
     <!-- 5. WORK -->
     <section id="work" class="discipline-section">
       <h3>Work</h3>
       <p class="discipline-desc">Heavy draft power, stamina, and steady temperament suited for pulling, hauling, and ranch labor.</p>
-      <div class="breed-grid">
-        <div class="breed-card">
-          <h4>Ardennes</h4>
-          <span class="breed-tag">Primary Discipline: Work</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-        <div class="breed-card">
-          <h4>Breton</h4>
-          <span class="breed-tag">Primary Discipline: Work</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-        <div class="breed-card">
-          <h4>Suffolk Punch</h4>
-          <span class="breed-tag">Primary Discipline: Work</span>
-          <p>Add your breed notes, strengths, and recommended training stats here.</p>
-        </div>
-      </div>
+      <div class="breed-grid" id="grid-Work"></div>
     </section>
+
   </main>
+
+  <script>
+    const breeds = [
+      // DRESSAGE
+      { name: "Andalusian", discipline: "Dressage", notes: "Research notes coming soon." },
+      { name: "Friesian", discipline: "Dressage", notes: "Research notes coming soon." },
+      { name: "Hanoverian", discipline: "Dressage", notes: "Research notes coming soon." },
+      { name: "Knabstrupper", discipline: "Dressage", notes: "Research notes coming soon." },
+      { name: "Lipizzaner", discipline: "Dressage", notes: "Research notes coming soon." },
+      { name: "Murgese", discipline: "Dressage", notes: "Research notes coming soon." },
+
+      // JUMPING
+      { name: "Dutch Warmblood", discipline: "Jumping", notes: "Research notes coming soon." },
+      { name: "Holsteiner", discipline: "Jumping", notes: "Research notes coming soon." },
+      { name: "Hungarian Half-Bred", discipline: "Jumping", notes: "Research notes coming soon." },
+      { name: "Irish Draught", discipline: "Jumping", notes: "Research notes coming soon." },
+
+      // SPEED
+      { name: "Akhal-Teke", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "American Paint", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "American Standardbred", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Arabian", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Criollo", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Marwari", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Missouri Fox Trotter", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Mustang", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Nokota", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Paso Fino", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Pintabian", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Thoroughbred", discipline: "Speed", notes: "Research notes coming soon." },
+      { name: "Turkoman", discipline: "Speed", notes: "Research notes coming soon." },
+
+      // UTILITY
+      { name: "American Quarter", discipline: "Utility", notes: "Research notes coming soon." },
+      { name: "Appaloosa", discipline: "Utility", notes: "Research notes coming soon." },
+      { name: "Azteca", discipline: "Utility", notes: "Research notes coming soon." },
+      { name: "Campolina", discipline: "Utility", notes: "Research notes coming soon." },
+      { name: "Kentucky Saddler", discipline: "Utility", notes: "Research notes coming soon." },
+      { name: "Morgan", discipline: "Utility", notes: "Research notes coming soon." },
+      { name: "Tennessee Walker", discipline: "Utility", notes: "Research notes coming soon." },
+      
+      // WORK
+      { name: "American Saddlebred", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Ardennes", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Belgian", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Breton", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Donkey", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Irish Cob", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Mule", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Norfolk Roadster", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Shire", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Spotted Donkey", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Suffolk Punch", discipline: "Work", notes: "Research notes coming soon." },
+      { name: "Welsh Section D", discipline: "Work", notes: "Research notes coming soon." }
+    ];
+
+    [...breeds].sort((a, b) => a.name.localeCompare(b.name)).forEach(b => {
+      const targetGrid = document.getElementById(`grid-${b.discipline}`);
+      if (!targetGrid) return;
+      const card = document.createElement('div');
+      card.className = 'breed-card';
+      card.innerHTML = `
+        <h4>${b.name}</h4>
+        <span class="breed-tag">Primary Discipline: ${b.discipline}</span>
+        <p>${b.notes}</p>
+      `;
+      targetGrid.appendChild(card);
+    });
+  </script>
 </body>
 </html>
