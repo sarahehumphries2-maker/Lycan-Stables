@@ -66,8 +66,123 @@
         80% { color: #00b4d8 }
         100% { color: #72efdd }
         }
-        </style>
-    </head>
+        /* Breeding Services / Pick a Pairing */
+    .pairing-container {
+      max-width: 1150px;
+      margin: 35px auto;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+
+    .pairing-selector-box {
+      background-color: #1a1a1a;
+      border: 1px solid #333333;
+      border-left: 4px solid #9b2226;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .pairing-selector-box h2 {
+      margin: 0 0 8px;
+      color: #ff4d6d;
+      font-size: 28px;
+    }
+
+    .pairing-selector-box p {
+      color: #cccccc;
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .pairing-selector-box select {
+      width: 100%;
+      max-width: 420px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #4895ef;
+      background-color: #121212;
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .selected-horse-summary {
+      background-color: #1f1f1f;
+      border: 1px solid #4895ef;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: none;
+      font-size: 16px;
+    }
+
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .matches-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .matches-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-card {
+      background-color: #1a1a1a;
+      border: 1px solid #333333;
+      border-top: 3px solid #4895ef;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .match-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .match-card h4 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 19px;
+    }
+
+    .match-card p {
+      margin: 0 0 14px;
+      color: #bbbbbb;
+      font-size: 13px;
+    }
+
+    .action-btn {
+      display: inline-block;
+      background-color: #9b2226;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 13px;
+      transition: background-color 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background-color: #4895ef;
+    }
+    </style>
+</head>
 <body>
 <!-- Top Banner with Title on Left & Logo on Right -->
      <header class="top-banner">
@@ -85,3 +200,91 @@
         </nav>
         </body>
      </header>
+     <main class="pairing-container">
+    <div class="pairing-selector-box">
+      <h2>Breeding Services &amp; Pairing Matcher</h2>
+      <p>Select any horse from our active breeding herd to automatically view every compatible outcross match (opposite gender with zero shared ancestors across all generations).</p>
+      <select id="horsePicker">
+        <option value="">-- Choose a Horse --</option>
+      </select>
+    </div>
+
+    <div id="selectedSummary" class="selected-horse-summary"></div>
+    <div id="matchesGrid" class="matches-grid"></div>
+  </main>
+
+  <!-- Load shared multi-generation herd data -->
+  <script src="herd.js"></script>
+
+  <script>
+    const picker = document.getElementById('horsePicker');
+    const summaryBox = document.getElementById('selectedSummary');
+    const matchesGrid = document.getElementById('matchesGrid');
+
+    const activeHerd = herd.filter(h => h.active !== false);
+
+    [...activeHerd].sort((a, b) => a.name.localeCompare(b.name)).forEach(horse => {
+      const opt = document.createElement('option');
+      opt.value = horse.name;
+      opt.textContent = `${horse.name} (${horse.gender === 'M' ? 'Stallion' : horse.gender === 'F' ? 'Mare' : 'Gender TBD'} • ${horse.breed})`;
+      picker.appendChild(opt);
+    });
+
+    function getAllAncestors(horseName, visited = new Set()) {
+      if (!horseName || visited.has(horseName)) return visited;
+      visited.add(horseName);
+      const horse = herd.find(h => h.name === horseName);
+      if (horse) {
+        if (horse.sire) getAllAncestors(horse.sire, visited);
+        if (horse.dam) getAllAncestors(horse.dam, visited);
+      }
+      return visited;
+    }
+
+    function canBreed(horseA, horseB) {
+      if (horseA.name === horseB.name) return false;
+      if (horseA.gender === 'TBD' || horseB.gender === 'TBD') return false;
+      if (horseA.gender === horseB.gender) return false;
+
+      const treeA = getAllAncestors(horseA.name);
+      const treeB = getAllAncestors(horseB.name);
+      for (const ancestor of treeA) {
+        if (treeB.has(ancestor)) return false;
+      }
+      return true;
+    }
+
+    picker.addEventListener('change', () => {
+      const selected = activeHerd.find(h => h.name === picker.value);
+      matchesGrid.innerHTML = '';
+
+      if (!selected) {
+        summaryBox.style.display = 'none';
+        return;
+      }
+
+      if (selected.gender === 'TBD') {
+        summaryBox.style.display = 'block';
+        summaryBox.innerHTML = `<strong>${selected.name}</strong> (${selected.breed}) — Gender not set yet! Once updated to Stallion or Mare, compatible pairings will appear below.`;
+        return;
+      }
+
+      const matches = activeHerd.filter(candidate => canBreed(selected, candidate));
+      summaryBox.style.display = 'block';
+      summaryBox.innerHTML = `<strong>${selected.name}</strong> (${selected.gender === 'M' ? 'Stallion' : 'Mare'} • ${selected.breed}) has <strong>${matches.length}</strong> compatible pairing${matches.length === 1 ? '' : 's'}:`;
+
+      matches.forEach(match => {
+        const card = document.createElement('div');
+        card.className = 'match-card';
+        card.innerHTML = `
+          <div>
+            <img src="${match.img}" alt="${match.name}">
+            <h4>${match.name}</h4>
+            <p>${match.breed} • ${match.gender === 'M' ? 'Stallion' : 'Mare'}</p>
+          </div>
+          <a href="Ordering Info and Processes.html?pair=${encodeURIComponent(selected.name + ' x ' + match.name)}" class="action-btn">Request This Pairing</a>
+        `;
+        matchesGrid.appendChild(card);
+      });
+    });
+  </script>
