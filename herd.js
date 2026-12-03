@@ -16,7 +16,7 @@ const herd = [
     acceleration: "5/7",
     speed: "5/7",
     price: "NOT FOR SALE",
-    availability: "❌",
+    availability: "✅",
     },
   { name: "Shadow", 
     gender: "M", 
