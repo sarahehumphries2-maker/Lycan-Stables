@@ -80,10 +80,21 @@
     .content {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 16 px;
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 25px 20px;
+        gap: 20px;
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+    @media (max-width: 950px) {
+        .content {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (max-width: 550px) {
+        .content {
+            grid-template-columns: 1fr;
+        }
     }
 
     /* Full-Width Catalogue Title + Intro Under Search Bar*/
