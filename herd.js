@@ -10,7 +10,7 @@ const herd = [
     brand: "{LS}",
     personality: "Attached",
     height: "16.2 hh",
-    stage: "Foal", 
+    stage: "Adult", 
     bonding: "4/4",
     handing: "Elite",
     acceleration: "5/7",
