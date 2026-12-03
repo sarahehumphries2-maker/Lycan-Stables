@@ -718,6 +718,14 @@
       grid.appendChild(card);
     });
 
+    const uniqueBreeds = [...new Set(catalogueHorses.map(h => h.breed))].sort();
+    uniqueBreeds.forEach(breed => {
+        const opt = document.createElement('option');
+        opt.value = breed.toLowerCase();
+        opt.textContent = breed;
+        breedFilter.appendChild(opt);
+    })
+
 
     function filterHorses() {
       const searchVal = (searchInput ? searchInput.value : '').toLowerCase().trim();
