@@ -792,14 +792,14 @@
         <h3>2-Generation Pedigree</h3>
         <div class="pedigree-bracket">
           <div class="pedigree-col">
-            <div class="pedigree-box"><small>SIRE</small>${formatHorseNode(horse.sire)}</div>
-            <div class="pedigree-box dam"><small>DAM</small>${formatHorseNode(horse.dam)}</div>
+            <div class="pedigree-node"><small>SIRE</small>${formatHorseNode(horse.sire)}</div>
+            <div class="pedigree-node dam"><small>DAM</small>${formatHorseNode(horse.dam)}</div>
           </div>
           <div class="pedigree-col">
-            <div class="pedigree-box"><small>SIRE'S SIRE</small>${formatHorseNode(sireObj && sireObj.sire)}</div>
-            <div class="pedigree-box dam"><small>SIRE'S DAM</small>${formatHorseNode(sireObj && sireObj.dam)}</div>
-            <div class="pedigree-box"><small>DAM'S SIRE</small>${formatHorseNode(damObj && damObj.sire)}</div>
-            <div class="pedigree-box dam"><small>DAM'S DAM</small>${formatHorseNode(damObj && damObj.dam)}</div>
+            <div class="pedigree-node"><small>SIRE'S SIRE</small>${formatHorseNode(sireObj && sireObj.sire)}</div>
+            <div class="pedigree-node dam"><small>SIRE'S DAM</small>${formatHorseNode(sireObj && sireObj.dam)}</div>
+            <div class="pedigree-node"><small>DAM'S SIRE</small>${formatHorseNode(damObj && damObj.sire)}</div>
+            <div class="pedigree-node dam"><small>DAM'S DAM</small>${formatHorseNode(damObj && damObj.dam)}</div>
           </div>
         </div>
       `;
