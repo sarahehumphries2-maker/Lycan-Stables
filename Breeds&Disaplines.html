@@ -66,6 +66,131 @@
         80% { color: #00b4d8 }
         100% { color: #72efdd }
         }
+        /* Breeds & Disciplines Page Layout */
+    .bd-container {
+      max-width: 1150px;
+      margin: 35px auto 50px;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+
+    .bd-intro {
+      background-color: #1a1a1a;
+      border: 1px solid #333333;
+      border-left: 4px solid #9b2226;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+
+    .bd-intro h2 {
+      margin: 0 0 8px;
+      color: #ff4d6d;
+      font-size: 28px;
+    }
+
+    .bd-intro p {
+      margin: 0;
+      color: #cccccc;
+      line-height: 1.5;
+    }
+
+    /* Quick Jump Discipline Pills */
+    .discipline-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .discipline-pill {
+      background-color: #1a1a1a;
+      color: #4cc9f0;
+      border: 1px solid #4895ef;
+      border-radius: 20px;
+      padding: 8px 16px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .discipline-pill:hover {
+      background-color: #4895ef;
+      color: #121212;
+    }
+
+    /* Alphabetical Discipline Sections */
+    .discipline-section {
+      background-color: #1a1a1a;
+      border: 1px solid #333333;
+      border-top: 3px solid #4895ef;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+    }
+
+    .discipline-section h3 {
+      margin: 0 0 8px;
+      color: #4cc9f0;
+      font-size: 24px;
+    }
+
+    .discipline-desc {
+      margin: 0 0 18px;
+      color: #cccccc;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* 3-Column Breed Cards Inside Each Discipline */
+    .breed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .breed-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .breed-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .breed-card {
+      background-color: #121212;
+      border: 1px solid #333333;
+      border-left: 3px solid #9b2226;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .breed-card h4 {
+      margin: 0 0 6px;
+      color: #ffffff;
+      font-size: 18px;
+    }
+
+    .breed-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: #ff4d6d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .breed-card p {
+      margin: 0;
+      color: #bbbbbb;
+      font-size: 13px;
+      line-height: 1.5;
+    }
          </style>
     </head>
 <body>
@@ -85,3 +210,117 @@
         </nav>
         </body>
      </header>
+     <main class="bd-container">
+
+    <!-- Page Intro -->
+    <div class="bd-intro">
+      <h2>Breeds &amp; Disciplines</h2>
+      <p>Explore the 5 primary discipline categories at Lycan Stables—Dressage, Jumping, Speed, Utility, and Work—along with the breeds suited for each specialty.</p>
+    </div>
+
+    <!-- Quick-Jump Alphabetical Discipline Buttons -->
+    <div class="discipline-nav">
+      <a href="#dressage" class="discipline-pill">Dressage</a>
+      <a href="#jumping" class="discipline-pill">Jumping</a>
+      <a href="#speed" class="discipline-pill">Speed</a>
+      <a href="#utility" class="discipline-pill">Utility</a>
+      <a href="#work" class="discipline-pill">Work</a>
+    </div>
+
+    <!-- 1. DRESSAGE -->
+    <section id="dressage" class="discipline-section">
+      <h3>Dressage</h3>
+      <p class="discipline-desc">Precision flatwork, collection, and rhythm showcasing balance, responsiveness, and elegance.</p>
+      <div class="breed-grid">
+        <div class="breed-card">
+          <h4>Friesian</h4>
+          <span class="breed-tag">Primary Discipline: Dressage</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+        <div class="breed-card">
+          <h4>Lipizzaner</h4>
+          <span class="breed-tag">Primary Discipline: Dressage</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+        <div class="breed-card">
+          <h4>Kladruber</h4>
+          <span class="breed-tag">Primary Discipline: Dressage</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. JUMPING -->
+    <section id="jumping" class="discipline-section">
+      <h3>Jumping</h3>
+      <p class="discipline-desc">Courses and obstacles testing clean jump clearance, stride control, and sharp agility.</p>
+      <div class="breed-grid">
+        <div class="breed-card">
+          <h4>Murgese</h4>
+          <span class="breed-tag">Primary Discipline: Jumping</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SPEED -->
+    <section id="speed" class="discipline-section">
+      <h3>Speed</h3>
+      <p class="discipline-desc">Flat-out pace, quick acceleration, and responsive handling built for racing and sprint events.</p>
+      <div class="breed-grid">
+        <div class="breed-card">
+          <h4>Quarter Horse</h4>
+          <span class="breed-tag">Primary Discipline: Speed</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+        <div class="breed-card">
+          <h4>Nokota</h4>
+          <span class="breed-tag">Primary Discipline: Speed</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UTILITY -->
+    <section id="utility" class="discipline-section">
+      <h3>Utility</h3>
+      <p class="discipline-desc">Versatile all-rounders capable of adapting across trail, arena, and multi-discipline tasks.</p>
+      <div class="breed-grid">
+        <div class="breed-card">
+          <h4>Appaloosa</h4>
+          <span class="breed-tag">Primary Discipline: Utility</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+        <div class="breed-card">
+          <h4>Kentucky Saddler</h4>
+          <span class="breed-tag">Primary Discipline: Utility</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WORK -->
+    <section id="work" class="discipline-section">
+      <h3>Work</h3>
+      <p class="discipline-desc">Heavy draft power, stamina, and steady temperament suited for pulling, hauling, and ranch labor.</p>
+      <div class="breed-grid">
+        <div class="breed-card">
+          <h4>Ardennes</h4>
+          <span class="breed-tag">Primary Discipline: Work</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+        <div class="breed-card">
+          <h4>Breton</h4>
+          <span class="breed-tag">Primary Discipline: Work</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+        <div class="breed-card">
+          <h4>Suffolk Punch</h4>
+          <span class="breed-tag">Primary Discipline: Work</span>
+          <p>Add your breed notes, strengths, and recommended training stats here.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</html>
