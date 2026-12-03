@@ -651,9 +651,9 @@
     const closeModal = document.getElementById('closeModal');
     const modalImg = document.getElementById('modalImg');
     const modalName = document.getElementById('modalName');
-    const modalDetails = document.getElementById('modalDetails');
+    const modalStats = document.getElementById('modalStats');
     const modalPedigree = document.getElementById('modalPedigree');
-    const inquireLink = document.getElementById('inquireLink');
+    const modalInquireBtn = document.getElementById('modalInquireBtn');
 
     const catalogueHorses = herd.filter(h => h.stage !== 'Foal' && h.stage !== 'Weanling');
 
@@ -743,35 +743,42 @@
       const damObj = findHorse(horse.dam);
 
       modalImg.src = horse.img;
-      modalName.textContent = `${horse.name} ${horse.availability || ''}`;
-      modalDetails.innerHTML = `
+      modalName.textContent = horse.name;
+      modalStats.innerHTML = `
+        <li><strong>Availability:</strong> ${horse.availability || '❌'}</li>
         <li><strong>Breed:</strong> ${horse.breed}</li>
         <li><strong>Brand:</strong> ${horse.brand || '{LS}'}</li>
         <li><strong>Gender:</strong> ${genderText}</li>
         <li><strong>Origin:</strong> ${horse.origin || 'N/A'}</li>
+        <li><strong>Sire:</strong> ${formatHorseNode(horse.sire)}</li>
+        <li><strong>Dam:</strong> ${formatHorseNode(horse.dam)}</li>
         <li><strong>Personality:</strong> ${horse.personality || 'N/A'}</li>
         <li><strong>Height:</strong> ${horse.height || 'N/A'}</li>
-        <li><strong>Life Stage:</strong> ${horse.stage || 'Adult'}</li>
-        ${horse.price ? `<li><strong>Price:</strong> ${horse.price}</li>` : ''}
+        <li><strong>Bonding Level:</strong> ${horse.bonding || 'N/A'}</li>
+        <li><strong>Handling Level:</strong> ${horse.handing || 'N/A'}</li>
+        <li><strong>Speed:</strong> ${horse.speed || 'N/A'}</li>
+        <li><strong>Acceleration:</strong> ${horse.acceleration || 'N/A'}</li>
+        <li><strong>Price:</strong> ${horse.price || 'NOT FOR SALE'}</li>
       `;
 
       modalPedigree.innerHTML = `
-        <div class="pedigree-grid">
+        <h3>2-Generation Pedigree</h3>
+        <div class="pedigree-bracket">
           <div class="pedigree-col">
-            <div class="pedigree-node"><small>Sire</small>${formatHorseNode(horse.sire)}</div>
-            <div class="pedigree-node"><small>Dam</small>${formatHorseNode(horse.dam)}</div>
+            <div class="pedigree-box"><small>SIRE</small>${formatHorseNode(horse.sire)}</div>
+            <div class="pedigree-box"><small>DAM</small>${formatHorseNode(horse.dam)}</div>
           </div>
           <div class="pedigree-col">
-            <div class="pedigree-node"><small>Sire's Sire</small>${formatHorseNode(sireObj && sireObj.sire)}</div>
-            <div class="pedigree-node"><small>Sire's Dam</small>${formatHorseNode(sireObj && sireObj.dam)}</div>
-            <div class="pedigree-node"><small>Dam's Sire</small>${formatHorseNode(damObj && damObj.sire)}</div>
-            <div class="pedigree-node"><small>Dam's Dam</small>${formatHorseNode(damObj && damObj.dam)}</div>
+            <div class="pedigree-box"><small>SIRE'S SIRE</small>${formatHorseNode(sireObj && sireObj.sire)}</div>
+            <div class="pedigree-box"><small>SIRE'S DAM</small>${formatHorseNode(sireObj && sireObj.dam)}</div>
+            <div class="pedigree-box"><small>DAM'S SIRE</small>${formatHorseNode(damObj && damObj.sire)}</div>
+            <div class="pedigree-box"><small>DAM'S DAM</small>${formatHorseNode(damObj && damObj.dam)}</div>
           </div>
         </div>
       `;
 
-      if (inquireLink) {
-        inquireLink.href = `Ordering Info and Processes.html?horse=${encodeURIComponent(horse.name)}`;
+      if (modalInquireBtn) {
+        modalInquireBtn.href = `Ordering Info and Processes.html?horse=${encodeURIComponent(horse.name)}`;
       }
       profileModal.style.display = 'flex';
     }
@@ -809,9 +816,5 @@
       if (e.target === profileModal) profileModal.style.display = 'none';
     });
   </script>
-</body>
-</html>
-
- 
 </body>
 </html>
