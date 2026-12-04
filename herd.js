@@ -99,7 +99,7 @@ const herd = [
     img: "20261202_213857.jpg",           
     sire: "Diego",  
     dam: "Banshee", 
-    stage: "Foal",
+    stage: "Adult",
     personality: "Attached",
     height: "15.1 hh",
     brand: "{LS}",
@@ -117,7 +117,7 @@ const herd = [
      img: "20261202_213753.jpg",           
      sire: "Spot",   
      dam: "Shimmer",
-     stage: "Foal",
+     stage: "Adult",
      personality: "Green",
      height: "15hh",
      brand: "{LS}",
@@ -152,6 +152,7 @@ const herd = [
   {
     name: "Clancie",
     gender: "F",
+    brand: "N/A",
     breed: "Knabstrupper",
     img: "Untitled design.png",
     sire: "",
@@ -166,7 +167,7 @@ const herd = [
     stage: "Adult",
     active: false,
     availability: "❌",
-    coat: "Roan"
+    coat: "Dapple"
   },
   { name: "Musket",   
     gender: "F", 
@@ -183,7 +184,8 @@ const herd = [
     speed: "5/6",
     acceleration: "5/6",
     price: "TBD",
-    availability: "✅"
+    availability: "✅",
+    coat: ""
    },
   { name: "Banshee",  
     gender: "F", 
@@ -207,7 +209,11 @@ const herd = [
     breed: "Ardennes",  
     img: "20261201_090745.jpg",           
     sire: "",       
-    dam: "" },
+    dam: "",
+    coat: "Solid",
+    origin: "Wild Caught",
+    personality: ""
+  },
   { name: "Shimmer",  
     gender: "F", 
     breed: "Breton",      
@@ -242,27 +248,34 @@ const herd = [
     breed: "Lipizzaner",     
     img: "20261202_213833.jpg",           
     sire: "Pizza",  
-    dam: "Cherry" },
+    dam: "Cherry",
+    stage: "Adult",
+    origin: "Bred"
+  },
   { name: "Shade",    
     gender: "F", 
     breed: "Friesian",       
     img: "20261202_213720.jpg",           
     sire: "Shadow", 
-    dam: "Luna" },
+    dam: "Luna",
+    stage: "Adult"    
+  },
 
   // Youngsters (change gender to "M" or "F" once known!)
   { name: "Phantom",  
-    gender: "TBD", 
+    gender: "M", 
     breed: "Nokota",     
     img: "Untitled design.png",           
     sire: "Boo",    
     dam: "Casper" },
   { name: "Ember",    
-    gender: "TBD", 
-    breed: "TBD", 
+    gender: "M", 
+    breed: "Friesian", 
     img: "Untitled design.png",         
     sire: "Shadow", 
-    dam: "Nutmeg" },
+    dam: "Nutmeg",
+    stage: "Foal"
+  },
   {
     name: "Venus",
     gender: "TBD",
@@ -280,7 +293,7 @@ const herd = [
     speed: "",
     price: "",
     availability: "❌",
-    img: "Untitled design.png"
+    img: "Untitled design.png",
   },
   {
     name: "Diablo",
@@ -298,10 +311,11 @@ const herd = [
     speed: "",
     price: "",
     availability: "❌",
-    img: "Untitled design.png"
+    img: "Untitled design.png",
+    stage: "Foal"
   },
   {
-    name: "IDK LOL",
+    name: "Crumble",
     gender: "TBD",
     breed: "TBD",
     coat: "TBD",
@@ -316,7 +330,8 @@ const herd = [
     speed: "",
     price: "",
     availability: "❌",
-    img: "Untitled design.png" 
+    img: "Untitled design.png",
+    stage: "Foal" 
   },
 
   // Sold / Reference-Only Ancestors (hidden from dropdown, kept so future generations still trace them!)
