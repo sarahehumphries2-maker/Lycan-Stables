@@ -301,7 +301,22 @@ const herd = [
     img: "Untitled design.png"
   },
   {
-    name: "IDK LOL"
+    name: "IDK LOL",
+    gender: "TBD",
+    breed: "TBD",
+    coat: "TBD",
+    brand: "{LS}",
+    origin: "Bred",
+    sire: "Speckles",
+    dam: "Biscoff",
+    personality: "TBD",
+    height: "",
+    bonding: "",
+    handling: "",
+    speed: "",
+    price: "",
+    availability: "❌",
+    img: "Untitled design.png" 
   },
 
   // Sold / Reference-Only Ancestors (hidden from dropdown, kept so future generations still trace them!)
