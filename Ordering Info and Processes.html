@@ -384,8 +384,8 @@
         <p style="margin: 0;">No specific horse selected yet... <strong>"Inquire About This Horse"</strong> on any listing in <a href="Horses For Sale.html" style="color: #4cc9f0;">Horses For Sale</a> or <a href="index.html" style="color: #4cc9f0;">Stable Catalogue</a> to auto-fill the horse's name and in-game price bracket here!</p>
       `;
     }
-
-    {discordTemplate.textContent =
+function updateDiscordTemplate() {
+    discordTemplate.textContent =
 `--- LYCAN STABLES ORDER FORM ---
 Horse / Pairing: ${itemLabel}
 Listed Price Bracket: ${priceLabel}
@@ -394,7 +394,7 @@ Server:
 Preferred Transfer Time & Time Zone: 
 Payment Method: In-Game Currency Only`;
 }
-updateDiscordTemplate();
+
 
 document.querySelectorAll('input[name="foalTraining"]').forEach(radio => {
     radio.addEventListener('change', (e) => {
