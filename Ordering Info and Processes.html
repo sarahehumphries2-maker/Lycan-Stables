@@ -360,18 +360,18 @@
       }
     } else if (pairParam) {
       itemLabel = `Breeding Pairing Request: ${pairParam}`;
-      priceLabel = 'In-Game Currency (Confirm stud/foal fee on Discord)';
+      priceLabel = '$700 Base Rate (Untrained Foal) Trained Foals Priced Higher (Additional $300)';
       inquiryDisplay.innerHTML = `
         <div class="selected-inquiry-card">
           <div>
             <h3 style="margin: 0 0 4px; color: #ffffff; font-size: 20px;">Breeding Request: ${pairParam}</h3>
-            <div class="price-bracket">Price Bracket: In-Game Currency (Confirm via Discord)</div>
+            <div class="price-bracket">Price Bracket: $700 Base (Untrained) &bull; Trained (Additional $300)</div>
           </div>
         </div>
       `;
     } else {
       inquiryDisplay.innerHTML = `
-        <p style="margin: 0;">No specific horse selected yet—click <strong>"Inquire About This Horse"</strong> on any listing in <a href="Horses For Sale.html" style="color: #4cc9f0;">Horses For Sale</a> or <a href="index.html" style="color: #4cc9f0;">Stable Catalogue</a> to auto-fill the horse's name and in-game price bracket here!</p>
+        <p style="margin: 0;">No specific horse selected yet... <strong>"Inquire About This Horse"</strong> on any listing in <a href="Horses For Sale.html" style="color: #4cc9f0;">Horses For Sale</a> or <a href="index.html" style="color: #4cc9f0;">Stable Catalogue</a> to auto-fill the horse's name and in-game price bracket here!</p>
       `;
     }
 
