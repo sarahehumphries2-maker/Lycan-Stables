@@ -68,7 +68,7 @@ const herd = [
     bonding: "",
     acceleration: "",
     speed: "",
-    price: "1200",
+    price: "$1200",
     availability: "✅",
   },
   { name: "Boo",      
