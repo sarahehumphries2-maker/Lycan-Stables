@@ -489,7 +489,7 @@ const herd = [
     dam: "Calancie",
     personality: "Cow Horse",
     height: "16 hh",
-    stage: "Foal",
+    stage: "Adult",
     bonding: "",
     handling: "",
     speed: "",
