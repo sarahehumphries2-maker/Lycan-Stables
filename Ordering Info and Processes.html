@@ -360,13 +360,23 @@
       }
     } else if (pairParam) {
       itemLabel = `Breeding Pairing Request: ${pairParam}`;
-      priceLabel = '$700 Base Rate (Untrained Foal) Trained Foals Priced Higher (Additional $300)';
+      priceLabel = '$700 Base Rate (Untrained Foal)';
       inquiryDisplay.innerHTML = `
-        <div class="selected-inquiry-card">
-          <div>
+        <div class="selected-inquiry-card" style="flex-direction: column; align-items: flex-start;">
             <h3 style="margin: 0 0 4px; color: #ffffff; font-size: 20px;">Breeding Request: ${pairParam}</h3>
-            <div class="price-bracket">Price Bracket: $700 Base (Untrained) &bull; Trained (Additional $300)</div>
-          </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0;">
+                <label style="background: #1a1a1a; border: 1px solid #4895ef; 
+                border-radius: 8px; padding: 8px 12px; color: #ffffff; 
+                cursor: pointer; font-size: 14px;">
+                  <input type="radio" name="foalTraining" value="untrained" checked> Untrained Foal ($700)
+                </label>
+                <label style="background: #1a1a1a; border: 1px solid #9b2226; 
+                border-radius: 8px; padding: 8px 12px; color: #ffffff; 
+                cursor: pointer; font-size: 14px;">
+                  <input type="radio" name="foalTraining" value="untrained" checked> Trained Foal (+$300 &rarr; $1000)
+                </label>
+                </div>
+            <div class="price-bracket" id="dynamicPairPrice">Price Bracket: $700 (Untrained Foal)</div>
         </div>
       `;
     } else {
@@ -375,7 +385,7 @@
       `;
     }
 
-    discordTemplate.textContent =
+    {discordTemplate.textContent =
 `--- LYCAN STABLES ORDER FORM ---
 Horse / Pairing: ${itemLabel}
 Listed Price Bracket: ${priceLabel}
@@ -383,7 +393,21 @@ Name & In-Game Username:
 Server: 
 Preferred Transfer Time & Time Zone: 
 Payment Method: In-Game Currency Only`;
+}
+updateDiscordTemplate();
 
+document.querySelectorAll('input[name="foalTraining"]').forEach(radio => {
+    radio.addEventListener('change', (e) => {
+        if (e.target.value === 'trained') {
+            priceLabel = '$1000 (Trained Foal = $700 Base + $300 Training)';
+        } else {
+            priceLabel = '$700 (Untrained Foal)';
+        }
+        const badge = document.getElementById('dynamicPairPrice');
+        if (badge) badge.textContent = `Price Bracket: ${priceLabel}`;
+        updateDiscordTemplate();
+    });
+});
     copyOrderBtn.addEventListener('click', () => {
       navigator.clipboard.writeText(discordTemplate.textContent);
       copyOrderBtn.textContent = 'Copied to Clipboard!';
