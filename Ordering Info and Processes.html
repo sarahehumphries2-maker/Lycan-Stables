@@ -385,6 +385,7 @@
       `;
     }
 function updateDiscordTemplate() {
+  if (!discordTemplate) return;
     discordTemplate.textContent =
 `--- LYCAN STABLES ORDER FORM ---
 Horse / Pairing: ${itemLabel}
