@@ -248,3 +248,148 @@
         </nav>
         </body>
      </header>
+<main class="order-container">
+
+    <!-- BOX 1: Selected Horse / Inquiry & In-Game Price Bracket -->
+    <section class="order-box">
+      <h2>Selected Horse &amp; Price Bracket</h2>
+      <div id="inquiryDisplay"></div>
+    </section>
+
+    <!-- BOX 2: Order Policy Table -->
+    <section class="order-box blue-accent">
+      <h2>Order Policy</h2>
+      <p>Please review all Lycan Stables reservation and transfer guidelines before submitting your order on Discord.</p>
+      <table class="policy-table">
+        <tbody>
+          <tr>
+            <th>Max Reservation Limit</th>
+            <td>Maximum of <strong>2 horses</strong> reserved per buyer at one time.</td>
+          </tr>
+          <tr>
+            <th>Max Hold Duration</th>
+            <td>Reserved horses (&#9203;) are held for up to <strong>48 hours</strong> unless a later transfer time is agreed upon in advance.</td>
+          </tr>
+          <tr>
+            <th>Queue Allocation</th>
+            <td>Orders and breeding requests are handled strictly <strong>first-come, first-served</strong> based on Discord message timestamp.</td>
+          </tr>
+          <tr>
+            <th>Handover Sequence</th>
+            <td>Confirm details &amp; server &rarr; Meet at stable/agreed spot &rarr; Verify horse stats in-game &rarr; Complete in-game currency payment &amp; transfer.</td>
+          </tr>
+          <tr>
+            <th>Order Chat</th>
+            <td>All inquiries, scheduling, and transfer coordination take place exclusively through <strong>Discord DMs / Order Tickets</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- BOX 3: How to Order & Required Details -->
+    <section class="order-box">
+      <h2>How to Order (Discord)</h2>
+      <p>To claim a horse or request a breeding pairing, send a message on <strong>Discord</strong> with all required details below so we can coordinate a smooth in-game transfer.</p>
+
+      <ul class="discord-details-list">
+        <li>
+          <strong>1. Ordering Platform</strong>
+          Message <strong>Lycan Stables on Discord</strong> with the horse or pairing you are requesting.
+        </li>
+        <li>
+          <strong>2. Your Name &amp; In-Game Username</strong>
+          Provide your Discord name and exact in-game character name so we can find you in the server.
+        </li>
+        <li>
+          <strong>3. Preferred Transfer Time &amp; Time Zone</strong>
+          Include the days/times you are available <em>and your time zone</em> (e.g., EST, PST, GMT) so we can match schedules.
+        </li>
+        <li>
+          <strong>4. Server &amp; Accepted Currency</strong>
+          Specify your server name/region. <strong>Currency Accepted: In-game money only</strong> (no real-world currency or outside trades unless pre-approved).
+        </li>
+      </ul>
+
+      <p style="margin-bottom: 8px;"><strong>Quick Discord Order Template (Auto-Filled):</strong></p>
+      <div class="copy-template-box" id="discordTemplate"></div>
+      <button type="button" class="copy-btn" id="copyOrderBtn">Copy Discord Order Form</button>
+    </section>
+
+  </main>
+
+  <script src="herd.js"></script>
+  <script>
+    const inquiryDisplay = document.getElementById('inquiryDisplay');
+    const discordTemplate = document.getElementById('discordTemplate');
+    const copyOrderBtn = document.getElementById('copyOrderBtn');
+
+    const params = new URLSearchParams(window.location.search);
+    const horseParam = params.get('horse');
+    const pairParam = params.get('pair');
+
+    let itemLabel = 'General Inquiry (Browse Horses For Sale or Breeding Services first)';
+    let priceLabel = 'See individual horse listing (In-Game Currency Only)';
+
+    if (horseParam) {
+      const match = herd.find(h => h.name.toLowerCase() === horseParam.trim().toLowerCase());
+      if (match) {
+        const displayPrice = match.price ? match.price : 'Contact on Discord for In-Game Price';
+        itemLabel = `${match.brand || '{LS}'} ${match.name} (${match.breed})`;
+        priceLabel = displayPrice;
+
+        inquiryDisplay.innerHTML = `
+          <div class="selected-inquiry-card">
+            <img src="${match.img}" alt="${match.name}">
+            <div>
+              <h3 style="margin: 0 0 4px; color: #ffffff; font-size: 20px;">${match.brand || '{LS}'} ${match.name}</h3>
+              <div style="color: #cccccc; font-size: 14px;">${match.breed} &bull; Status: ${match.availability || '❌'}</div>
+              <div class="price-bracket">Price Bracket: ${displayPrice}</div>
+            </div>
+          </div>
+        `;
+      } else {
+        itemLabel = horseParam;
+        inquiryDisplay.innerHTML = `
+          <div class="selected-inquiry-card">
+            <div>
+              <h3 style="margin: 0 0 4px; color: #ffffff; font-size: 20px;">${horseParam}</h3>
+              <div class="price-bracket">Price Bracket: Contact on Discord for In-Game Price</div>
+            </div>
+          </div>
+        `;
+      }
+    } else if (pairParam) {
+      itemLabel = `Breeding Pairing Request: ${pairParam}`;
+      priceLabel = 'In-Game Currency (Confirm stud/foal fee on Discord)';
+      inquiryDisplay.innerHTML = `
+        <div class="selected-inquiry-card">
+          <div>
+            <h3 style="margin: 0 0 4px; color: #ffffff; font-size: 20px;">Breeding Request: ${pairParam}</h3>
+            <div class="price-bracket">Price Bracket: In-Game Currency (Confirm via Discord)</div>
+          </div>
+        </div>
+      `;
+    } else {
+      inquiryDisplay.innerHTML = `
+        <p style="margin: 0;">No specific horse selected yet—click <strong>"Inquire About This Horse"</strong> on any listing in <a href="Horses For Sale.html" style="color: #4cc9f0;">Horses For Sale</a> or <a href="index.html" style="color: #4cc9f0;">Stable Catalogue</a> to auto-fill the horse's name and in-game price bracket here!</p>
+      `;
+    }
+
+    discordTemplate.textContent =
+`--- LYCAN STABLES ORDER FORM ---
+Horse / Pairing: ${itemLabel}
+Listed Price Bracket: ${priceLabel}
+Name & In-Game Username: 
+Server: 
+Preferred Transfer Time & Time Zone: 
+Payment Method: In-Game Currency Only`;
+
+    copyOrderBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(discordTemplate.textContent);
+      copyOrderBtn.textContent = 'Copied to Clipboard!';
+      setTimeout(() => { copyOrderBtn.textContent = 'Copy Discord Order Form'; }, 2000);
+    });
+  </script>
+
+</body>
+</html>
