@@ -341,8 +341,8 @@
         <h1>Lycan Stables</h1>
 
         <nav class="nav-links">
-            <a href="Homepage.html">Home</a>
-            <a href="index.html">Stable Catalogue</a>
+            <a href="index.html">Home</a>
+            <a href="Catalogue.html">Stable Catalogue</a>
             <a href="Horses For Sale.html">Horses for Sale</a>
             <a href="Foals.html" class="active">Foals</a>
             <a href="BreedingPairs.html">Breeding Services</a>
@@ -425,7 +425,7 @@
         if (match.stage === 'Foal' || match.stage === 'Weanling') {
           return `<span class="pedigree-link" onclick="openHorseByName('${match.name}')">${match.name}</span>`;
         }
-        return `<a class="pedigree-link" href="index.html?horse=${encodeURIComponent(match.name)}">${match.name}</a>`;
+        return `<a class="pedigree-link" href="Catalogue.html?horse=${encodeURIComponent(match.name)}">${match.name}</a>`;
       }
       return `<span>${name}</span>`;
     }
