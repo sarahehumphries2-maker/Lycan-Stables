@@ -555,3 +555,30 @@ const herd = [
     availability: "💸"
   }
 ];
+
+
+/* =========================================================
+   COPY-PASTE TEMPLATE FOR NEW HORSES (IGNORED BY WEBSITE)
+   Copy everything between { and }, and paste inside herd = [
+   =========================================================
+  {
+    name: "",
+    breed: "",
+    brand: "{LS}",
+    gender: "M" or "F"
+    origin: "Bred" or "Wild Caught"
+    sire: "",
+    dam: "",
+    personality: "",
+    height: "",
+    stage: "Adult" or "Foal"
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "#/4",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌", "✅" "⏳" "💸"
+    img: "" 
+  },
+========================================================= */
