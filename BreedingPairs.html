@@ -222,8 +222,12 @@
   <script src="herd.js"></script>
 
   <script>
-        const breedFilter = document.getElementById('breedingBreedFilter');
+    const picker = document.getElementById('horsePicker');
+    const summaryBox = document.getElementById('selectedSummary');
+    const matchesGrid = document.getElementById('matchesGrid');
+    const breedFilter = document.getElementById('breedingBreedFilter');
     const searchInput = document.getElementById('breedingSearchInput');
+
 
     // 1. Grab all active adult breeding horses sorted A–Z
     const breedingPool = herd
