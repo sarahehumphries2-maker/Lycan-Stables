@@ -138,7 +138,7 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "",
-     availability: ""
+     availability: "❌"
     },
     {
      name: "Rusty",
@@ -156,7 +156,7 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: ""
+     availability: "❌"
     },
     {
       name: "Speckles",
@@ -174,7 +174,7 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: ""
+     availability: "❌"
     },
     {
       name: "Yeti",
@@ -192,7 +192,7 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: ""
+     availability: "❌"
     },
     {
       name: "Zebra",
@@ -210,7 +210,7 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: ""
+     availability: "❌"
     },
 
   // Mares (F)
@@ -303,7 +303,7 @@ const herd = [
     speed: "3/5",
     acceleration: "3/5",
     price: "$1000",
-    availability: ""
+    availability: "✅"
   },
   { name: "Shimmer",  
     gender: "F", 
@@ -320,7 +320,7 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: ""
+    availability: "✅"
   },
   { name: "Nutmeg",   
     gender: "F", 
@@ -337,7 +337,7 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: ""
+    availability: "❌"
   },
   { name: "Luna",    
     gender: "F", 
@@ -354,7 +354,7 @@ const herd = [
     speed: "4/6",
     acceleration: "4/6",
     price: "TBD",
-    availability: ""
+    availability: "✅"
   },
   { name: "Biscoff",  
     gender: "F", 
@@ -371,7 +371,7 @@ const herd = [
     speed: "5/7",
     acceleration: "4/6",
     price: "TBD",
-    availability: "" 
+    availability: "✅" 
   },
   { name: "Casper",   
     gender: "F", 
@@ -388,7 +388,7 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "" 
+    availability: "❌" 
   },
   { name: "Nugget",   
     gender: "F", 
@@ -405,7 +405,7 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: ""
+    availability: "❌"
   },
   { name: "Shade",    
     gender: "F", 
@@ -422,7 +422,7 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: ""    
+    availability: "❌"    
   },
   {
     name: "Dusty",
@@ -441,7 +441,7 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: ""
+     availability: "✅"
   },
 
   // Youngsters (change gender to "M" or "F" once known!)
@@ -460,7 +460,7 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "" 
+    availability: "❌" 
   },
   { name: "Onyx",    
     gender: "M", 
@@ -477,7 +477,7 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: ""
+    availability: "❌"
   },
   {
     name: "Venus",
