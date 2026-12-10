@@ -233,6 +233,7 @@
     const breedingPool = herd
       .filter(h => h.stage !== 'Foal' && h.stage !== 'Weanling' && h.active !== false)
       .sort((a, b) => a.name.localeCompare(b.name));
+      const activeHerd = breedingPool;
 
     // 2. Auto-fill the Breed filter dropdown A–Z
     const uniqueBreeds = [...new Set(breedingPool.map(h => h.breed).filter(Boolean))].sort();
