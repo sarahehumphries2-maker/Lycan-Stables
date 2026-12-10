@@ -198,17 +198,22 @@
             <a href="Breeds&Disaplines.html">Breeds &amp; Disciplines</a>
             <a href="Ordering Info and Processes.html">Order Details &amp; Processes</a>
         </nav>
-        </body>
+        
      </header>
      <main class="pairing-container">
     <div class="pairing-selector-box">
       <h2>Breeding Services &amp; Pairing Matcher</h2>
       <p>Select any horse from our active breeding herd to automatically view every compatible outcross match (opposite gender with zero shared ancestors across all generations).</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 14px;">
+        <select id="breedingBreedFilter" style="padding: 10px 14px; border-radius: 8px; background: #121212; color: #ffffff; border: 1px solid #4895ef; font-size: 14px; cursor: pointer;">
+          <option value="all">Filter by Breed (All Breeds)</option>
+        </select>
+        <input type="text" id="breedingSearchInput" placeholder="Search horse name..." style="padding: 10px 14px; border-radius: 8px; background: #121212; color: #ffffff; border: 1px solid #4895ef; font-size: 14px; min-width: 220px;">
+      </div>
       <select id="horsePicker">
         <option value="">-- Choose a Horse --</option>
       </select>
     </div>
-
     <div id="selectedSummary" class="selected-horse-summary"></div>
     <div id="matchesGrid" class="matches-grid"></div>
   </main>
@@ -217,18 +222,52 @@
   <script src="herd.js"></script>
 
   <script>
-    const picker = document.getElementById('horsePicker');
-    const summaryBox = document.getElementById('selectedSummary');
-    const matchesGrid = document.getElementById('matchesGrid');
+        const breedFilter = document.getElementById('breedingBreedFilter');
+    const searchInput = document.getElementById('breedingSearchInput');
 
-    const activeHerd = herd.filter(h => h.active !== false);
+    // 1. Grab all active adult breeding horses sorted A–Z
+    const breedingPool = herd
+      .filter(h => h.stage !== 'Foal' && h.stage !== 'Weanling' && h.active !== false)
+      .sort((a, b) => a.name.localeCompare(b.name));
 
-    [...activeHerd].sort((a, b) => a.name.localeCompare(b.name)).forEach(horse => {
+    // 2. Auto-fill the Breed filter dropdown A–Z
+    const uniqueBreeds = [...new Set(breedingPool.map(h => h.breed).filter(Boolean))].sort();
+    uniqueBreeds.forEach(breed => {
       const opt = document.createElement('option');
-      opt.value = horse.name;
-      opt.textContent = `${horse.name} (${horse.gender === 'M' ? 'Stallion' : horse.gender === 'F' ? 'Mare' : 'Gender TBD'} • ${horse.breed})`;
-      picker.appendChild(opt);
+      opt.value = breed;
+      opt.textContent = breed;
+      breedFilter.appendChild(opt);
     });
+
+    // 3. Re-build #horsePicker whenever Breed or Search changes
+    function updateHorsePicker() {
+      const selectedBreed = breedFilter.value;
+      const query = searchInput.value.trim().toLowerCase();
+      const currentChoice = picker.value;
+
+      picker.innerHTML = '<option value="">-- Choose a Horse --</option>';
+
+      breedingPool.forEach(horse => {
+        const matchesBreed = selectedBreed === 'all' || horse.breed === selectedBreed;
+        const matchesSearch = !query || horse.name.toLowerCase().includes(query) || horse.breed.toLowerCase().includes(query);
+
+        if (matchesBreed && matchesSearch) {
+          const opt = document.createElement('option');
+          opt.value = horse.name;
+          const genderLabel = horse.gender === 'M' ? 'Stallion' : 'Mare';
+          opt.textContent = `${horse.name} (${horse.breed} • ${genderLabel})`;
+          picker.appendChild(opt);
+        }
+      });
+
+      if ([...picker.options].some(o => o.value === currentChoice)) {
+        picker.value = currentChoice;
+      }
+    }
+
+    breedFilter.addEventListener('change', updateHorsePicker);
+    searchInput.addEventListener('input', updateHorsePicker);
+    updateHorsePicker();
 
     function getAllAncestors(horseName, visited = new Set()) {
       if (!horseName || visited.has(horseName)) return visited;
@@ -288,3 +327,5 @@
       });
     });
   </script>
+</body>
+</html>
