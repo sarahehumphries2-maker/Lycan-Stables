@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lycan Stables</title>
+<style>
+    body { 
+        background-color: #121212;
+        color: #ffffff; 
+        font-family: Arial, sans-serif;
+        margin: 0;
+    }
+    /* 2-inch top banner */
+    .top-banner {
+        min-height: 96px;
+        height: auto;
+        background-color: #1f1f1f;
+        border-bottom: 2px solid #780000;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 18px;
+        padding: 10px 30px;
+    }
+
+    .nav-links {
+        margin-left: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px 20px;
+        max-width: 720px;
+    }
+
+    .nav-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .nav-links a:hover, 
+    .nav-links a.active {
+        color: #4895ef
+    }
+
+    .top-banner .logo {
+        height: 75px;
+        width: auto;
+        border-radius: 8px;
+    }
+    .top-banner h1 {
+        margin: 0;
+        font-family: Brush Script MT, Segoe Script, cursive;
+        font-size: 46px;
+        font-weight: normal;
+        animation: textColorShift 12s infinite alternate ease-in-out;
+    }
+@keyframes textColorShift {
+        0% { color: #780000; }
+        20% { color: red; }
+        40% { color: #c77dff; }
+        60% { color: #4895ef }
+        80% { color: #00b4d8 }
+        100% { color: #72efdd }
+        }
+
+    /* Search and Filter Bar */
+    .filter-bar {
+        max-width: 1400px;
+        margin: 25px auto 0;
+        padding: 0 20px;
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+    }
+    .filter-bar input,
+    .filter-bar select,
+    .filter-bar button {
+        padding: 10px 15px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: 1px solid #333333;
+        background-color: tan;
+        color: green;
+    }
+    .filter-bar input {
+        min-width: 240px;
+        color: green;
+    }
+    .filter-bar button {
+        background-color: tan;
+        cursor: pointer;
+    }
+    .filter-bar button:hover {
+        background-color: tan;
+    }
+
+    /* Fits Cards Side-by-side and wraps neatly*/
+    .content {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16 px;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 25px 20px;
+    }
+
+    /* Full-Width Catalogue Title + Intro Under Search Bar*/
+    .catalogue-header {
+        grid-column: 1 / -1;
+        text-align: center;
+        background-color: #1a1a1a;
+        border: 1px solid #333333;
+        border-left: 4px solid #9b2226;
+        border-radius: 10px;
+        padding: 18px 25px;
+        margin-bottom: 10px;
+    }
+    .catalogue-header h2 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        color: #ff4d6d;
+        letter-spacing: 1px;
+    }
+    .catalogue-header p {
+        margin: 0 auto;
+        max-width: 850px;
+        color:#dddddd;
+        font-size: 15px;
+        line-height: 1.5;
+    }
+    
+    /*Side-byside layout: image on left, Details Centered on right*/
+    .horse-card {
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        background-color: #1a1a1a;
+        border-radius: 12px;
+        padding: 15px;
+        cursor: pointer;
+        width: 170px;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .horse-card:hover {
+        transform:translateY(-4px);
+        border-color:#4895ef;
+    }
+    .horse-card::after {
+        content:attr(data-availability);
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background-color: rgba(18, 18, 18, 0.85);
+        border: 1px solid #333333;
+        border-radius: 8px;
+        padding: 4px 7px;
+        font-size: 16px;
+        line-height: 1;
+    }
+    .horse-card img {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+    }
+    .horse-info {
+        width:100%;
+    }
+    .horse-info h2 {
+        margin: 0 0 8px;
+        font-size: 20px;
+    }
+    .horse-info ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        line-height: 1.6;
+        font-size: 14px;
+        color: #dddddd;
+    }
+    @media (max-width: 950px) {
+        .content{
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (max-width: 550px) {
+        .content {
+            grid-template-columns: 1fr;
+        }
+    }
+    #noResults {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-size: 18px;
+        color: tan;
+        display: none;
+    }
+    .extra-design img {
+        width: 90%;
+        max-width: 600px;
+        border-radius: 10px;
+    }
+
+    /* Clickable Horse Cards */
+    .horse-card {
+        cursor: pointer;
+        transition: translateY(-4px);
+        border-color: #4895ef;
+    }
+
+    /* Dark Backdrop */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        box-sizing: border-box;
+        z-index: 1000;
+    }
+    /* Pop-up profile Box*/
+    .modal-box {
+        background-color: #1f1f1f;
+        border: 2px solid #9b2226;
+        border-radius: 14px;
+        max-width: 900px;
+        width: 100%;
+        padding: 25px;
+        position: relative;
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        color: #ffffff;
+    }
+
+    .modal-left {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        min-width: 240px;
+    }
+
+    .modal-left img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    
+    .close-btn {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 28px;
+        background: none;
+        color: #ffffff;
+        cursor: pointer;
+        z-index: 20;
+    }
+    .close-btn:hover {
+        color: #780000;
+    }
+    @media (max-width: 600px) {
+        .modal-box {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+    .modal-right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    /* 2 Gen Pedigree */
+    .pedigree-section {
+        flex: 1;
+        margin-top: 10px;
+        padding-left: 24px;
+        border-left: 1px solid #333333;
+    }
+    @media (max-width: 750px) {
+        .modal-box {
+            flex-direction: column;
+        }
+        .pedigree-section {
+            width: 100%;
+            padding-left: 0;
+            border-left: none;
+            border-top: 1px solid #333333;
+            padding-top: 15px;
+        }
+    }
+
+    .pedigree-section h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+        color: #780000;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .pedigree-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .pedigree-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .pedigree-node {
+        background-color: #121212;
+        border: 1px solid transparent;
+        border-left: 3px solid #4895ef;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .pedigree-node.dam {
+        border-left-color: #780000;
+    }
+
+    .pedigree-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        color: #999999;
+        margin-bottom: 2px;
+    }
+
+    .pedigree-link {
+        color: #4cc9f0;
+        text-decoration: underline;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .pedigree-link:hover {
+        color: #ff4d6d;
+    }
+
+    .roster-categories {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+    .roster-header {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+    .roster-header h2 {
+        font-size: 28px;
+        color: #ff4d6d;
+        margin: 0 0 8px;
+    }
+    .roster-header p {
+        color:#dddddd;
+        max-width: 750px;
+        margin: 0 auto;
+        line-height: 1.5;
+    }
+    .category-cards-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .cat-card {
+        background-color: #1a1a1a;
+        border: 1px solid #333333;
+        border-top: 3px solid #9b2226;
+        border-radius: 12px;
+        padding: 22px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 28px;
+        text-align: left;
+    }
+    .cat-card:nth-child(even) {
+        flex-direction: row-reverse;
+        border-left: 1px solid #333333;
+        border-right: 4px solid #4895ef;
+    }
+    .cat-card img {
+        width: 280px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+    @media (max-width: 750px) {
+        .cat-card,
+        .cat-card:nth-child(even) {
+            flex-direction: column;
+        }
+        .cat-card img {
+            width: 100%;
+        }
+    }
+    .cat-card h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        color:#4cc9f0;
+    }
+    .cat-card p {
+        color: #cccccc;
+        font-size: 14px;
+        line-height: 1.5;
+        margin: 0 0 16px;
+    }
+    .action-btn {
+        display: inline-block;
+        padding: 10px 18px;
+        background-color: #9b2226;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 8px;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    .action-btn:hover {
+        background-color: #4895ef;
+    }
+    /* Claim a Horse Split Banner */
+    .claim-banner {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 25px;
+        background-color: #1a1a1a;
+        border: 2px solid #780000;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        box-sizing: border-box;
+    }
+    .claim-banner img {
+        width: 280px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex-shrink: 0;
+    }
+    .claim-banner-text p {
+        color: #dddddd;
+        line-height: 1.6;
+        margin: 0 0 18px;
+    }
+    /*Collapsible Searchable Stable Archive*/
+    details.archive-dropdown {
+        max-width: 1250px;
+        margin: 30px auto 50px;
+        background-color: #161616;
+        border: 2px solid #4895ef;
+        border-radius: 12px;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    details.archive-dropdown > summary {
+        font-size: 24px;
+        font-weight: bold;
+        color:#4cc9f0;
+        cursor: pointer;
+        text-align: center;
+        padding: 6px;
+    }
+    details.archive-dropdown > summary p {
+        font-size: 15px;
+        font-weight: normal;
+        color: #dddddd;
+        max-width: 750px;
+        margin: 8px auto 0;
+    }
+    @media (max-width: 750px) {
+        .claim-banner {
+            flex-direction: column;
+        }
+        .claim-banner img {
+            width: 100%;
+        }
+    }
+    .pedigree-bracket {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .pedigree-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 10px;
+    }
+
+    .pedigree-box {
+      background-color: #141414;
+      border: 1px solid #333333;
+      border-left: 3px solid #4895ef;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #ffffff;
+    }
+    .pedigree-box.dam {
+        border-left: #780000;
+    }
+    .pedigree-box small {
+      display: block;
+      color: #888888;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+
+    </style>
+    </head>
+    <body>
+    <!-- Top Banner with Title on Left & Logo on Right -->
+     <header class="top-banner">
+        <img src="LYCAN.png" alt="Lycan Stables Logo" class="logo">
+        <h1>Lycan Stables</h1>
+
+        <nav class="nav-links">
+            <a href="Homepage.html">Home</a>
+            <a href="index.html" class="active">Stable Catalogue</a>
+            <a href="Horses For Sale.html">Horses for Sale</a>
+            <a href="Foals.html">Foals</a>
+            <a href="BreedingPairs.html">Breeding Services</a>
+            <a href="Breeds&Disaplines.html">Breeds &amp; Disciplines</a>
+            <a href="Ordering Info and Processes.html">Order Details &amp; Processes</a>
+        </nav>
+     </header>
+
+     <!--1. Stable Roster Categories 3-Card Grid -->
+     <section class="roster-categories">
+        <div class="roster-header">
+            <h2>Stable Roster Categories</h2>
+            <p>Our stable catalogue includes every horse currently residing with us as well as our past alumni. Use these designations to check availability status, pedigree records, and age divisions.</p>
+        </div>
+        <div class="category-cards-grid">
+            <!--Available Stock-->
+            <div class="cat-card">
+            <img src="20261201_090801.jpg" alt="Available Stock">
+            <div class="cat-card-text">
+            <h3>Available Stock</h3>
+            <p>Horses Clearly Marked ✅ are available for purchase using in-game currency. Check their bloodlines, disciplines, and stats before heading to the trade channel.</p>
+        <a href="Horses For Sale.html" class="action-btn">Check Out Our Horses for Sale</a>
+        </div>
+    </div>
+    <!-- Foals -->
+    <div class="cat-card">
+    <img src="20261201_091340.jpg" alt="Foals and Youngsters">
+    <div class="cat-card-text">
+    <h3>Foals and Youngsters</h3>
+    <p>Discover upcoming generations bred within our virtual stable. We record their sires and dams so you can trace prospective performance genes early on.</p>
+    <a href="Foals.html" class="action-btn">Check Out Our Foals</a>
+  </div>
+</div>
+<!-- Not Available -->
+<div class="cat-card">
+    <img src="20261201_090732.jpg" alt="Not For Sale/Sold">
+    <div class="cat-card-text">
+        <h3>NOT FOR SALE/Sold</h3>
+        <p>Horses tagged with a ⌛, 💸, ❌, or marked NOT FOR SALE remain strictly for breeding, personal records, have been reserved ⌛, or have been sold 💸.</p>
+    </div>
+</div>
+     </section>
+<!-- Ready to Claim Banner -->
+ <section class="claim-banner">
+    <img src="Untitled design.png" alt="Ready to Claim a Horse">
+    <div class="claim-banner-text">
+        <h3>Ready to Claim a Horse?</h3>
+        <p> When you spot an available horse in the catalogue, claiming it is easy. All sales use in-game money. Visit our Discord Sale Room page on Evergreen Equine to submit your claim and complete the handoff.</p>
+        <a href="Ordering Info and Processes.html" class="action-btn">Learn Order Process</a>
+    </div>
+ </section>
+ <!-- Collapsible Search Bar -->
+  <details class="archive-dropdown" id="stableArchive">
+    <summary>
+        &#9662; Searchable stable archive-dropdown
+        <p>Looking for a specific lineage or curious about a horse's parents? Our full roster keeps track of names, breeds, a whether a horse is an adult or a foal. Click here to open &amp; search the full archive.</p>
+    </summary>
+     <!-- Search & Filter Bar -->
+      <section class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search Horse Name...">
+        <select id="genderFilter">
+            <option value="all">All Genders</option>
+            <option value="Mare">Mare</option>
+            <option value="Stallion">Stallion</option>
+        </select>
+
+        <select id="breedFilter">
+            <option value="all">All Breeds</option>
+        </select>
+
+        <select id="statusFilter">
+            <option value="all">Any Availability</option>
+            <option value="✅">✅ Available</option>
+            <option value="❌">❌ Not Available</option>
+            <option value="💸">💸 Sold</option>
+            <option value="⌛">⌛ Reserved/Awaiting Pickup</option>
+        </select>
+        <button type="button" id="resetBtn">Reset</button>
+      </section>
+        
+     <!-- Main Page Content -->
+
+    <div class="catalogue-header">
+        <h2>Stable Catalogue</h2>
+        <p>Welcome to Lycan Stables, where we specialize in the care and training of majestic horses. Explore our gallery below to see our beautiful stables and the horses we nurture.</p>
+    </div>
+    <!-- Banshee -->
+<main class="content" id="horseGrid"></main>
+    
+</details>
+
+<!-- Horse Modal popup -->
+    <div id="profileModal" class="modal-overlay">
+        <div class="modal-box">
+            <button type="button" class="close-btn" id="closeModal">&times;</button>
+            <div class="modal-left">
+            <img id="modalImg" src="" alt="Horse Photo">
+            <div class="horse-info">
+                <h2 id="modalName"></h2>
+                <ul id="modalStats"></ul>
+            </div>
+            </div>
+            <div class="modal-right">
+            <!-- 2- Gen Mini Pedigree Bracket -->
+            <div id="modalPedigree" class="pedigree-section"></div>
+            <a id="modalInquireBtn" href="Ordering Info and Processes.html" class="action-btn" style="margin-top: 18px; width: 100%; box-sizing: border-box;">Inquire About This Horse</a>
+        </div>
+    </div>
+</div>
+
+<!-- Master Studbook & Archive Script -->
+  <script src="herd.js"></script>
+
+  <script>
+    const grid = document.getElementById('horseGrid');
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const breedFilter = document.getElementById('breedFilter');
+    const genderFilter = document.getElementById('genderFilter');
+    const profileModal = document.getElementById('profileModal');
+    const closeModal = document.getElementById('closeModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalName = document.getElementById('modalName');
+    const modalStats = document.getElementById('modalStats');
+    const modalPedigree = document.getElementById('modalPedigree');
+    const modalInquireBtn = document.getElementById('modalInquireBtn');
+
+    const catalogueHorses = herd.filter(h => h.stage !== 'Foal' && h.stage !== 'Weanling');
+
+    catalogueHorses.forEach(horse => {
+      const genderText = horse.gender === 'M' ? 'Stallion' : horse.gender === 'F' ? 'Mare' : 'TBD';
+      const card = document.createElement('div');
+      card.className = 'horse-card';
+      card.dataset.name = horse.name;
+      card.dataset.breed = horse.breed;
+      card.dataset.gender = genderText;
+      card.dataset.availability = horse.availability || '❌';
+      card.dataset.sire = horse.sire || '';
+      card.dataset.dam = horse.dam || '';
+
+      card.innerHTML = `
+        <img src="${horse.img}" alt="${horse.name}">
+        <div class="horse-info">
+          <h2>${horse.name}</h2>
+          <ul>
+            <li><strong>Breed:</strong> ${horse.breed}</li>
+            <li><strong>Brand:</strong> ${horse.brand || '{LS}'}</li>
+            <li><strong>Gender:</strong> ${genderText}</li>
+          </ul>
+        </div>
+      `;
+
+      card.addEventListener('click', () => openHorseModal(horse));
+      grid.appendChild(card);
+    });
+
+    const uniqueBreeds = [...new Set(catalogueHorses.map(h => h.breed))].sort();
+    uniqueBreeds.forEach(breed => {
+        const opt = document.createElement('option');
+        opt.value = breed.toLowerCase();
+        opt.textContent = breed;
+        breedFilter.appendChild(opt);
+    })
+
+
+    function filterHorses() {
+      const searchVal = (searchInput ? searchInput.value : '').toLowerCase().trim();
+      const statusVal = statusFilter ? statusFilter.value : 'all';
+      const breedVal = breedFilter ? breedFilter.value.toLowerCase() : 'all';
+      const genderVal = genderFilter ? genderFilter.value.toLowerCase() : 'all';
+
+      document.querySelectorAll('#horseGrid .horse-card').forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const breed = card.dataset.breed.toLowerCase();
+        const gender = card.dataset.gender.toLowerCase();
+        const status = card.dataset.availability;
+        const sire = card.dataset.sire.toLowerCase();
+        const dam = card.dataset.dam.toLowerCase();
+
+        const matchesSearch = !searchVal || name.includes(searchVal) || breed.includes(searchVal) || sire.includes(searchVal) || dam.includes(searchVal);
+        const matchesStatus = statusVal === 'all' || status === statusVal;
+        const matchesBreed = breedVal === 'all' || breed === breedVal;
+        const matchesGender = genderVal === 'all' || gender === genderVal;
+
+        card.style.display = (matchesSearch && matchesStatus && matchesBreed && matchesGender) ? 'flex' : 'none';
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', filterHorses);
+    if (statusFilter) statusFilter.addEventListener('change', filterHorses);
+    if (breedFilter) breedFilter.addEventListener('change', filterHorses);
+    if (genderFilter) genderFilter.addEventListener('change', filterHorses);
+
+    function findHorse(name) {
+      if (!name || name.toLowerCase() === 'unknown') return null;
+      return herd.find(h => h.name.toLowerCase() === name.trim().toLowerCase()) || null;
+    }
+
+    function formatHorseNode(name) {
+      if (!name || name.toLowerCase() === 'unknown') return `<span>Unknown</span>`;
+      const match = findHorse(name);
+      if (match) {
+        if (match.stage === 'Foal' || match.stage === 'Weanling') {
+          return `<a class="pedigree-link" href="Foals.html?horse=${encodeURIComponent(match.name)}">${match.name}</a>`;
+        }
+        return `<span class="pedigree-link" onclick="openHorseByName('${match.name}')">${match.name}</span>`;
+      }
+      return `<span>${name}</span>`;
+    }
+
+    function openHorseModal(horse) {
+      const genderText = horse.gender === 'M' ? 'Stallion' : horse.gender === 'F' ? 'Mare' : 'TBD';
+      const sireObj = findHorse(horse.sire);
+      const damObj = findHorse(horse.dam);
+
+      modalImg.src = horse.img;
+      modalName.textContent = horse.name;
+      modalStats.innerHTML = `
+        <li><strong>Availability:</strong> ${horse.availability || '❌'}</li>
+        <li><strong>Breed:</strong> ${horse.breed}</li>
+        <li><strong>Brand:</strong> ${horse.brand || '{LS}'}</li>
+        <li><strong>Gender:</strong> ${genderText}</li>
+        <li><strong>Origin:</strong> ${horse.origin || 'N/A'}</li>
+        <li><strong>Sire:</strong> ${formatHorseNode(horse.sire)}</li>
+        <li><strong>Dam:</strong> ${formatHorseNode(horse.dam)}</li>
+        <li><strong>Personality:</strong> ${horse.personality || 'N/A'}</li>
+        <li><strong>Height:</strong> ${horse.height || 'N/A'}</li>
+        <li><strong>Bonding Level:</strong> ${horse.bonding || 'N/A'}</li>
+        <li><strong>Handling Level:</strong> ${horse.handing || 'N/A'}</li>
+        <li><strong>Speed:</strong> ${horse.speed || 'N/A'}</li>
+        <li><strong>Acceleration:</strong> ${horse.acceleration || 'N/A'}</li>
+        <li><strong>Price:</strong> ${horse.price || 'NOT FOR SALE'}</li>
+      `;
+
+      modalPedigree.innerHTML = `
+        <h3>2-Generation Pedigree</h3>
+        <div class="pedigree-bracket">
+          <div class="pedigree-col">
+            <div class="pedigree-node"><small>SIRE</small>${formatHorseNode(horse.sire)}</div>
+            <div class="pedigree-node dam"><small>DAM</small>${formatHorseNode(horse.dam)}</div>
+          </div>
+          <div class="pedigree-col">
+            <div class="pedigree-node"><small>SIRE'S SIRE</small>${formatHorseNode(sireObj && sireObj.sire)}</div>
+            <div class="pedigree-node dam"><small>SIRE'S DAM</small>${formatHorseNode(sireObj && sireObj.dam)}</div>
+            <div class="pedigree-node"><small>DAM'S SIRE</small>${formatHorseNode(damObj && damObj.sire)}</div>
+            <div class="pedigree-node dam"><small>DAM'S DAM</small>${formatHorseNode(damObj && damObj.dam)}</div>
+          </div>
+        </div>
+      `;
+
+      if (modalInquireBtn) {
+        modalInquireBtn.href = `Ordering Info and Processes.html?horse=${encodeURIComponent(horse.name)}`;
+      }
+      profileModal.style.display = 'flex';
+    }
+
+    function openHorseByName(name) {
+      const match = findHorse(name);
+      if (match) openHorseModal(match);
+    }
+
+    function jumpToArchive(statusSymbol) {
+      const archive = document.getElementById('stableArchive');
+      if (archive) {
+        archive.open = true;
+        archive.scrollIntoView({ behavior: 'smooth' });
+      }
+      if (statusFilter) {
+        statusFilter.value = statusSymbol;
+        filterHorses();
+      }
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const linkedHorse = urlParams.get('horse');
+    if (linkedHorse) {
+      const archive = document.getElementById('stableArchive');
+      if (archive) {
+        archive.open = true;
+        archive.scrollIntoView({ behavior: 'smooth' });
+      }
+      openHorseByName(linkedHorse);
+    }
+
+    closeModal.addEventListener('click', () => profileModal.style.display = 'none');
+    profileModal.addEventListener('click', (e) => {
+      if (e.target === profileModal) profileModal.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
