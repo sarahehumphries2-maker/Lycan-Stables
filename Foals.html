@@ -414,18 +414,20 @@
     }
 
     function findHorse(name) {
-      if (!name || name.toLowerCase() === 'unknown') return null;
-      return herd.find(h => h.name.toLowerCase() === name.trim().toLowerCase()) || null;
+      if (!name || String(name).toLowerCase() === 'unknown') return null;
+      const target = String(name).trim().toLowerCase();
+      return herd.find(h => String(h.id || '').toLowerCase() === target || h.name.toLowerCase() === target) || null;
     }
 
     function formatHorseNode(name) {
-      if (!name || name.toLowerCase() === 'unknown') return `<span>Unknown</span>`;
+      if (!name || String(name).toLowerCase() === 'unknown') return `<span>Unknown</span>`;
       const match = findHorse(name);
       if (match) {
+        const key = match.id || match.name;
         if (match.stage === 'Foal' || match.stage === 'Weanling') {
-          return `<span class="pedigree-link" onclick="openHorseByName('${match.name}')">${match.name}</span>`;
+          return `<a class="pedigree-link" href="Foals.html?horse=${encodeURIComponent(key)}">${match.name}</a>`;
         }
-        return `<a class="pedigree-link" href="Catalogue.html?horse=${encodeURIComponent(match.name)}">${match.name}</a>`;
+        return `<span class="pedigree-link" onclick="openHorseByName('${key}')">${match.name}</span>`;
       }
       return `<span>${name}</span>`;
     }
