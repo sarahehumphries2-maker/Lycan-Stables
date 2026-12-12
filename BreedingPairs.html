@@ -258,7 +258,7 @@
 
         if (matchesBreed && matchesSearch) {
           const opt = document.createElement('option');
-          opt.value = horse.name;
+          opt.value = horse.id || horse.name;
           const genderLabel = horse.gender === 'M' ? 'Stallion' : 'Mare';
           opt.textContent = `${horse.name} (${horse.breed} • ${genderLabel})`;
           picker.appendChild(opt);
@@ -274,24 +274,32 @@
     searchInput.addEventListener('input', updateHorsePicker);
     updateHorsePicker();
 
-    function getAllAncestors(horseName, visited = new Set()) {
-      if (!horseName || visited.has(horseName)) return visited;
-      visited.add(horseName);
-      const horse = herd.find(h => h.name === horseName);
-      if (horse) {
-        if (horse.sire) getAllAncestors(horse.sire, visited);
-        if (horse.dam) getAllAncestors(horse.dam, visited);
-      }
+      function findHorse(idOrName) {
+      if (!idOrName) return null;
+      const target = String(idOrName).trim().toLowerCase();
+      return herd.find(h => String(h.id || '').toLowerCase() === target || h.name.toLowerCase() === target) || null;
+    }
+
+    function getAllAncestors(horseKey, visited = new Set()) {
+      const horse = findHorse(horseKey);
+      if (!horse) return visited;
+      const uniqueKey = String(horse.id || horse.name).toLowerCase();
+      if (visited.has(uniqueKey)) return visited;
+      visited.add(uniqueKey);
+      if (horse.sire) getAllAncestors(horse.sire, visited);
+      if (horse.dam) getAllAncestors(horse.dam, visited);
       return visited;
     }
 
     function canBreed(horseA, horseB) {
-      if (horseA.name === horseB.name) return false;
+      const keyA = String(horseA.id || horseA.name).toLowerCase();
+      const keyB = String(horseB.id || horseB.name).toLowerCase();
+      if (keyA === keyB) return false;
       if (horseA.gender === 'TBD' || horseB.gender === 'TBD') return false;
       if (horseA.gender === horseB.gender) return false;
 
-      const treeA = getAllAncestors(horseA.name);
-      const treeB = getAllAncestors(horseB.name);
+      const treeA = getAllAncestors(keyA);
+      const treeB = getAllAncestors(keyB);
       for (const ancestor of treeA) {
         if (treeB.has(ancestor)) return false;
       }

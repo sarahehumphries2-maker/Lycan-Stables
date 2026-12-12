@@ -76,7 +76,7 @@ const herd = [
     availability: "✅",
   },
   { id: "05",
-    name: "Diego",      
+    name: "Boo",      
     gender: "M", 
     breed: "Nokota",       
     img: "20261202_200834.jpg",           
