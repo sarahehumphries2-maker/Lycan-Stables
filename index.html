@@ -197,7 +197,7 @@
     .offer-card img {
       width: 100%;
       height: 165px;
-      object-fit: cover;
+      object-fit: contain;
       background-color: #222222;
     }
 
@@ -299,7 +299,7 @@
     .showcase-section img {
       width: 100%;
       max-height: 420px;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 12px;
       border: 1px solid #4895ef;
     }
@@ -355,12 +355,42 @@
       font-size: 15px;
       margin-top: 6px;
     }
-    .showcase-section { max-width: 1100px; margin: 40px auto; padding: 0 20px; text-align: center; }
-    .showcase-section h2 { margin-bottom: 18px; letter-spacing: 1px; }
-    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .showcase-card { background: #141821; border: 1px solid #2a3142; border-radius: 12px; overflow: hidden; }
-    .showcase-card img { width: 100%; height: 240px; object-fit: contain; background: #0b0e14; display: block; }
-    .showcase-caption { padding: 10px; font-weight: 600; color: #e5e7eb; }
+        .showcase-section { max-width: 950px; margin: 40px auto; padding: 0 20px; text-align: center; }
+    .showcase-section h2 { margin-bottom: 20px; letter-spacing: 1px; }
+    .showcase-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .showcase-card {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .showcase-tall { grid-row: span 2; }
+    .showcase-card img {
+      width: 100%;
+      flex: 1;
+      object-fit: cover;
+      display: block;
+    }
+    .showcase-tall img { height: 460px; }
+    .showcase-stack img { height: 205px; }
+    .showcase-caption {
+      padding: 10px;
+      font-weight: 600;
+      color: #f3f4f6;
+      background: #181818;
+      border-top: 1px solid #2a2a2a;
+    }
+    @media (max-width: 650px) {
+      .showcase-bento { grid-template-columns: 1fr; }
+      .showcase-tall { grid-row: span 1; }
+      .showcase-tall img, .showcase-stack img { height: 240px; }
+    }
         </style>
     </head>
 <body>
@@ -460,24 +490,23 @@
     </section>
 
     <!-- 4. Showcase Banner -->
-      <section class="showcase-section">
+        <section class="showcase-section">
     <h2>Featured Herd Showcase</h2>
-    <div class="showcase-grid">
-      <div class="showcase-card">
+    <div class="showcase-bento">
+      <div class="showcase-card showcase-tall">
+        <img src="Banshee.png" alt="{LS} Banshee" />
+        <div class="showcase-caption">{LS} Banshee</div>
+      </div>
+      <div class="showcase-card showcase-stack">
         <img src="Diego.png" alt="{LS} Diego" />
         <div class="showcase-caption">{LS} Diego</div>
       </div>
-      <div class="showcase-card">
-        <img src="Banshee.png" alt="{LS} Crumble" />
-        <div class="showcase-caption">{LS} Crumble</div>
-      </div>
-      <div class="showcase-card">
+      <div class="showcase-card showcase-stack">
         <img src="Zebra.png" alt="{LS} Zebra" />
         <div class="showcase-caption">{LS} Zebra</div>
       </div>
     </div>
   </section>
-
 
     <!-- 5. Crimson Call-To-Action Strip -->
     <section class="cta-banner">
