@@ -307,7 +307,7 @@
     }
 
     picker.addEventListener('change', () => {
-      const selected = activeHerd.find(h => h.name === picker.value);
+      const selected = findHorse(picker.value);
       matchesGrid.innerHTML = '';
 
       if (!selected) {
