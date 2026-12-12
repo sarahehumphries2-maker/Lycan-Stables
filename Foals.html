@@ -391,7 +391,7 @@
     const foalHorses = herd.filter(h => h.stage === 'Foal' || h.stage === 'Weanling');
 
     if (foalHorses.length === 0) {
-      grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #cccccc; padding: 30px;">No foals or weanlings in the nursery right now—check back soon!</p>`;
+      grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #cccccc; padding: 30px;">No foals or weanlings in the nursery right now. Please check back soon!</p>`;
     } else {
       foalHorses.forEach(horse => {
         const genderText = horse.gender === 'M' ? 'Colt' : horse.gender === 'F' ? 'Filly' : 'TBD';
