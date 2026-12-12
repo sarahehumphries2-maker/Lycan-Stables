@@ -570,8 +570,8 @@ const herd = [
     handling: "Elite",
     speed: "3/5",
     acceleration: "3/5",
-    price: "N/A",
-    availability: "Sold to Stable for $770💸"
+    price: "Sold to Stable for $770",
+    availability: "💸"
   }
 ];
 
