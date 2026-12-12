@@ -553,7 +553,7 @@ const herd = [
   },
 
   // Sold / Reference-Only Ancestors (hidden from dropdown, kept so future generations still trace them!)
-  { id: "31"
+  { id: "31",
     name: "Ghost",    
     gender: "M", 
     breed: "Ardennes",       
