@@ -457,7 +457,7 @@
         </div>
       `;
 
-      modalInquireBtn.href = `Ordering Info and Processes.html?horse=${encodeURIComponent(horse.name)}`;
+      modalInquireBtn.href = `Ordering Info and Processes.html?horse=${encodeURIComponent(horse.id || horse.name)}`;
       profileModal.style.display = 'flex';
     }
 
