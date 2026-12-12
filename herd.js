@@ -135,7 +135,7 @@ const herd = [
      name: "Maverick",
      gender: "M", 
      breed: "Mustang",      
-     img: "Maverick(1)",
+     img: "Maverick(1).png",
      gallery: ["Maverick(1).png", "Maverick(2).png", "Maverick(3).png"],           
      sire: "",   
      dam: "",
@@ -173,7 +173,7 @@ const herd = [
       name: "Speckles",
      gender: "M", 
      breed: "Knabstrupper",      
-     img: "Untitiled design.png",           
+     img: "Speckles.png",           
      sire: "",   
      dam: "",
      stage: "Adult",
@@ -658,7 +658,7 @@ const herd = [
     acceleration: "",
     price: "",
     availability: "❌", 
-    img: "Untitiled design.png" 
+    img: "Untitled design.png" 
   },
   { id: "036",
     name: "Kodiack",
@@ -678,7 +678,7 @@ const herd = [
     acceleration: "",
     price: "",
     availability: "❌",
-    img: "" 
+    img: "Untitled design.png" 
   }
 ];
 
