@@ -330,7 +330,8 @@
     let priceLabel = 'See individual horse listing (In-Game Currency Only)';
 
     if (horseParam) {
-      const match = herd.find(h => h.name.toLowerCase() === horseParam.trim().toLowerCase());
+      const target = horseParam.trim().toLowerCase();
+      const match = herd.find(h => String(h.id || '').toLowerCase() === target || h.name.toLowerCase() === target);
       if (match) {
         const displayPrice = match.price ? match.price : 'Contact on Discord for In-Game Price';
         itemLabel = `${match.brand || '{LS}'} ${match.name} (${match.breed})`;
