@@ -507,7 +507,7 @@ const herd = [
   { id: "028",
     name: "Venus",
     gender: "F",
-    breed: "Knubstrupper",
+    breed: "Knabstrupper",
     brand: "{LS}",
     origin: "Bred",
     sire: "010",
