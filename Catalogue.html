@@ -632,7 +632,7 @@
       transition: all 0.2s ease;
     }
     .wolf-circle.locked {
-      border-color: #838389dd;
+      border-color: #a2a2aadd;
       box-shadow: none;
       filter: grayscale(100%) brightness(0.75);
       opacity: 0.65;
@@ -892,7 +892,7 @@
         function renderStatBars(statStr) {
       if (!statStr || statStr === 'N/A') return '<span class="handling-word">N/A</span>';
       // Supports "2+3/7" (2 base + 3 trained out of 7) OR "5/7" (5 base, 0 trained out of 7)
-      const match = String(statStr).match(/^(\d+)(?:\+(\d+))?\/(\d+)$/);
+      const match = String(statStr).match(/^(\d+)(?:\+(\d+))?\/(\d+)(?:\/(\d+))?$/);
       if (!match) return `<span class="handling-word">${statStr}</span>`;
       const base = parseInt(match[1], 10);
       const trained = parseInt(match[2] || '0', 10);
