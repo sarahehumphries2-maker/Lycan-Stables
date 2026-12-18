@@ -597,6 +597,14 @@
       background: #ffffff;
       border-color: #ffffff;
     }
+    .stat-seg.potential {
+        background: #8d8f93;
+        border-color: #b8bcc4;
+    }
+    .stat-seg.breed-cap {
+        background: #4b5563;
+        border-color: #6b7280;
+    }
     /* Flip #facc15 to #ef4444 (Lycan Red) anytime if you prefer red over yellow! */
     .stat-seg.trained {
       background: #facc15;
@@ -605,7 +613,7 @@
     .handling-word {
       letter-spacing: 0.5px;
       color: #f3f4f6;
-      font-size: 0.95rem;
+      font-size: 1.5rem;
       font-weight: 700;
       font-family: Brush Script MT, Segoe Script, cursive;
     }
@@ -888,13 +896,15 @@
       if (!match) return `<span class="handling-word">${statStr}</span>`;
       const base = parseInt(match[1], 10);
       const trained = parseInt(match[2] || '0', 10);
-      const potential = parseInt(match[3], 10);
-      const total = parseInt(match[4] || '10', 10)
+      const trainedPot = parseInt(match[3] || '0', 10);
+      const potential = parseInt(match[4] || match[3], 10);
+      const total = 10;
       let html = '<div class="stat-segments">';
       for (let i = 1; i <= total; i++) {
         if (i <= base) html += '<span class="stat-seg base"></span>';
         else if (i <= base + trained) html += '<span class="stat-seg trained"></span>';
-        else if (i <= potential) html += '<span class="stat-seg potential"></span>';
+        else if (i <= trainedPot) html += '<span class="stat-seg potential"></span>'
+        else if (i <= potential) html += '<span class="stat-seg breed-cap"></span>';
         else html += '<span class="stat-seg"></span>';
       }
       html += '</div>';

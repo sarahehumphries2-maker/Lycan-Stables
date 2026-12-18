@@ -33,10 +33,10 @@ const herd = [
     brand: "{LS}",
     height: "17.2 hh",
     stage: "Adult", 
-    bonding: "4/4",
+    bonding: "4",
     handling: "Elite",
-    acceleration: "4/6",
-    speed: "4/6",
+    acceleration: "1+3/4/6",
+    speed: "1+3/4/6",
     price: "TBD",
     availability: "✅",
     coat: "Stable Coat"
