@@ -323,19 +323,70 @@
 
       const matches = activeHerd.filter(candidate => canBreed(selected, candidate));
       summaryBox.style.display = 'block';
-      summaryBox.innerHTML = `<strong>${selected.name}</strong> (${selected.gender === 'M' ? 'Stallion' : 'Mare'} • ${selected.breed}) has <strong>${matches.length}</strong> compatible pairing${matches.length === 1 ? '' : 's'}:`;
+            const selectedImg = (selected.images && selected.images[0]) || selected.img || '';
+            function renderPairingPreview(primary, partner = null) {
+        const primaryImg = (primary.images && primary.images[0]) || primary.img || '';
+        const partnerImg = partner ? ((partner.images && partner.images[0]) || partner.img || '') : '';
+        const sire = primary.gender === 'M' ? primary : partner;
+        const dam = primary.gender === 'M' ? partner : primary;
+        const pairQuery = partner ? encodeURIComponent(`${sire.name} x ${dam.name}`) : '';
+
+        summaryBox.innerHTML = `
+          <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 12px; background: #1a1a1f; padding: 10px 14px; border-radius: 10px; border: 1px solid #2b2b30;">
+              ${primaryImg ? `<img src="${primaryImg}" alt="${primary.name}" style="width: 95px; height: 95px; object-fit: cover; border-radius: 8px; border: 2px solid #ef4444;" />` : ''}
+              <div style="text-align: left;">
+                <span style="font-size: 0.75rem; text-transform: uppercase; color: #f87171; font-weight: 700;">${primary.gender === 'M' ? 'Sire (Stallion)' : 'Dam (Mare)'}</span><br>
+                <strong style="font-size: 1.1rem; color: #fff;">${primary.name}</strong><br>
+                <span style="font-size: 0.88rem; color: #9ca3af;">${primary.breed}</span>
+              </div>
+            </div>
+
+            <span style="font-size: 1.5rem; font-weight: 800; color: #ef4444;">×</span>
+
+            ${partner ? `
+              <div style="display: flex; align-items: center; gap: 12px; background: #1a1a1f; padding: 10px 14px; border-radius: 10px; border: 1px solid #ef4444;">
+                ${partnerImg ? `<img src="${partnerImg}" alt="${partner.name}" style="width: 95px; height: 95px; object-fit: cover; border-radius: 8px; border: 2px solid #ef4444;" />` : ''}
+                <div style="text-align: left;">
+                  <span style="font-size: 0.75rem; text-transform: uppercase; color: #f87171; font-weight: 700;">${partner.gender === 'M' ? 'Sire (Stallion)' : 'Dam (Mare)'}</span><br>
+                  <strong style="font-size: 1.1rem; color: #fff;">${partner.name}</strong><br>
+                  <span style="font-size: 0.88rem; color: #9ca3af;">${partner.breed}</span>
+                </div>
+              </div>
+              <div style="width: 100%; margin-top: 6px;">
+                <a href="Ordering Info and Processes.html?pair=${pairQuery}" class="inquire-btn" style="display: inline-block; padding: 10px 20px; background: #ef4444; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none;">
+                  Inquire About ${sire.name} × ${dam.name}
+                </a>
+              </div>
+            ` : `
+              <div style="padding: 18px 22px; border-radius: 10px; border: 1px dashed #3f3f46; color: #9ca3af; font-size: 0.9rem;">
+                Click any compatible ${primary.gender === 'M' ? 'Mare' : 'Stallion'} below to preview side-by-side (${matches.length} available)
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      renderPairingPreview(selected);
 
       matches.forEach(match => {
         const card = document.createElement('div');
         card.className = 'match-card';
+        card.style.cursor = 'pointer';
+        const matchImg = (match.images && match.images[0]) || match.img || '';
         card.innerHTML = `
           <div>
-            <img src="${match.img}" alt="${match.name}">
+            ${matchImg ? `<img src="${matchImg}" alt="${match.name}">` : ''}
             <h4>${match.name}</h4>
             <p>${match.breed} • ${match.gender === 'M' ? 'Stallion' : 'Mare'}</p>
           </div>
-          <a href="Ordering Info and Processes.html?pair=${encodeURIComponent(selected.name + ' x ' + match.name)}" class="action-btn">Request This Pairing</a>
+          <a href="Ordering Info and Processes.html?pair=${encodeURIComponent(selected.name + ' x ' + match.name)}">Select Pairing</a>
         `;
+        card.addEventListener('click', (e) => {
+          if (e.target.tagName.toLowerCase() === 'a') return;
+          renderPairingPreview(selected, match);
+          summaryBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
         matchesGrid.appendChild(card);
       });
     });
