@@ -902,7 +902,7 @@ const herd = [
     availability: "❌",
     img: "", 
     coat: "Unique Bred Coat"
-  },
+  }
 ];
 
 
