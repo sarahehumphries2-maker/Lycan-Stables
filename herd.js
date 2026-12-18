@@ -610,10 +610,10 @@ const herd = [
     origin: "Wild Caught",
     personality: "Cow Horse",
     height: "16 hh",
-    bonding: "4/4",
+    bonding: "4",
     handling: "Elite",
-    speed: "3/5",
-    acceleration: "3/5",
+    speed: "1+2/3/5",
+    acceleration: "1+2/3/5",
     price: "Sold to Stable for $770",
     availability: "💸",
     coat: "Rare Wild Caught (Fleabitten)"
