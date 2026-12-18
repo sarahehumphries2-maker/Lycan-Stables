@@ -515,8 +515,8 @@
         `;
       } 
     }
-        if (pairParam) {
-      label = `Breeding Pairing Request: ${pairParam}`;
+      else if (pairParam) {
+      itemlabel = `Breeding Pairing Request: ${pairParam}`;
       priceLabel = '$700 Base Rate (Untrained Foal)';
 
       const parts = pairParam.split(/\s*[x×]\s*/i);
