@@ -18,6 +18,7 @@ const herd = [
     speed: "5/7",
     price: "NOT FOR SALE",
     availability: "❌",
+    coat: "Rare Wild Caught",
     },
   { id: "002",
     name: "Shadow", 
@@ -38,6 +39,7 @@ const herd = [
     speed: "4/6",
     price: "TBD",
     availability: "✅",
+    coat: "Stable Coat"
   },
   { id: "003",
     name: "Spot", 
@@ -57,6 +59,7 @@ const herd = [
     speed: "",
     price: "TBD",
     availability: "✅",
+    coat: "Stable Coat"
   },
   { id:"004",
     name: "Pizza", 
@@ -75,6 +78,7 @@ const herd = [
     speed: "",
     price: "$1200",
     availability: "✅",
+    coat: "Stable Coat"
   },
   { id: "005",
     name: "Boo",      
@@ -94,6 +98,7 @@ const herd = [
     speed: "",
     price: "NOT FOR SALE",
     availability: "❌",
+    coat: "Unique Bred Coat",
   },
   { id: "006",
     name: "Oreo",     
@@ -112,6 +117,7 @@ const herd = [
     speed: "",
     price: "NOT FOR SALE",
     availability: "❌",
+    coat: "Unique Bred Coat",
   },
   {  id: "007",
      name: "Sterling",
@@ -129,7 +135,8 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: "❌"
+     availability: "❌",
+     coat: "Unique Bred Coat",
     },
     { id: "008",
      name: "Maverick",
@@ -148,7 +155,8 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "",
-     availability: "❌"
+     availability: "❌",
+     coat: "Stable Coat",
     },
     { id:"009",
      name: "Rusty",
@@ -167,7 +175,8 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: "❌"
+     availability: "❌",
+     coat: "Stable Coat"
     },
     { id: "010",
       name: "Speckles",
@@ -185,7 +194,8 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: "❌"
+     availability: "❌",
+     coat: "Rare Wild Caught",
     },
     { id: "011",
       name: "Yeti",
@@ -203,7 +213,8 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: "❌"
+     availability: "❌",
+     coat: "Stable Coat" or "Rare Wild Caught",
     },
     { id: "012",
       name: "Zebra",
@@ -221,7 +232,8 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: "❌"
+     availability: "❌",
+     coat: "Stable Coat"
     },
 
   // Mares (F)
@@ -243,7 +255,7 @@ const herd = [
     handling: "Elite",
     price: "$1100",
     availability: "✅",
-    coat: "Roan"
+    coat: "Stable Coat"
   },
   { id: "014",
     name: "Calancie",
@@ -262,8 +274,8 @@ const herd = [
     handling: "",
     height: "16 hh",
     stage: "Adult",
-    active: false,
     availability: "❌",
+    coat: "Stable Coat" or "Rare Wild Caught",
   },
   { id: "015",
     name: "Musket",   
@@ -282,6 +294,7 @@ const herd = [
     acceleration: "5/6",
     price: "TBD",
     availability: "✅",
+    coat: "Stable Coat"
    },
   { id: "016",
     name: "Banshee",  
@@ -299,7 +312,8 @@ const herd = [
     speed: "7/7",
     acceleration: "7/7",
     price: "NOT FOR SALE",
-    availability: "❌"
+    availability: "❌",
+    coat: "Rare Wild Caught",
   },
   { id: "017",
     name: "Cherry",   
@@ -317,7 +331,8 @@ const herd = [
     speed: "3/5",
     acceleration: "3/5",
     price: "$1000",
-    availability: "✅"
+    availability: "✅",
+    coat: "Rare Wild Caught",
   },
   { id: "018",
     name: "Shimmer",  
@@ -335,7 +350,8 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "✅"
+    availability: "✅",
+    coat: "Stable Coat",
   },
   { id:"019",
     name: "Nutmeg",   
@@ -353,7 +369,8 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "❌"
+    availability: "❌",
+    coat: "Rare Wild Caught",
   },
   { id: "020",
     name: "Luna",    
@@ -371,7 +388,8 @@ const herd = [
     speed: "4/6",
     acceleration: "4/6",
     price: "TBD",
-    availability: "✅"
+    availability: "✅",
+    coat: "Stable Coat"
   },
   { id: "021",
     name: "Biscoff",  
@@ -389,7 +407,8 @@ const herd = [
     speed: "5/7",
     acceleration: "4/6",
     price: "TBD",
-    availability: "✅" 
+    availability: "✅",
+    coat: "Stable Coat" 
   },
   { id: "022",
     name: "Casper",   
@@ -407,7 +426,8 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "❌" 
+    availability: "❌",
+    coat: "Unique Bred Coat", 
   },
   { id: "023",
     name: "Nugget",   
@@ -426,7 +446,8 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "❌"
+    availability: "❌",
+    coat: "Unique Bred Coat",
   },
   { id: "024",
     name: "Shade",    
@@ -444,7 +465,8 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "❌"    
+    availability: "❌",
+    coat: "Unique Bred Coat (Face Marking)"    
   },
   { id: "025",
     name: "Dusty",
@@ -463,7 +485,8 @@ const herd = [
      acceleration: "",
      speed: "",
      price: "NOT FOR SALE",
-     availability: "✅"
+     availability: "✅",
+     coat: "Stable Coat",
   },
 
   // Youngsters (change gender to "M" or "F" once known!)
@@ -484,7 +507,8 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "❌" 
+    availability: "❌", 
+    coat: "Unique Bred Coat",
   },
   { id: "027",
     name: "Onyx",    
@@ -502,7 +526,8 @@ const herd = [
     speed: "",
     acceleration: "",
     price: "TBD",
-    availability: "❌"
+    availability: "❌",
+    coat: "Stable Coat",
   },
   { id: "028",
     name: "Venus",
@@ -521,6 +546,7 @@ const herd = [
     price: "",
     availability: "❌",
     img: "Venus.png",
+    coat: "Unique Bred Coat (Tint Changed)",
   },
   { id: "029",
     name: "Diablo",
@@ -538,8 +564,9 @@ const herd = [
     price: "",
     availability: "❌",
     img: "Diablo.png",
-    galler: ["Diablo.png", "Diablo(2).png"],
-    stage: "Adult"
+    gallery: ["Diablo.png", "Diablo(2).png"],
+    stage: "Adult",
+    coat: "Unique Bred Coat"
   },
   { id: "030",
     name: "Crumble",
@@ -557,7 +584,8 @@ const herd = [
     speed: "",
     price: "",
     availability: "❌",
-    img: "Crumble.png"
+    img: "Crumble.png",
+    coat: "Unique Bred Coat"
   },
 
   // Sold / Reference-Only Ancestors (hidden from dropdown, kept so future generations still trace them!)
@@ -578,7 +606,8 @@ const herd = [
     speed: "3/5",
     acceleration: "3/5",
     price: "Sold to Stable for $770",
-    availability: "💸"
+    availability: "💸",
+    coat: "Rare Wild Caught (Fleabitten)",
   },
   { id: "032",
     name: "Cookie",
@@ -598,7 +627,8 @@ const herd = [
     acceleration: "",
     price: "",
     availability: "❌",
-    img: "Cookie.png" 
+    img: "Cookie.png",
+    coat: "Rare Wild Caught", 
   },
   { id: "033",
     name: "Misty",
@@ -609,7 +639,7 @@ const herd = [
     sire: "",
     dam: "",
     personality: "",
-    height: "",
+    height: "17.2 hh",
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
@@ -618,7 +648,8 @@ const herd = [
     acceleration: "",
     price: "",
     availability: "❌",
-    img: "Misty.png" 
+    img: "Misty.png",
+    coat: "Rare Wild Caught" 
   },
   { id: "034",
     name: "Sylvia Pines",
@@ -638,7 +669,8 @@ const herd = [
     acceleration: "",
     price: "",
     availability: "❌",
-    img: "SylviaPine.png" 
+    img: "SylviaPine.png",
+    coat: "Rare Wild Caught" 
   },
   { id: "035",
     name: "Maple",
@@ -658,10 +690,11 @@ const herd = [
     acceleration: "",
     price: "",
     availability: "❌", 
-    img: "Untitled design.png" 
+    img: "Untitled design.png",
+    coat: "Rare Wild Caught" 
   },
   { id: "036",
-    name: "Kodiack",
+    name: "Kodiak",
     breed: "Irish Draught",
     brand: "{LS}",
     gender: "M",
@@ -678,8 +711,198 @@ const herd = [
     acceleration: "",
     price: "",
     availability: "❌",
-    img: "Untitled design.png" 
-  }
+    img: "Untitled design.png",
+    coat: "Unique Bred Coat" 
+  },
+  { id: "037",
+    name: "Coco",
+    breed: "Friesian",
+    brand: "{LS}",
+    gender: "M",
+    origin: "Wild Caught",
+    sire: "",
+    dam: "",
+    personality: "",
+    height: "17.2 hh",
+    stage: "Adult",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌",
+    img: "",
+    coat: "Rare Wild Caught" 
+  },
+  { id: "038",
+    name: "Domino",
+    breed: "Lipizzaner",
+    brand: "{LS}",
+    gender: "M",
+    origin: "Wild Caught",
+    sire: "",
+    dam: "",
+    personality: "",
+    height: "15 hh",
+    stage: "Foal",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌",
+    img: "",
+    coat: "Rare Wild Caught" 
+  },
+  { id: "039",
+    name: "Pebble (May change)",
+    breed: "Lippizaner",
+    brand: "{LS}",
+    gender: "M" or "F",
+    origin: "Bred",
+    sire: "038",
+    dam: "023",
+    personality: "",
+    height: "",
+    stage: "Foal",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌",
+    img: "Untitled design.png",
+    coat: "Unique Bred Coat"
+  },
+  { id: "040",
+    name: "Dipper",
+    breed: "Mustang",
+    brand: "{LS}",
+    gender: "M" or "F",
+    origin: "Wild Caught",
+    sire: "",
+    dam: "",
+    personality: "",
+    height: "",
+    stage: "Foal",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌",
+    img: "Untitled design.png",
+    coat: "Stable Coat" or "Rare Wild Caught" 
+  },
+  { id: "041",
+    name: "Brookie",
+    breed: "Friesian",
+    brand: "{LS}",
+    gender: "F",
+    origin: "Bred",
+    sire: "037",
+    dam: "024",
+    personality: "",
+    height: "17.2 hh",
+    stage: "Foal",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌",
+    img: "",
+    coat: "Unique Bred Coat", 
+  },
+  { id: "042",
+    name: "Storm",
+    breed: "Hungarian Halfbred",
+    brand: "{LS}",
+    gender: "M",
+    origin: "Wild Caught",
+    sire: "",
+    dam: "",
+    personality: "",
+    height: "17 hh",
+    stage: "Adult",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌",
+    img: "", 
+    coat: "Stable Coat" or "Unique Bred Coat" or "Rare Wild Caught"
+  },
+  { id: "043",
+    name: "Echo",
+    breed: "Nokota",
+    brand: "{LS}",
+    gender: "M" or "F",
+    origin: "Bred",
+    sire: "005",
+    dam: "022",
+    personality: "",
+    height: "",
+    stage: "Foal",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌",
+    img: "", 
+    coat: "Stable Coat" or "Unique Bred Coat" or "Rare Wild Caught"
+  },
+  { id: "044",
+    name: "Patches",
+    breed: "Azteca",
+    brand: "{LS}",
+    gender: "M",
+    origin: "Wild Caught",
+    sire: "",
+    dam: "",
+    personality: "",
+    height: "",
+    stage: "Adult",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌", 
+    img: "", 
+    coat: "Rare Wild Caught"
+  },
+  { id: "045",
+    name: "Strawberry",
+    breed: "Ardennes",
+    brand: "{LS}",
+    gender: "M",
+    origin: "Bred",
+    sire: "003",
+    dam: "017",
+    personality: "Eager",
+    height: "15.1",
+    stage: "Adult",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handing: "",
+    speed: "",
+    acceleration: "",
+    price: "",
+    availability: "❌",
+    img: "", 
+    coat: "Unique Bred Coat"
+  },
 ];
 
 
@@ -706,6 +929,7 @@ const herd = [
     acceleration: "",
     price: "",
     availability: "❌", "✅" "⏳" "💸",
-    img: "" 
+    img: "", 
+    coat: "Stable Coat" or "Unique Bred Coat" or "Rare Wild Caught"
   },
 ========================================================= */
