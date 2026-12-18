@@ -477,28 +477,62 @@
           </div>
         `;
       }
-    } else if (pairParam) {
-      itemLabel = `Breeding Pairing Request: ${pairParam}`;
+    } 
+        if (pairParam) {
+      label = `Breeding Pairing Request: ${pairParam}`;
       priceLabel = '$700 Base Rate (Untrained Foal)';
+
+      const parts = pairParam.split(/\s*[x×]\s*/i);
+      const horse1 = (typeof herd !== 'undefined' && parts[0])
+        ? herd.find(h => h.name.toLowerCase() === parts[0].trim().toLowerCase())
+        : null;
+      const horse2 = (typeof herd !== 'undefined' && parts[1])
+        ? herd.find(h => h.name.toLowerCase() === parts[1].trim().toLowerCase())
+        : null;
+      const img1 = horse1 ? ((horse1.images && horse1.images[0]) || horse1.img || '') : '';
+      const img2 = horse2 ? ((horse2.images && horse2.images[0]) || horse2.img || '') : '';
+
+      const pairPhotosHTML = (img1 || img2) ? `
+        <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 10px 0 4px;">
+          ${horse1 ? `
+            <div style="display: flex; align-items: center; gap: 10px; background: #141416; padding: 8px 12px; border-radius: 8px; border: 1px solid #2b2b30;">
+              ${img1 ? `<img src="${img1}" alt="${horse1.name}" style="width: 75px; height: 75px; object-fit: cover; border-radius: 6px; border: 2px solid #ef4444;" />` : ''}
+              <div>
+                <strong style="color: #fff; font-size: 0.95rem;">${horse1.name}</strong><br>
+                <span style="color: #9ca3af; font-size: 0.82rem;">${horse1.breed}</span>
+              </div>
+            </div>
+          ` : ''}
+          <span style="font-size: 1.3rem; font-weight: 800; color: #ef4444;">×</span>
+          ${horse2 ? `
+            <div style="display: flex; align-items: center; gap: 10px; background: #141416; padding: 8px 12px; border-radius: 8px; border: 1px solid #2b2b30;">
+              ${img2 ? `<img src="${img2}" alt="${horse2.name}" style="width: 75px; height: 75px; object-fit: cover; border-radius: 6px; border: 2px solid #ef4444;" />` : ''}
+              <div>
+                <strong style="color: #fff; font-size: 0.95rem;">${horse2.name}</strong><br>
+                <span style="color: #9ca3af; font-size: 0.82rem;">${horse2.breed}</span>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
       inquiryDisplay.innerHTML = `
         <div class="selected-inquiry-card" style="flex-direction: column; align-items: flex-start;">
-            <h3 style="margin: 0 0 4px; color: #ffffff; font-size: 20px;">Breeding Request: ${pairParam}</h3>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0;">
-                <label style="background: #1a1a1a; border: 1px solid #4895ef; 
-                border-radius: 8px; padding: 8px 12px; color: #ffffff; 
-                cursor: pointer; font-size: 14px;">
-                  <input type="radio" name="foalTraining" value="untrained" checked> Untrained Foal ($700)
-                </label>
-                <label style="background: #1a1a1a; border: 1px solid #9b2226; 
-                border-radius: 8px; padding: 8px 12px; color: #ffffff; 
-                cursor: pointer; font-size: 14px;">
-                  <input type="radio" name="foalTraining" value="trained" checked> Trained Foal (+$300 &rarr; $1000)
-                </label>
-                </div>
-            <div class="price-bracket" id="dynamicPairPrice">Price Bracket: $700 (Untrained Foal)</div>
+          <h3 style="margin: 0 0 4px; color: #ffffff; font-size: 20px;">Breeding Request: ${pairParam}</h3>
+          ${pairPhotosHTML}
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0;">
+            <label style="background: #1a1a1a; border: 1px solid #4895ef; border-radius: 8px; padding: 8px 12px; color: #ffffff; cursor: pointer; font-size: 14px;">
+              <input type="radio" name="foalTraining" value="untrained" checked> Untrained Foal ($700)
+            </label>
+            <label style="background: #1a1a1a; border: 1px solid #9b2226; border-radius: 8px; padding: 8px 12px; color: #ffffff; cursor: pointer; font-size: 14px;">
+              <input type="radio" name="foalTraining" value="trained"> Trained Foal (+$300 extra)
+            </label>
+          </div>
+          <div class="price-bracket" id="dynamicPairPrice">Price Bracket: $700 (Untrained Foal)</div>
         </div>
       `;
-    } else {
+    } 
+    else {
       inquiryDisplay.innerHTML = `
         <p style="margin: 0;">No specific horse selected yet... <strong>"Inquire About This Horse"</strong> on any listing in <a href="Horses For Sale.html" style="color: #4cc9f0;">Horses For Sale</a> or <a href="Catalogue.html" style="color: #4cc9f0;">Stable Catalogue</a> to auto-fill the horse's name and in-game price bracket here!</p>
       `;
