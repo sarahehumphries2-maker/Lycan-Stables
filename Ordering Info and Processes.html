@@ -229,6 +229,63 @@
     .copy-btn:hover {
       background-color: #b5171e;
     }
+        /* Transparent Pricing Breakdown Card */
+    .pricing-breakdown-card {
+      background: #141416;
+      border: 1px solid #2b2b30;
+      border-top: 3px solid #ef4444;
+      border-radius: 12px;
+      padding: 24px;
+      margin: 28px auto;
+      max-width: 820px;
+      color: #e5e7eb;
+    }
+    .pricing-breakdown-card h2 {
+      margin: 0 0 8px 0;
+      color: #ffffff;
+      font-size: 1.45rem;
+      letter-spacing: 0.5px;
+    }
+    .pricing-subtitle {
+      margin: 0 0 18px 0;
+      color: #9ca3af;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+    .pricing-table th,
+    .pricing-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #26262c;
+      font-size: 0.95rem;
+    }
+    .pricing-table th {
+      color: #f87171;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.8px;
+      background: #1a1a1f;
+    }
+    .pricing-table td.price-col {
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      text-align: right;
+    }
+    .pricing-note {
+      background: #1b1b20;
+      border-left: 3px solid #facc15;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #d1d5db;
+      line-height: 1.5;
+    }
          </style>
     </head>
 <body>
@@ -283,6 +340,64 @@
             <td>All inquiries, scheduling, and transfer coordination take place exclusively through <strong>Discord DMs / Order Tickets</strong>.</td>
           </tr>
       </table>
+    </section>
+      <!-- Price breakdown -->
+        <section class="pricing-breakdown-card">
+      <h2>How Our Pricing Works</h2>
+      <p class="pricing-subtitle">
+        Every Lycan Stables price tag is calculated transparently from the horse's coat origin, bonding level, handling tier, and trained or inherited yellow stat bars.
+      </p>
+
+      <table class="pricing-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Details</th>
+            <th style="text-align: right;">Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Stable / Common Coat</strong></td>
+            <td>Standard stable-available coat pattern &amp; color</td>
+            <td class="price-col">Base Breed Price</td>
+          </tr>
+          <tr>
+            <td><strong>Rare Wild-Caught Coat</strong></td>
+            <td>Rare wild-spawn coat or altered wild tint</td>
+            <td class="price-col">$150+ Base</td>
+          </tr>
+          <tr>
+            <td><strong>Unique Bred Coat</strong></td>
+            <td>Selective bloodline coat (includes $350 breeding investment)</td>
+            <td class="price-col">$250+ Base</td>
+          </tr>
+          <tr>
+            <td><strong>Homebred Bonding</strong></td>
+            <td>Bonding progression raised from foal</td>
+            <td class="price-col">+$75</td>
+          </tr>
+          <tr>
+            <td><strong>Wild-Caught Bonding (4/4)</strong></td>
+            <td>Full 4-level bonding completed from wild tame</td>
+            <td class="price-col">+$150</td>
+          </tr>
+          <tr>
+            <td><strong>Handling Upgrade</strong></td>
+            <td>All 3 handling levels completed</td>
+            <td class="price-col">+$75</td>
+          </tr>
+          <tr>
+            <td><strong>Speed &amp; Acceleration Bars</strong></td>
+            <td>Per yellow bar (trained upgrades or born-inherited genetic boosts)</td>
+            <td class="price-col">+$25 / bar<br><span style="font-size: 0.82rem; color: #9ca3af;">(+$115 per 5 bars)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pricing-note">
+        <strong>Yellow-Bar Transparency Rule:</strong> White base bars are never charged. Buyers only pay for the exact <strong>yellow bars</strong> displayed on a horse's Speed and Acceleration meters—whether earned through Wrangler training or inherited as a genetic stat boost from selective breeding.
+      </div>
     </section>
 
     <!-- BOX 3: How to Order & Required Details -->
