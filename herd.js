@@ -98,7 +98,7 @@ const herd = [
     speed: "",
     price: "NOT FOR SALE",
     availability: "❌",
-    coat: "Unique Bred Coat",
+    coat: "Unique Bred Coat"
   },
   { id: "006",
     name: "Oreo",     
@@ -117,7 +117,7 @@ const herd = [
     speed: "",
     price: "NOT FOR SALE",
     availability: "❌",
-    coat: "Unique Bred Coat",
+    coat: "Unique Bred Coat"
   },
   {  id: "007",
      name: "Sterling",
@@ -136,7 +136,7 @@ const herd = [
      speed: "",
      price: "NOT FOR SALE",
      availability: "❌",
-     coat: "Unique Bred Coat",
+     coat: "Unique Bred Coat"
     },
     { id: "008",
      name: "Maverick",
@@ -156,7 +156,7 @@ const herd = [
      speed: "",
      price: "",
      availability: "❌",
-     coat: "Stable Coat",
+     coat: "Stable Coat"
     },
     { id:"009",
      name: "Rusty",
@@ -195,7 +195,7 @@ const herd = [
      speed: "",
      price: "NOT FOR SALE",
      availability: "❌",
-     coat: "Rare Wild Caught",
+     coat: "Rare Wild Caught"
     },
     { id: "011",
       name: "Yeti",
@@ -214,7 +214,7 @@ const herd = [
      speed: "",
      price: "NOT FOR SALE",
      availability: "❌",
-     coat: "Stable Coat" or "Rare Wild Caught",
+     coat: "Stable Coat"
     },
     { id: "012",
       name: "Zebra",
@@ -275,7 +275,7 @@ const herd = [
     height: "16 hh",
     stage: "Adult",
     availability: "❌",
-    coat: "Stable Coat" or "Rare Wild Caught",
+    coat: "Stable Coat", 
   },
   { id: "015",
     name: "Musket",   
@@ -313,7 +313,7 @@ const herd = [
     acceleration: "7/7",
     price: "NOT FOR SALE",
     availability: "❌",
-    coat: "Rare Wild Caught",
+    coat: "Rare Wild Caught"
   },
   { id: "017",
     name: "Cherry",   
@@ -332,7 +332,7 @@ const herd = [
     acceleration: "3/5",
     price: "$1000",
     availability: "✅",
-    coat: "Rare Wild Caught",
+    coat: "Rare Wild Caught"
   },
   { id: "018",
     name: "Shimmer",  
@@ -351,7 +351,7 @@ const herd = [
     acceleration: "",
     price: "TBD",
     availability: "✅",
-    coat: "Stable Coat",
+    coat: "Stable Coat"
   },
   { id:"019",
     name: "Nutmeg",   
@@ -370,7 +370,7 @@ const herd = [
     acceleration: "",
     price: "TBD",
     availability: "❌",
-    coat: "Rare Wild Caught",
+    coat: "Rare Wild Caught"
   },
   { id: "020",
     name: "Luna",    
@@ -427,7 +427,7 @@ const herd = [
     acceleration: "",
     price: "TBD",
     availability: "❌",
-    coat: "Unique Bred Coat", 
+    coat: "Unique Bred Coat" 
   },
   { id: "023",
     name: "Nugget",   
@@ -447,7 +447,7 @@ const herd = [
     acceleration: "",
     price: "TBD",
     availability: "❌",
-    coat: "Unique Bred Coat",
+    coat: "Unique Bred Coat"
   },
   { id: "024",
     name: "Shade",    
@@ -486,7 +486,7 @@ const herd = [
      speed: "",
      price: "NOT FOR SALE",
      availability: "✅",
-     coat: "Stable Coat",
+     coat: "Stable Coat"
   },
 
   // Youngsters (change gender to "M" or "F" once known!)
@@ -508,7 +508,7 @@ const herd = [
     acceleration: "",
     price: "TBD",
     availability: "❌", 
-    coat: "Unique Bred Coat",
+    coat: "Unique Bred Coat"
   },
   { id: "027",
     name: "Onyx",    
@@ -527,7 +527,7 @@ const herd = [
     acceleration: "",
     price: "TBD",
     availability: "❌",
-    coat: "Stable Coat",
+    coat: "Stable Coat"
   },
   { id: "028",
     name: "Venus",
@@ -546,7 +546,7 @@ const herd = [
     price: "",
     availability: "❌",
     img: "Venus.png",
-    coat: "Unique Bred Coat (Tint Changed)",
+    coat: "Unique Bred Coat (Tint Changed)"
   },
   { id: "029",
     name: "Diablo",
@@ -607,7 +607,7 @@ const herd = [
     acceleration: "3/5",
     price: "Sold to Stable for $770",
     availability: "💸",
-    coat: "Rare Wild Caught (Fleabitten)",
+    coat: "Rare Wild Caught (Fleabitten)"
   },
   { id: "032",
     name: "Cookie",
@@ -628,7 +628,7 @@ const herd = [
     price: "",
     availability: "❌",
     img: "Cookie.png",
-    coat: "Rare Wild Caught", 
+    coat: "Rare Wild Caught" 
   },
   { id: "033",
     name: "Misty",
