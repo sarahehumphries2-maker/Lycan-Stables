@@ -214,7 +214,7 @@ const herd = [
      height: "15 hh",
      brand: "{LS}",
      origin: "Wild Caught",
-     handling: "Heavy"
+     handling: "Heavy",
      bonding: "3", 
      acceleration: "1+0/6/7",
      speed: "2+0/5/7",
