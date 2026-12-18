@@ -12,7 +12,7 @@ const herd = [
     personality: "Attached",
     height: "16.2 hh",
     stage: "Adult", 
-    bonding: "4/4",
+    bonding: "4",
     handing: "Elite",
     acceleration: "5/7",
     speed: "5/7",
