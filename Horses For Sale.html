@@ -334,7 +334,85 @@
       padding: 2px 8px; border-radius: 10px; font-size: 0.78rem;
       border: 1px solid #444; display: none;
     }
-
+       /* Visual Stat & Wolf Bonding Block (Above Inquire Box) */
+    .visual-stats-box {
+      margin: 16px 0;
+      padding: 14px;
+      background: #141416;
+      border: 1px solid #2b2b30;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stat-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      min-width: 95px;
+    }
+    .stat-segments {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+    .stat-seg {
+      height: 12px;
+      flex: 1;
+      border-radius: 3px;
+      background: #232329;
+      border: 1px solid #35353d;
+    }
+    .stat-seg.base {
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+    .stat-seg.potential {
+        background: #8d8f93;
+        border-color: #b8bcc4;
+    }
+    .stat-seg.breed-cap {
+        background: #2c2d34;
+        border-color: #3a3b44;
+    }
+    /* Flip #facc15 to #ef4444 (Lycan Red) anytime if you prefer red over yellow! */
+    .stat-seg.trained {
+      background: #facc15;
+      border-color: #facc15;
+    }
+    .handling-word {
+      letter-spacing: 0.5px;
+      color: #f3f4f6;
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-family: Brush Script MT, Segoe Script, cursive;
+    }
+    .wolf-bonding-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .wolf-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #8f1010;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
+      transition: all 0.2s ease;
+    }
+    .wolf-circle.locked {
+      border-color: #a2a2aadd;
+      box-shadow: none;
+      filter: grayscale(100%) brightness(0.75);
+      opacity: 0.65;
+    }
          </style>
     </head>
 <body>
@@ -380,6 +458,7 @@
         <div class="pedigree-section">
           <div id="modalPedigree"></div>
         </div>
+        <div id="modalVisualStats" class="visual-stats-box"></div>
         <a id="modalInquireBtn" href="Ordering Info and Processes.html" class="inquire-btn">Inquire About This Horse</a>
       </div>
     </div>
@@ -467,6 +546,38 @@
       currentPhotoIdx = (currentPhotoIdx + step + currentGallery.length) % currentGallery.length;
       updateModalPhoto();
     }
+    function renderStatBars(statStr) {
+      if (!statStr || statStr === 'N/A') return '<span class="handling-word">N/A</span>';
+      // Supports "2+3/7" (2 base + 3 trained out of 7) OR "5/7" (5 base, 0 trained out of 7)
+      const match = String(statStr).match(/^(\d+)(?:\+(\d+))?\/(\d+)(?:\/(\d+))?$/);
+      if (!match) return `<span class="handling-word">${statStr}</span>`;
+      const base = parseInt(match[1], 10);
+      const trained = parseInt(match[2] || '0', 10);
+      const trainedPot = parseInt(match[3] || '0', 10);
+      const potential = parseInt(match[4] || match[3], 10);
+      const total = 10;
+      let html = '<div class="stat-segments">';
+      for (let i = 1; i <= total; i++) {
+        if (i <= base) html += '<span class="stat-seg base"></span>';
+        else if (i <= base + trained) html += '<span class="stat-seg trained"></span>';
+        else if (i <= trainedPot) html += '<span class="stat-seg potential"></span>'
+        else if (i <= potential) html += '<span class="stat-seg breed-cap"></span>';
+        else html += '<span class="stat-seg"></span>';
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function renderWolfBonding(level) {
+      const count = parseInt(level, 10) || 0;
+      let html = '<div class="wolf-bonding-row">';
+      for (let i = 1; i <= 4; i++) {
+        const cls = i <= count ? 'wolf-circle' : 'wolf-circle locked';
+        html += `<img src="Wolf-Badge-Bonding.png" alt="Bonding ${i}" class="${cls}" />`;
+      }
+      html += '</div>';
+      return html;
+    }
 
     function openHorseModal(horse) {
       const genderText = horse.gender === 'M' ? 'Stallion' : horse.gender === 'F' ? 'Mare' : 'TBD';
@@ -510,6 +621,28 @@
           </div>
         </div>
       `;
+
+      const visualStatsBox = document.getElementById('modalVisualStats');
+      if (visualStatsBox) {
+        visualStatsBox.innerHTML = `
+          <div class="stat-row">
+            <span class="stat-label">Bonding</span>
+            ${renderWolfBonding(horse.bonding)}
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Handling</span>
+            <span class="handling-word">${horse.handling || horse.handling || 'N/A'}</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Speed</span>
+            ${renderStatBars(horse.speed)}
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Acceleration</span>
+            ${renderStatBars(horse.acceleration)}
+          </div>
+        `;
+      }
 
       modalInquireBtn.href = `Ordering Info and Processes.html?horse=${encodeURIComponent(horse.id || horse.name)}`;
       profileModal.style.display = 'flex';
