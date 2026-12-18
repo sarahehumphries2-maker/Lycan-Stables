@@ -551,7 +551,7 @@ const herd = [
     bonding: "0",
     handling: "Heavy",
     speed: "2+0/7/7",
-    acceleration: "1+0/7/7"
+    acceleration: "1+0/7/7",
     price: "",
     availability: "❌",
     img: "Venus.png",
