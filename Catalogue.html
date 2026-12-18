@@ -624,10 +624,10 @@
       transition: all 0.2s ease;
     }
     .wolf-circle.locked {
-      border-color: #3f3f46;
+      border-color: #838389dd;
       box-shadow: none;
-      filter: grayscale(100%) brightness(0.45);
-      opacity: 0.45;
+      filter: grayscale(100%) brightness(0.75);
+      opacity: 0.65;
     }
     </style>
     </head>
@@ -888,11 +888,13 @@
       if (!match) return `<span class="handling-word">${statStr}</span>`;
       const base = parseInt(match[1], 10);
       const trained = parseInt(match[2] || '0', 10);
-      const max = parseInt(match[3], 10);
+      const potential = parseInt(match[3], 10);
+      const total = parseInt(match[4] || '10', 10)
       let html = '<div class="stat-segments">';
-      for (let i = 1; i <= max; i++) {
+      for (let i = 1; i <= total; i++) {
         if (i <= base) html += '<span class="stat-seg base"></span>';
         else if (i <= base + trained) html += '<span class="stat-seg trained"></span>';
+        else if (i <= potential) html += '<span class="stat-seg potential"></span>';
         else html += '<span class="stat-seg"></span>';
       }
       html += '</div>';
