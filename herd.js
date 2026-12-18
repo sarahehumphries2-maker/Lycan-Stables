@@ -796,7 +796,7 @@ const herd = [
     price: "",
     availability: "❌",
     img: "Untitled design.png",
-    coat: "Stable Coat" or "Rare Wild Caught" 
+    coat: "Rare Wild Caught" 
   },
   { id: "041",
     name: "Brookie",
@@ -838,13 +838,13 @@ const herd = [
     price: "",
     availability: "❌",
     img: "", 
-    coat: "Stable Coat" or "Unique Bred Coat" or "Rare Wild Caught"
+    coat: "Rare Wild Caught"
   },
   { id: "043",
     name: "Echo",
     breed: "Nokota",
     brand: "{LS}",
-    gender: "M" or "F",
+    gender: "",
     origin: "Bred",
     sire: "005",
     dam: "022",
@@ -859,7 +859,7 @@ const herd = [
     price: "",
     availability: "❌",
     img: "", 
-    coat: "Stable Coat" or "Unique Bred Coat" or "Rare Wild Caught"
+    coat: "Unique Bred Coat"
   },
   { id: "044",
     name: "Patches",
