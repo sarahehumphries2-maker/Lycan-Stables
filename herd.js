@@ -232,7 +232,7 @@ const herd = [
      stage: "Adult",
      personality: "Showman",
      height: "14 hh",
-     handling: "Heavy"
+     handling: "Heavy",
      brand: "{LS}",
      origin: "Wild Caught",
      bonding: "2", 
