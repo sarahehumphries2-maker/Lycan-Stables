@@ -13,7 +13,7 @@ const herd = [
     height: "16.2 hh",
     stage: "Adult", 
     bonding: "4",
-    handing: "Elite",
+    handling: "Elite",
     acceleration: "1+4/7",
     speed: "1+4/7",
     price: "NOT FOR SALE",
@@ -308,7 +308,7 @@ const herd = [
     height: "15 hh",
     stage: "Adult",
     bonding: "4/4",
-    handing: "Elite",
+    handling: "Elite",
     speed: "7/7",
     acceleration: "7/7",
     price: "NOT FOR SALE",
@@ -622,7 +622,7 @@ const herd = [
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -643,7 +643,7 @@ const herd = [
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -664,7 +664,7 @@ const herd = [
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -685,7 +685,7 @@ const herd = [
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -727,7 +727,7 @@ const herd = [
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -748,7 +748,7 @@ const herd = [
     stage: "Foal",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -769,7 +769,7 @@ const herd = [
     stage: "Foal",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -790,7 +790,7 @@ const herd = [
     stage: "Foal",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -811,7 +811,7 @@ const herd = [
     stage: "Foal",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -832,7 +832,7 @@ const herd = [
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -853,7 +853,7 @@ const herd = [
     stage: "Foal",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -874,7 +874,7 @@ const herd = [
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -895,7 +895,7 @@ const herd = [
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
@@ -924,7 +924,7 @@ const herd = [
     stage: "Adult" or "Foal",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
-    handing: "",
+    handling: "",
     speed: "",
     acceleration: "",
     price: "",
