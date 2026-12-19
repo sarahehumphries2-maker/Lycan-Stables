@@ -941,7 +941,7 @@
         <li><strong>Dam:</strong> ${formatHorseNode(horse.dam)}</li>
         <li><strong>Personality:</strong> ${horse.personality || 'N/A'}</li>
         <li><strong>Height:</strong> ${horse.height || 'N/A'}</li>
-        <li><strong>Price:</strong> ${horse.price || 'NOT FOR SALE'}</li>
+        ${(String(horse.availability || '').includes('✅') || String(horse.availability || '').toLowerCase() === 'available' || horse.customPrice) ? `<li><strong>Price:</strong> ${horse.price}</li>` : ''}
         <li><strong>Coat:</strong> ${horse.coat || 'TBD'}</li>
       `;
 

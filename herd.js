@@ -176,7 +176,7 @@ const herd = [
      acceleration: "1+0/5/7",
      speed: "1+0/5/7",
      availability: "❌",
-     coat: "Stable Coat"
+     coat: "Stable Coat (Potentially not as its a diff color)"
     },
     { id: "010",
       name: "Speckles",
@@ -216,7 +216,7 @@ const herd = [
      acceleration: "1+0/6/7",
      speed: "2+0/5/7",
      availability: "❌",
-     coat: ""
+     coat: "Stable Coat"
     },
     { id: "012",
       name: "Zebra",
@@ -278,7 +278,7 @@ const herd = [
     height: "16 hh",
     stage: "Adult",
     availability: "❌",
-    coat: ""
+    coat: "Rare Wild Caught"
   },
   { id: "015",
     name: "Musket",   
@@ -468,7 +468,7 @@ const herd = [
     speed: "1+0/4/6",
     acceleration: "1+1/4/6",
     availability: "❌",
-    coat: "Unique Bred Coat (Face Marking)"    
+    coat: "Unique Bred Coat"    
   },
   { id: "025",
     name: "Dusty",
@@ -739,7 +739,7 @@ const herd = [
     availability: "❌",
     img: "Coco(1).png",
     gallery: ["Coco(1).png", "Coco(2).png", "Coco(3).png", "Coco(4).png"],
-    coat: "Rare Wild Caught" 
+    coat: "Stable Coat" 
   },
   { id: "038",
     name: "Domino",
@@ -802,7 +802,7 @@ const herd = [
     availability: "❌",
     img: "Dipper(5).png",
     gallery: ["Dipper(5).png", "Dipper(2).png", "Dipper(3).png", "Dipper(4).png"],
-    coat: "" 
+    coat: "Stable Coat" 
   },
   { id: "041",
     name: "Brookie",
@@ -844,7 +844,7 @@ const herd = [
     availability: "❌",
     img: "Untitled design.png",
     gallery: ["Untitled design.png", ""], 
-    coat: ""
+    coat: "Stable Coat"
   },
   { id: "043",
     name: "Echo",
@@ -886,7 +886,7 @@ const herd = [
     availability: "❌", 
     img: "Patches(2).png", 
     gallery: ["Patches(2).png", "Patches(1).png", "Patches(3).png", "Patches(4).png"],
-    coat: ""
+    coat: "Stable Coat"
   },
   { id: "045",
     name: "Strawberry",
@@ -934,10 +934,9 @@ const herd = [
     handling: "",
     speed: "",
     acceleration: "",
-    price: "",
     availability: "❌", "✅" "⏳" "💸",
     img: "", 
-    gallery: ["", ""]
+    gallery: ["", ""],
     coat: "Stable Coat" or "Unique Bred Coat" or "Rare Wild Caught"
   },
 ========================================================= */
