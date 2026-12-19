@@ -614,7 +614,7 @@ const herd = [
     handling: "Elite",
     speed: "1+2/3/5",
     acceleration: "1+2/3/5",
-    price: "Sold to Stable for $770",
+    customPrice: "Sold to Stable for $770",
     availability: "💸",
     coat: "Rare Wild Caught (Fleabitten)"
   },
@@ -903,10 +903,10 @@ const herd = [
     height: "15.1 hh",
     stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
-    bonding: "",
-    handling: "",
-    speed: "",
-    acceleration: "",
+    bonding: "3",
+    handling: "Race",
+    speed: "1+2/4/5",
+    acceleration: "1+2/3/5",
     price: "",
     availability: "❌",
     img: "", 
@@ -942,3 +942,174 @@ const herd = [
     coat: "Stable Coat" or "Unique Bred Coat" or "Rare Wild Caught"
   },
 ========================================================= */
+
+
+// =========================================================
+// LYCAN STABLES AUTOMATIC PRICE CALCULATOR
+// Fill in your exact numbers below—everything else updates automatically!
+// =========================================================
+
+const BREED_BASE_PRICES = {
+  "Akhal-Teke": 5000,
+  "American Paint Horse": 1500,
+  "American Quarter Horse": 4000,
+  "American Saddlebred": 3800,
+  "American Standardbred": 1500,
+  "Andalusian": 1200,
+  "Appaloosa": 1300,
+  "Arabian": 4000,
+  "Ardennes": 800,
+  "Azteca": 5000,
+  "Belgian": 800,
+  "Breton": 800,
+  "Campolina": 5000,
+  "Clydesdale": 2500,
+  "Criollo": 3500,
+  "Donkey": 300,
+  "Dutch Warmblood": 4000,
+  "Friesian": 950,
+  "Hanoverian": 3500,
+  "Holsteiner": 3800,
+  "Hungarian Halfbred": 1500,
+  "Irish Cob": 1100,
+  "Irish Draught": 1200,
+  "Kentucky Saddler": 1000,
+  "Kladruber": 1200,
+  "Knabstrupper": 3400,
+  "Lipizzaner": 1600,
+  "Marwari": 4400,
+  "Missouri Fox Trotter": 4000,
+  "Morgan": 800,
+  "Mule": 150,
+  "Murgese": 5000,
+  "Mustang": 3000,
+  "Nokota": 1100,
+  "Norfolk Roadster": 1300,
+  "Norwegian Fjord": 2000,
+  "Paso Fino": 5000,
+  "Percheron": 2500,
+  "Pintabian": 4200,
+  "Shetland Pony": 1500,
+  "Shire": 800,
+  "Spotted Donkey": 300,
+  "Suffolk Punch": 800,
+  "Tennessee Walker": 1100,
+  "Thoroughbred": 4000,
+  "Turkoman": 4000,
+  "Welsh Section D": 1100
+};
+
+const PRICING_CONFIG = {
+  // Origin add-ons (matches horse.origin)
+  origin: {
+    "Wild Caught": 150,
+    "Custom Stable Bought": 200,
+    "Bred": 250
+  },
+
+  // Extra coat rarity bump (optional—leave at 0 if origin already covers it)
+  coatRarity: {
+    rare: 100,
+    unique: 200
+  },
+
+  // Wild-Caught bonding add-on by level (1 to 4)
+  wildBonding: {
+    1: 50,
+    2: 80,
+    3: 115,
+    4: 150
+  },
+
+  // Homebred / Custom bonding add-on by level (1 to 4)
+  bredBonding: {
+    1: 20,
+    2: 40,
+    3: 60,
+    4: 75
+  },
+
+  // Handling tier add-on (matches horse.handling or horse.handing)
+  handling: {
+    "Heavy": 0,
+    "Standard": 25,
+    "Race": 50,
+    "Elite": 75
+  },
+
+  // Speed & Acceleration yellow bar pricing (+25 per bar, +115 per 5-bar bundle)
+  perYellowBar: 25,
+  fiveBarBundlePrice: 115
+};
+
+function countYellowBars(statStr) {
+  if (!statStr) return 0;
+  // Extracts the "+X" trained/inherited yellow bars from strings like "1+3/4/5"
+  const match = String(statStr).match(/^\d+\+(\d+)\//);
+  return match ? parseInt(match[1], 10) : 0;
+}
+
+function calculateHorsePrice(horse) {
+  // If you ever manually set customPrice: "$999" on a special horse, it respects that override
+  if (horse.customPrice) return horse.customPrice;
+
+  let total = 0;
+
+  // 1. Breed Base Price (supports crossbreeds like "Friesian x Nokota" by averaging or taking first)
+  const breedText = String(horse.breed || '').trim();
+  if (BREED_BASE_PRICES[breedText] !== undefined) {
+    total += BREED_BASE_PRICES[breedText];
+  } else if (breedText.includes('x') || breedText.includes('×')) {
+    const parts = breedText.split(/\s*[x×]\s*/i);
+    const p1 = BREED_BASE_PRICES[parts[0]?.trim()] || 0;
+    const p2 = BREED_BASE_PRICES[parts[1]?.trim()] || 0;
+    total += Math.round((p1 + p2) / 2);
+  }
+
+  // 2. Origin Add-On
+  const originText = String(horse.origin || '').toLowerCase();
+  if (originText.includes('wild')) {
+    total += PRICING_CONFIG.origin["Wild Caught"];
+  } else if (originText.includes('custom')) {
+    total += PRICING_CONFIG.origin["Custom Stable Bought"];
+  } else if (originText.includes('bred') || originText.includes('homebred')) {
+    total += PRICING_CONFIG.origin["Bred"];
+  }
+
+  // 3. Optional Coat Rarity Bump
+  const coatText = String(horse.coat || '').toLowerCase();
+  if (coatText.includes('unique')) {
+    total += PRICING_CONFIG.coatRarity.unique;
+  } else if (coatText.includes('rare')) {
+    total += PRICING_CONFIG.coatRarity.rare;
+  }
+
+  // 4. Bonding Level Add-On
+  const bondLevel = parseInt(String(horse.bonding || '0'), 10) || 0;
+  if (bondLevel > 0) {
+    const isWild = originText.includes('wild');
+    const table = isWild ? PRICING_CONFIG.wildBonding : PRICING_CONFIG.bredBonding;
+    total += table[Math.min(bondLevel, 4)] || 0;
+  }
+
+  // 5. Handling Tier Add-On
+  const handlingText = String(horse.handling || horse.handing || '').trim();
+  if (PRICING_CONFIG.handling[handlingText] !== undefined) {
+    total += PRICING_CONFIG.handling[handlingText];
+  }
+
+  // 6. Yellow Stat Bars (Speed + Acceleration combined)
+  const totalYellow = countYellowBars(horse.speed) + countYellowBars(horse.acceleration);
+  const bundles = Math.floor(totalYellow / 5);
+  const remainder = totalYellow % 5;
+  total += (bundles * PRICING_CONFIG.fiveBarBundlePrice) + (remainder * PRICING_CONFIG.perYellowBar);
+
+  return `$${total}`;
+}
+
+// Automatically applies calculated prices to every horse in herd.js on page load!
+if (typeof herd !== 'undefined' && Array.isArray(herd)) {
+  herd.forEach(horse => {
+    horse.price = calculateHorsePrice(horse);
+  });
+}
