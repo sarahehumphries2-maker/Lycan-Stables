@@ -767,7 +767,7 @@ const herd = [
   },
   { id: "039",
     name: "Pebble",
-    breed: "Lippizaner",
+    breed: "Lipizzaner",
     brand: "{LS}",
     gender: "M",
     origin: "Bred",
