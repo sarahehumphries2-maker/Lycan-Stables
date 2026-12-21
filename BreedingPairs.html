@@ -230,7 +230,7 @@
 
 
     // 1. Grab all active adult breeding horses sorted A–Z
-        const activeHerd = breedingPool.filter(h => {
+        const activeHerd = herd.filter(h => {
         const avail = String(h.availability || '').trim().toLowerCase();
         const isForSale = avail.includes('✅') || avail === 'available' || avail.includes('sale');
         const isSold = Boolean(h.customPrice && String(h.customPrice).toLowerCase().includes('sold')) || avail.includes('sold');
