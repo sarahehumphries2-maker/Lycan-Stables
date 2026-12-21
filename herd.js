@@ -935,7 +935,7 @@ const herd = [
     name: "Nyx",
     breed: "",
     brand: "{LS}",
-    gender: "M" or "F",
+    gender: "F",
     origin: "Bred",
     sire: "",
     dam: "",
@@ -947,7 +947,7 @@ const herd = [
     handling: "",
     speed: "",
     acceleration: "",
-    availability: "❌", "✅" "⏳" "💸",
+    availability: "❌",
     img: "", 
     gallery: ["", ""],
     coat: "Unique Bred Coat"
