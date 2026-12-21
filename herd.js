@@ -910,6 +910,48 @@ const herd = [
       "Strawberry(2).png", "Strawberry(4).png", "Strawberry(5).png", "Strawberry(6).png"],
     coat: "Unique Bred Coat"
   }
+  { id: "046",
+    name: "Ember",
+    breed: "Clydesdale",
+    brand: "{LS}",
+    gender: "F",
+    origin: "Stable Bought",
+    sire: "",
+    dam: "",
+    personality: "Reserved",
+    height: "18 hh",
+    stage: "Adult",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "3",
+    handling: "Heavy",
+    speed: "2+0/5/6",
+    acceleration: "1+0/4/5",
+    availability: "❌",
+    img: "", 
+    gallery: ["", ""],
+    coat: "Custom Made Coat"
+  },
+  { id: "047",
+    name: "Nyx",
+    breed: "",
+    brand: "{LS}",
+    gender: "M" or "F",
+    origin: "Bred",
+    sire: "",
+    dam: "",
+    personality: "",
+    height: "",
+    stage: "Foal",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handling: "",
+    speed: "",
+    acceleration: "",
+    availability: "❌", "✅" "⏳" "💸",
+    img: "", 
+    gallery: ["", ""],
+    coat: "Unique Bred Coat"
+  },
 ];
 
 
