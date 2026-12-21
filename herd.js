@@ -627,8 +627,8 @@ const herd = [
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "1",
     handling: "Heavy",
-    speed: "1+0/4/6",
-    acceleration: "1+0/4/6",
+    speed: "1+3/4/6",
+    acceleration: "1+3/4/6",
     availability: "❌",
     img: "Cookie(2).png",
     gallery: ["Cookie(2).png", "Cookie.png"],

@@ -230,15 +230,20 @@
 
 
     // 1. Grab all active adult breeding horses sorted A–Z
-    const breedingPool = herd
-      .filter(h => h.stage !== 'Foal' && h.stage !== 'Weanling' && h.active !== false)
-      .sort((a, b) => a.name.localeCompare(b.name));
-        const activeHerd = breedingPool.filter(h => {
+        const activeHerd = activeHerder(h => {
         const avail = String(h.availability || '').trim().toLowerCase();
         const isForSale = avail.includes('✅') || avail === 'available' || avail.includes('sale');
         const isSold = Boolean(h.customPrice && String(h.customPrice).toLowerCase().includes('sold')) || avail.includes('sold');
         const isFoal = String(h.stage || h.lifeStage || '').toLowerCase().includes('foal');
-        return !isForSale && !isSold && !isFoal;
+        const isMare = String(h.gender || '').trim().toUpperCase().startsWith('F') || String(h.gender || '').toLowerCase().includes('mare');
+
+        // Always exclude Sold horses and Foals
+        if (isSold || isFoal) return false;
+
+        // Exclude For-Sale Mares (due to gestation/transfer lock), but KEEP For-Sale Stallions active!
+        if (isForSale && isMare) return false;
+
+        return true;
       });
 
     // 2. Auto-fill the Breed filter dropdown A–Z
@@ -258,7 +263,7 @@
 
       picker.innerHTML = '<option value="">-- Choose a Horse --</option>';
 
-      breedingPool.forEach(horse => {
+      activeHerd.forEach(horse => {
         const matchesBreed = selectedBreed === 'all' || horse.breed === selectedBreed;
         const matchesSearch = !query || horse.name.toLowerCase().includes(query) || horse.breed.toLowerCase().includes(query);
 
