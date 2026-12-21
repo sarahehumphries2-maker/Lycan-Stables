@@ -909,7 +909,7 @@ const herd = [
     gallery: ["Strawberry(3).png", "Strawberry(1).png", 
       "Strawberry(2).png", "Strawberry(4).png", "Strawberry(5).png", "Strawberry(6).png"],
     coat: "Unique Bred Coat"
-  }
+  },
   { id: "046",
     name: "Ember",
     breed: "Clydesdale",
