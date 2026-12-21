@@ -1126,7 +1126,7 @@ function calculateHorsePrice(horse) {
   } else if (coatText.includes('rare')) {
     total += PRICING_CONFIG.coatRarity.rare;
   }
-  }
+  
 
   // 4. Bonding Level Add-On
   const bondLevel = parseInt(String(horse.bonding || '0'), 10) || 0;
@@ -1150,7 +1150,6 @@ function calculateHorsePrice(horse) {
 
   return `$${total}`;
 }
-
 // Automatically applies calculated prices to every horse in herd.js on page load!
 if (typeof herd !== 'undefined' && Array.isArray(herd)) {
   herd.forEach(horse => {
