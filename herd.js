@@ -1121,8 +1121,11 @@ function calculateHorsePrice(horse) {
   const coatText = String(horse.coat || '').toLowerCase();
   if (coatText.includes('unique')) {
     total += PRICING_CONFIG.coatRarity.unique;
+  } else if (coatText.includes('custom')) {
+    total += PRICING_CONFIG.coatRarity.custom;
   } else if (coatText.includes('rare')) {
     total += PRICING_CONFIG.coatRarity.rare;
+  }
   }
 
   // 4. Bonding Level Add-On
