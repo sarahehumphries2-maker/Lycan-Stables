@@ -915,7 +915,7 @@ const herd = [
     breed: "Clydesdale",
     brand: "{LS}",
     gender: "F",
-    origin: "Stable Bought",
+    origin: "Custom Stable Bought",
     sire: "",
     dam: "",
     personality: "Reserved",
@@ -1050,6 +1050,7 @@ const PRICING_CONFIG = {
   // Extra coat rarity bump (optional—leave at 0 if origin already covers it)
   coatRarity: {
     rare: 100,
+    custom: 150,
     unique: 200
   },
 
