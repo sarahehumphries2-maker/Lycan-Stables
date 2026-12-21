@@ -926,7 +926,7 @@ const herd = [
     handling: "Heavy",
     speed: "2+0/5/6",
     acceleration: "1+0/4/5",
-    availability: "❌",
+    availability: "✅",
     img: "", 
     gallery: ["", ""],
     coat: "Custom Made Coat"
