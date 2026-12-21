@@ -233,10 +233,16 @@
     const breedingPool = herd
       .filter(h => h.stage !== 'Foal' && h.stage !== 'Weanling' && h.active !== false)
       .sort((a, b) => a.name.localeCompare(b.name));
-      const activeHerd = breedingPool;
+        const activeHerd = breedingPool.filter(h => {
+        const avail = String(h.availability || '').trim().toLowerCase();
+        const isForSale = avail.includes('✅') || avail === 'available' || avail.includes('sale');
+        const isSold = Boolean(h.customPrice && String(h.customPrice).toLowerCase().includes('sold')) || avail.includes('sold');
+        const isFoal = String(h.stage || h.lifeStage || '').toLowerCase().includes('foal');
+        return !isForSale && !isSold && !isFoal;
+      });
 
     // 2. Auto-fill the Breed filter dropdown A–Z
-    const uniqueBreeds = [...new Set(breedingPool.map(h => h.breed).filter(Boolean))].sort();
+    const uniqueBreeds = [...new Set(activeHerd.map(h => h.breed).filter(Boolean))].sort();
     uniqueBreeds.forEach(breed => {
       const opt = document.createElement('option');
       opt.value = breed;
@@ -330,6 +336,7 @@
         const sire = primary.gender === 'M' ? primary : partner;
         const dam = primary.gender === 'M' ? partner : primary;
         const pairQuery = partner ? encodeURIComponent(`${sire.name} x ${dam.name}`) : '';
+        
 
         summaryBox.innerHTML = `
           <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
