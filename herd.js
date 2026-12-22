@@ -631,7 +631,7 @@ const herd = [
     acceleration: "1+3/4/6",
     availability: "❌",
     img: "Cookie(2).png",
-    gallery: ["Cookie(2).png", "Cookie(stats).png" "Cookie.png"],
+    gallery: ["Cookie(2).png", "Cookie(stats).png", "Cookie.png"],
     coat: "Rare Wild Caught" 
   },
   { id: "033",
