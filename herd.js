@@ -57,7 +57,8 @@ const herd = [
     handling: "Elite",
     acceleration: "1+5/6/7",
     speed: "1+5/6/7",
-    availability: "✅",
+    customPrice: "Sold for $1905",
+    availability: "💸",
     coat: "Stable Coat"
   },
   { id:"004",
@@ -410,7 +411,8 @@ const herd = [
     handling: "Elite",
     speed: "1+4/5/7",
     acceleration: "1+3/4/6",
-    availability: "✅",
+    customPrice: "Sold for $1540",
+    availability: "💸",
     coat: "Stable Coat" 
   },
   { id: "022",
@@ -960,7 +962,7 @@ const herd = [
     name: "Kipper",
     breed: "Lipizzaner",
     brand: "{LS}",
-    gender: "M",
+    gender: "F",
     origin: "Wild Caught",
     sire: "",
     dam: "",
@@ -976,6 +978,27 @@ const herd = [
     img: "", 
     gallery: ["", ""],
     coat: "Rare Wild Caught"
+  },
+  {
+    id: "047",
+    name: "Bramble",
+    breed: "",
+    brand: "{LS}",
+    gender: "F",
+    origin: "Wild Caught",
+    sire: "045",
+    dam: "016",
+    personality: "",
+    height: "15hh",
+    stage: "Foal",
+    bonding: "0",
+    handling: "Heavy",
+    speed: "",
+    acceleration: "",
+    availability: "❌",
+    image: "",
+    gallery: [],
+    coat: "Unique Bred Coat"
   },
 ];
 

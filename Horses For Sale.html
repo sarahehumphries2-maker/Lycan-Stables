@@ -413,6 +413,73 @@
       filter: grayscale(100%) brightness(0.75);
       opacity: 0.65;
     }
+        /* Click-to-Zoom Fullscreen Photo Lightbox */
+    #modalImg {
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    #modalImg:hover {
+      transform: scale(1.015);
+    }
+
+    .photo-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(8, 8, 10, 0.94);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .photo-lightbox.active {
+      display: flex;
+    }
+
+    .photo-lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 2px solid #9b2226;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+      cursor: default;
+    }
+
+    .lightbox-close-btn {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: #9b2226;
+      color: #ffffff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000;
+    }
+
+    .lightbox-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #d1d5db;
+      background: rgba(20, 20, 24, 0.85);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
          </style>
     </head>
 <body>
@@ -463,6 +530,11 @@
       </div>
     </div>
   </div>
+    <div id="photoLightbox" class="photo-lightbox" role="dialog" aria-label="Full size photo preview">
+      <button type="button" class="lightbox-close-btn" id="closeLightboxBtn" aria-label="Close full size photo">&times;</button>
+      <img id="lightboxImg" src="" alt="Full size horse or stat sheet" />
+      <div class="lightbox-hint">Click anywhere outside the image or press ESC to return to profile</div>
+    </div>
 
   <script src="herd.js"></script>
   <script>
@@ -651,4 +723,37 @@
 
     closeModal.addEventListener('click', () => profileModal.style.display = 'none');
     profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.style.display = 'none'; });
-  </script>
+      (function () {
+        const modalImg = document.getElementById('modalImg');
+        const lightbox = document.getElementById('photoLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('closeLightboxBtn');
+
+        if (!modalImg || !lightbox || !lightboxImg) return;
+
+        modalImg.title = 'Click to enlarge photo';
+
+        modalImg.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!modalImg.src) return;
+          lightboxImg.src = modalImg.src;
+          lightbox.classList.add('active');
+        });
+
+        function closeLightbox() {
+          lightbox.classList.remove('active');
+        }
+
+        closeBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+            closeLightbox();
+          }
+        });
+      })();
+    </script>
+</body>
+</html>
