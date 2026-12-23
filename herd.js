@@ -996,7 +996,7 @@ const herd = [
     speed: "",
     acceleration: "",
     availability: "❌",
-    image: "",
+    img: "",
     gallery: [],
     coat: "Unique Bred Coat"
   },
@@ -1031,7 +1031,7 @@ const herd = [
     dam: "",
     personality: "",
     height: "",
-    stage: "Adult" or "Foal",
+    stage: "Adult",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "0",
     handling: "",
