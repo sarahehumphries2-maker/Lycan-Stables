@@ -1177,7 +1177,7 @@ const herd = [
     coat: "Unique Bred Coat"
   },
   { id: "058",
-    name: "Test",
+    name: "Future Foal Pairing",
     breed: "Irish Draught",
     brand: "{LS}",
     gender: "F",
