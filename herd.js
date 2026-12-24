@@ -1090,7 +1090,7 @@ const herd = [
     availability: "❌",
     img: "", 
     gallery: ["", ""],
-    coat: "Stable Coat" or "Unique Bred Coat" or "Rare Wild Caught"
+    coat: "Unique Bred Coat" 
   },
   { id: "054",
     name: "Ares",
