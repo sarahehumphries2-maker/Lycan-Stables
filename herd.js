@@ -1180,7 +1180,7 @@ const herd = [
     name: "Test",
     breed: "Irish Draught",
     brand: "{LS}",
-    gender: "M",
+    gender: "F",
     origin: "Bred",
     sire: "036",
     dam: "026",
