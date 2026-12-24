@@ -417,6 +417,272 @@
       font-size: 0.85rem;
       pointer-events: none;
     }
+    /* ==========================================
+   EXPANDABLE PEDIGREE & OFFSPRING MODAL CSS
+   ========================================== */
+
+/* Trigger Button inside Horse Profile Modal */
+.view-pedigree-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: #232323;
+  color: #ff7b29;
+  border: 1px solid #ff7b29;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.view-pedigree-btn:hover,
+.view-pedigree-btn:focus-visible {
+  background: #ff7b29;
+  color: #111111;
+}
+
+/* Fullscreen Popup Overlay */
+.pedigree-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 1rem;
+}
+
+.pedigree-modal[hidden] {
+  display: none !important;
+}
+
+.pedigree-modal-content {
+  background: #141414;
+  color: #f4f4f4;
+  border: 2px solid #ff7b29;
+  border-radius: 12px;
+  max-width: 95vw;
+  max-height: 90vh;
+  width: 1050px;
+  padding: 1.5rem;
+  overflow-y: auto;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+}
+
+.pedigree-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2e2e2e;
+  padding-bottom: 0.75rem;
+}
+
+.pedigree-modal-header h2 {
+  margin: 0;
+  color: #ff7b29;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pedigree-close-btn {
+  background: #222;
+  border: 1px solid #444;
+  color: #fff;
+  font-size: 1.4rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.pedigree-close-btn:hover {
+  border-color: #ff7b29;
+  color: #ff7b29;
+}
+
+.pedigree-hint {
+  font-size: 0.85rem;
+  color: #aaaaaa;
+  margin: 0.6rem 0 1.2rem;
+}
+
+/* Side-by-Side Bracket Layout */
+.pedigree-container {
+  display: flex;
+  overflow-x: auto;
+  padding: 0.5rem 0 1rem;
+}
+
+.pedigree-branch {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.pedigree-parents {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  border-left: 2px solid #3a3a3a;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+/* Individual Horse Cards */
+.pedigree-card,
+.pedigree-node-box {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: #1e1e1e;
+  color: #ffffff;
+  border: 1px solid #383838;
+  border-left: 4px solid #5c9ce6; /* Blue accent for Sire line */
+  border-radius: 6px;
+  padding: 0.65rem 0.9rem;
+  min-width: 205px;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.pedigree-card {
+  cursor: pointer;
+}
+
+.pedigree-card.dam-side,
+.pedigree-node-box.dam-side {
+  border-left-color: #e06c9f; /* Pink/Rose accent for Dam line */
+}
+
+.pedigree-card.root-subject {
+  border-left-color: #ff7b29; /* Orange accent for main horse */
+  background: #24201d;
+}
+
+.pedigree-card:hover,
+.pedigree-card:focus-visible {
+  background: #2a2a2a;
+  border-color: #ff7b29;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Role Labels (SIRE, DAM, SIRE'S SIRE, etc.) */
+.pedigree-role-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #ff7b29;
+  margin-bottom: 0.25rem;
+}
+
+.pedigree-card strong {
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.pedigree-card span {
+  font-size: 0.78rem;
+  color: #b0b0b0;
+  margin-top: 0.2rem;
+}
+
+.pedigree-node-box.unknown {
+  background: #181818;
+  border-style: dashed;
+  border-color: #333;
+  color: #777;
+}
+
+.pedigree-node-box.unknown strong {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* Expand / Collapse Buttons */
+.pedigree-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.pedigree-expand-btn {
+  background: #ff7b29;
+  color: #111111;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pedigree-expand-btn:hover {
+  background: #ff944d;
+}
+
+.pedigree-reset-btn {
+  background: #222;
+  color: #ccc;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.pedigree-reset-btn:hover {
+  border-color: #ff7b29;
+  color: #fff;
+}
+
+/* Offspring Pills */
+.pedigree-offspring {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #2e2e2e;
+}
+
+.pedigree-offspring h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ff7b29;
+  margin: 0 0 0.6rem;
+}
+
+.offspring-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.offspring-pill {
+  background: #1e1e1e;
+  color: #fff;
+  border: 1px solid #3c3c3c;
+  border-radius: 20px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.offspring-pill:hover {
+  border-color: #ff7b29;
+  background: #292421;
+}
+
+.offspring-pill span {
+  color: #aaa;
+}
          </style>
     </head>
 <body>
@@ -588,6 +854,9 @@
             <div class="pedigree-node dam"><small>DAM'S DAM</small>${formatHorseNode(damObj && damObj.dam)}</div>
           </div>
         </div>
+        <button type="button" class="view-pedigree-btn" onclick="openHorsePedigree('${horse.id}')">
+  Expand Full Pedigree & Offspring
+</button>
       `;
 
       profileModal.style.display = 'flex';
