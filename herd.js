@@ -1774,8 +1774,8 @@ if (currentGen === maxGen && (horse.sire || horse.dam)) {
 treeState.hasDeeperAncestors = true;
 }
 // Generate exact relationship labels (SIRE, DAM, SIRE'S SIRE, DAM'S DAM, etc.)
-const nextSireLabel = currentGen === 1 ? "SIRE" : currentGen === 2 ? ${roleLabel}'S SIRE : GEN ${currentGen + 1} • SIRE;
-const nextDamLabel  = currentGen === 1 ? "DAM"  : currentGen === 2 ? ${roleLabel}'S DAM  : GEN ${currentGen + 1} • DAM;
+const nextSireLabel = currentGen === 1 ? "SIRE" : currentGen === 2 ? roleLabel + "'S SIRE" : "GEN " + (currentGen + 1) + " • SIRE";
+const nextDamLabel  = currentGen === 1 ? "DAM"  : currentGen === 2 ? roleLabel + "'S DAM"  : "GEN " + (currentGen + 1) + " • DAM";
 const sireHTML = currentGen < maxGen ? buildPedigreeTree(horse.sire, currentGen + 1, maxGen, treeState, nextSireLabel, "sire") : "";
 const damHTML  = currentGen < maxGen ? buildPedigreeTree(horse.dam,  currentGen + 1, maxGen, treeState, nextDamLabel,  "dam")  : "";
 return `
