@@ -1755,7 +1755,11 @@ if (e.target === modal) closePedigreeModal();
 function buildPedigreeTree(horseId, currentGen = 1, maxGen = 2, treeState = { hasDeeperAncestors: false }, roleLabel = "HORSE", lineType = "root") {
 const sideClass = lineType === "dam" ? "dam-side" : lineType === "root" ? "root-subject" : "sire-side";
 if (!horseId) {
-return <div class="pedigree-node-box unknown ${sideClass}" role="treeitem"> <span class="pedigree-role-label">${roleLabel}</span> <strong>Unknown</strong> </div>;
+return 
+<div class="pedigree-node-box unknown ${sideClass}" role="treeitem">
+<span class="pedigree-role-label">${roleLabel}</span>
+<strong>Unknown</strong>
+</div>;
 }
 const horse = herd.find(h => String(h.id) === String(horseId));
 if (!horse) {
