@@ -1183,10 +1183,10 @@ const herd = [
     gender: "F",
     origin: "Bred",
     sire: "036",
-    dam: "026",
+    dam: "028",
     personality: "",
-    height: "18 hh",
-    stage: "Adult",
+    height: "",
+    stage: "Foal",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
     handling: "",
@@ -1196,6 +1196,27 @@ const herd = [
     img: "", 
     gallery: ["", ""],
     coat: "Unique Bred Coat" 
+  },
+  { id: "059",
+    name: "Cinder",
+    breed: "Clydesdale",
+    brand: "{LS}",
+    gender: "F",
+    origin: "Bred",
+    sire: "",
+    dam: "",
+    personality: "",
+    height: "",
+    stage: "Foal",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handling: "",
+    speed: "",
+    acceleration: "",
+    availability: "❌", 
+    img: "", 
+    gallery: ["", ""],
+    coat: "Unique Bred Coat"
   },
 ];
 
