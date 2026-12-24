@@ -177,7 +177,7 @@ const herd = [
      acceleration: "1+0/5/7",
      speed: "1+0/5/7",
      availability: "❌",
-     coat: "Stable Coat (Potentially not as its a diff color)"
+     coat: "Stable Coat"
     },
     { id: "010",
       name: "Speckles",
