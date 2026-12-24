@@ -1186,7 +1186,7 @@ const herd = [
     dam: "026",
     personality: "",
     height: "18 hh",
-    stage: "Adult" or "Foal",
+    stage: "Foal",
     // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
     bonding: "",
     handling: "",
