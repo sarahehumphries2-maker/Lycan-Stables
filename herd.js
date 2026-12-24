@@ -1738,4 +1738,44 @@ function openHorsePedigree(horseId, maxGen = 2) {
 
 function expandPedigreeDepth() {
   if (currentPedigreeHorseId) {
+openHorsePedigree(currentPedigreeHorseId, currentMaxGen + 1);
+}
+}
+function closePedigreeModal() {
+const modal = document.getElementById("pedigree-modal");
+if (modal) modal.hidden = true;
+}
+document.addEventListener("keydown", (e) => {
+if (e.key === "Escape") closePedigreeModal();
+});
+window.addEventListener("click", (e) => {
+const modal = document.getElementById("pedigree-modal");
+if (e.target === modal) closePedigreeModal();
+});
+function buildPedigreeTree(horseId, currentGen = 1, maxGen = 2, treeState = { hasDeeperAncestors: false }, roleLabel = "HORSE", lineType = "root") {
+const sideClass = lineType === "dam" ? "dam-side" : lineType === "root" ? "root-subject" : "sire-side";
+if (!horseId) {
+return <div class="pedigree-node-box unknown ${sideClass}" role="treeitem"> <span class="pedigree-role-label">${roleLabel}</span> <strong>Unknown</strong> </div>;
+}
+const horse = herd.find(h => String(h.id) === String(horseId));
+if (!horse) {
+return <div class="pedigree-node-box ${sideClass}" role="treeitem"> <span class="pedigree-role-label">${roleLabel}</span> <strong>${horseId}</strong> <span>Outside Bloodline</span> </div>;
+}
+if (currentGen === maxGen && (horse.sire || horse.dam)) {
+treeState.hasDeeperAncestors = true;
+}
+// Generate exact relationship labels (SIRE, DAM, SIRE'S SIRE, DAM'S DAM, etc.)
+const nextSireLabel = currentGen === 1 ? "SIRE" : currentGen === 2 ? ${roleLabel}'S SIRE : GEN ${currentGen + 1} • SIRE;
+const nextDamLabel  = currentGen === 1 ? "DAM"  : currentGen === 2 ? ${roleLabel}'S DAM  : GEN ${currentGen + 1} • DAM;
+const sireHTML = currentGen < maxGen ? buildPedigreeTree(horse.sire, currentGen + 1, maxGen, treeState, nextSireLabel, "sire") : "";
+const damHTML  = currentGen < maxGen ? buildPedigreeTree(horse.dam,  currentGen + 1, maxGen, treeState, nextDamLabel,  "dam")  : "";
+return `
 
+
+${roleLabel}
+${formatHorseTitle(horse)}
+${horse.breed || ''} ${horse.origin ? '• ' + horse.origin : ''}
+${currentGen < maxGen ? <div class="pedigree-parents" role="group"> <div class="pedigree-line">${sireHTML}</div> <div class="pedigree-line">${damHTML}</div> </div> : ''}
+
+`;
+}
