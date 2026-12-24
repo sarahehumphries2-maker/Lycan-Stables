@@ -1410,6 +1410,251 @@ let currentPedigreeHorseId = null;
 let currentMaxGen = 2;
 
 document.addEventListener("DOMContentLoaded", () => {
+  // 1. Inject matching Dark + Orange Bracket CSS automatically
+  if (!document.getElementById("pedigree-system-styles")) {
+    const styleTag = document.createElement("style");
+    styleTag.id = "pedigree-system-styles";
+    styleTag.textContent = `
+      /* Fix washed-out button inside your existing Ember/Horse modal */
+      .view-pedigree-btn {
+        margin-top: 1rem;
+        padding: 0.6rem 1.2rem;
+        background: #232323;
+        color: #ff7b29;
+        border: 1px solid #ff7b29;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .view-pedigree-btn:hover,
+      .view-pedigree-btn:focus-visible {
+        background: #ff7b29;
+        color: #111111;
+      }
+
+      /* Fullscreen Popup Overlay */
+      .pedigree-modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 99999;
+        padding: 1rem;
+      }
+      .pedigree-modal[hidden] {
+        display: none !important;
+      }
+      .pedigree-modal-content {
+        background: #141414;
+        color: #f4f4f4;
+        border: 2px solid #ff7b29;
+        border-radius: 12px;
+        max-width: 95vw;
+        max-height: 90vh;
+        width: 1050px;
+        padding: 1.5rem;
+        overflow-y: auto;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+      }
+      .pedigree-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #2e2e2e;
+        padding-bottom: 0.75rem;
+      }
+      .pedigree-modal-header h2 {
+        margin: 0;
+        color: #ff7b29;
+        font-size: 1.35rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .pedigree-close-btn {
+        background: #222;
+        border: 1px solid #444;
+        color: #fff;
+        font-size: 1.4rem;
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .pedigree-close-btn:hover {
+        border-color: #ff7b29;
+        color: #ff7b29;
+      }
+      .pedigree-hint {
+        font-size: 0.85rem;
+        color: #aaaaaa;
+        margin: 0.6rem 0 1.2rem;
+      }
+
+      /* Side-by-Side Bracket Layout */
+      .pedigree-container {
+        display: flex;
+        overflow-x: auto;
+        padding: 0.5rem 0 1rem;
+      }
+      .pedigree-branch {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .pedigree-parents {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.9rem;
+        border-left: 2px solid #3a3a3a;
+        padding-left: 1.5rem;
+        position: relative;
+      }
+
+      /* Individual Horse Cards matching your dark theme */
+      .pedigree-card,
+      .pedigree-node-box {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        background: #1e1e1e;
+        color: #ffffff;
+        border: 1px solid #383838;
+        border-left: 4px solid #5c9ce6; /* Blue accent for Sire line */
+        border-radius: 6px;
+        padding: 0.65rem 0.9rem;
+        min-width: 205px;
+        flex-shrink: 0;
+        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+      .pedigree-card {
+        cursor: pointer;
+      }
+      .pedigree-card.dam-side,
+      .pedigree-node-box.dam-side {
+        border-left-color: #e06c9f; /* Pink/Rose accent for Dam line */
+      }
+      .pedigree-card.root-subject {
+        border-left-color: #ff7b29; /* Orange accent for main horse */
+        background: #24201d;
+      }
+      .pedigree-card:hover,
+      .pedigree-card:focus-visible {
+        background: #2a2a2a;
+        border-color: #ff7b29;
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      /* Role Labels (SIRE, DAM, SIRE'S SIRE, etc.) */
+      .pedigree-role-label {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: #ff7b29;
+        margin-bottom: 0.25rem;
+      }
+      .pedigree-card strong {
+        font-size: 0.95rem;
+        color: #ffffff;
+      }
+      .pedigree-card span {
+        font-size: 0.78rem;
+        color: #b0b0b0;
+        margin-top: 0.2rem;
+      }
+      .pedigree-node-box.unknown {
+        background: #181818;
+        border-style: dashed;
+        border-color: #333;
+        color: #777;
+      }
+      .pedigree-node-box.unknown strong {
+        color: #888;
+        font-size: 0.9rem;
+      }
+
+      /* Expand / Collapse Buttons */
+      .pedigree-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .pedigree-expand-btn {
+        background: #ff7b29;
+        color: #111111;
+        border: none;
+        border-radius: 6px;
+        padding: 0.55rem 1.1rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .pedigree-expand-btn:hover {
+        background: #ff944d;
+      }
+      .pedigree-reset-btn {
+        background: #222;
+        color: #ccc;
+        border: 1px solid #444;
+        border-radius: 6px;
+        padding: 0.55rem 1rem;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .pedigree-reset-btn:hover {
+        border-color: #ff7b29;
+        color: #fff;
+      }
+
+      /* Offspring Pills */
+      .pedigree-offspring {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid #2e2e2e;
+      }
+      .pedigree-offspring h3 {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #ff7b29;
+        margin: 0 0 0.6rem;
+      }
+      .offspring-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .offspring-pill {
+        background: #1e1e1e;
+        color: #fff;
+        border: 1px solid #3c3c3c;
+        border-radius: 20px;
+        padding: 0.4rem 0.9rem;
+        font-size: 0.82rem;
+        cursor: pointer;
+      }
+      .offspring-pill:hover {
+        border-color: #ff7b29;
+        background: #292421;
+      }
+      .offspring-pill span {
+        color: #aaa;
+      }
+    `;
+    document.head.appendChild(styleTag);
+  }
+
+  // 2. Inject Modal HTML
   if (!document.getElementById("pedigree-modal")) {
     const modalHTML = `
       <div id="pedigree-modal" class="pedigree-modal" role="dialog" aria-modal="true" aria-labelledby="pedigree-modal-title" hidden>
@@ -1418,7 +1663,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <h2 id="pedigree-modal-title">Horse Lineage</h2>
             <button type="button" class="pedigree-close-btn" onclick="closePedigreeModal()" aria-label="Close pedigree">&times;</button>
           </div>
-          <p class="pedigree-hint">Click any horse card to shift focus, or expand generations below.</p>
+          <p class="pedigree-hint">Top branches = Sire line (blue) • Bottom branches = Dam line (pink). Click any horse to focus on their bloodline.</p>
           <div id="pedigree-tree-container" class="pedigree-container" role="tree"></div>
           <div id="pedigree-controls" class="pedigree-controls"></div>
           <div id="pedigree-offspring-container" class="pedigree-offspring"></div>
@@ -1449,7 +1694,7 @@ function openHorsePedigree(horseId, maxGen = 2) {
   title.textContent = `${formatHorseTitle(rootHorse)} — Pedigree (${maxGen} Gen)`;
 
   const treeState = { hasDeeperAncestors: false };
-  container.innerHTML = buildPedigreeTree(horseId, 1, maxGen, treeState);
+  container.innerHTML = buildPedigreeTree(horseId, 1, maxGen, treeState, "HORSE", "root");
 
   let controlsHTML = "";
   if (treeState.hasDeeperAncestors) {
@@ -1493,57 +1738,4 @@ function openHorsePedigree(horseId, maxGen = 2) {
 
 function expandPedigreeDepth() {
   if (currentPedigreeHorseId) {
-    openHorsePedigree(currentPedigreeHorseId, currentMaxGen + 1);
-  }
-}
-
-function closePedigreeModal() {
-  const modal = document.getElementById("pedigree-modal");
-  if (modal) modal.hidden = true;
-}
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closePedigreeModal();
-});
-window.addEventListener("click", (e) => {
-  const modal = document.getElementById("pedigree-modal");
-  if (e.target === modal) closePedigreeModal();
-});
-
-function buildPedigreeTree(horseId, currentGen = 1, maxGen = 2, treeState = { hasDeeperAncestors: false }) {
-  if (!horseId) {
-    return `<div class="pedigree-node unknown" role="treeitem">Unknown / Foundation</div>`;
-  }
-
-  const horse = herd.find(h => String(h.id) === String(horseId));
-
-  if (!horse) {
-    return `<div class="pedigree-node external" role="treeitem">${horseId} <span>(Outside Bloodline)</span></div>`;
-  }
-
-  if (currentGen === maxGen && (horse.sire || horse.dam)) {
-    treeState.hasDeeperAncestors = true;
-  }
-
-  const sireHTML = currentGen < maxGen ? buildPedigreeTree(horse.sire, currentGen + 1, maxGen, treeState) : "";
-  const damHTML = currentGen < maxGen ? buildPedigreeTree(horse.dam, currentGen + 1, maxGen, treeState) : "";
-
-  return `
-    <div class="pedigree-branch" role="treeitem" aria-expanded="${currentGen < maxGen}">
-      <button type="button" class="pedigree-card ${horse.gender === 'F' ? 'mare-card' : 'stallion-card'}" 
-              onclick="openHorsePedigree('${horse.id}', 2)" 
-              aria-label="Inspect ${formatHorseTitle(horse)}, ${horse.breed || ''}">
-        <strong>${formatHorseTitle(horse)}</strong>
-        <span>${horse.breed || ''} ${horse.origin ? '• ' + horse.origin : ''}</span>
-      </button>
-
-      ${currentGen < maxGen ? `
-        <div class="pedigree-parents" role="group">
-          <div class="pedigree-line sire-line" aria-label="Sire line">${sireHTML}</div>
-          <div class="pedigree-line dam-line" aria-label="Dam line">${damHTML}</div>
-        </div>
-      ` : ''}
-    </div>
-  `;
-}
 
