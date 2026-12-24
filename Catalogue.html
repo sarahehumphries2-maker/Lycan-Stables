@@ -577,6 +577,23 @@
       letter-spacing: 0.5px;
       margin-bottom: 3px;
     }
+    .pedigree-modal-content {
+  max-width: 95vw;      /* Uses almost full screen width on big pedigrees */
+  max-height: 90vh;     /* Prevents modal from overflowing off screen */
+  overflow-y: auto;     /* Vertical scroll when tree gets tall */
+}
+
+.pedigree-container {
+  display: flex;
+  overflow-x: auto;     /* Horizontal scroll as generations expand right */
+  padding: 0.75rem 0;
+}
+
+.pedigree-card,
+.pedigree-node.unknown,
+.pedigree-node.external {
+  flex-shrink: 0;       /* Prevents boxes from squishing when 8+ gens wide */
+}
         .modal-gallery-wrap { position: relative; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
     .modal-gallery-wrap img { margin-bottom: 0 !important; }
     .gallery-nav-btn {
@@ -1069,6 +1086,7 @@
             <div class="pedigree-node dam"><small>DAM'S DAM</small>${formatHorseNode(damObj && damObj.dam)}</div>
           </div>
         </div>
+        <button type="button" class="view-pedigree-btn" onclick="openHorsePedigree('${horse.id}')">View Pedigree</button>
       `;
 
         const visualStatsBox = document.getElementById('modalVisualStats');

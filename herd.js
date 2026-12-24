@@ -1401,9 +1401,13 @@ if (typeof herd !== 'undefined' && Array.isArray(herd)) {
     horse.price = calculateHorsePrice(horse);
   });
 }
+
 // ==========================================
 // ACCESSIBLE EXPANDABLE PEDIGREE & OFFSPRING
 // ==========================================
+
+let currentPedigreeHorseId = null;
+let currentMaxGen = 2;
 
 document.addEventListener("DOMContentLoaded", () => {
   if (!document.getElementById("pedigree-modal")) {
@@ -1414,8 +1418,9 @@ document.addEventListener("DOMContentLoaded", () => {
             <h2 id="pedigree-modal-title">Horse Lineage</h2>
             <button type="button" class="pedigree-close-btn" onclick="closePedigreeModal()" aria-label="Close pedigree">&times;</button>
           </div>
-          <p class="pedigree-hint">Click any horse card to shift focus and explore their bloodline.</p>
+          <p class="pedigree-hint">Click any horse card to shift focus, or expand generations below.</p>
           <div id="pedigree-tree-container" class="pedigree-container" role="tree"></div>
+          <div id="pedigree-controls" class="pedigree-controls"></div>
           <div id="pedigree-offspring-container" class="pedigree-offspring"></div>
         </div>
       </div>
@@ -1424,17 +1429,44 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-function openHorsePedigree(horseId) {
+function formatHorseTitle(horse) {
+  return `${horse.brand ? horse.brand + ' ' : ''}${horse.name}`;
+}
+
+function openHorsePedigree(horseId, maxGen = 2) {
+  currentPedigreeHorseId = horseId;
+  currentMaxGen = maxGen;
+
   const modal = document.getElementById("pedigree-modal");
   const container = document.getElementById("pedigree-tree-container");
+  const controls = document.getElementById("pedigree-controls");
   const offspringContainer = document.getElementById("pedigree-offspring-container");
   const title = document.getElementById("pedigree-modal-title");
 
   const rootHorse = herd.find(h => String(h.id) === String(horseId));
   if (!rootHorse) return;
 
-  title.textContent = `${rootHorse.name} — Pedigree`;
-  container.innerHTML = buildPedigreeTree(horseId, 1, 3);
+  title.textContent = `${formatHorseTitle(rootHorse)} — Pedigree (${maxGen} Gen)`;
+
+  const treeState = { hasDeeperAncestors: false };
+  container.innerHTML = buildPedigreeTree(horseId, 1, maxGen, treeState);
+
+  let controlsHTML = "";
+  if (treeState.hasDeeperAncestors) {
+    controlsHTML += `
+      <button type="button" class="pedigree-expand-btn" onclick="expandPedigreeDepth()">
+        + Expand Pedigree (Show Generation ${maxGen + 1})
+      </button>
+    `;
+  }
+  if (maxGen > 2) {
+    controlsHTML += `
+      <button type="button" class="pedigree-reset-btn" onclick="openHorsePedigree('${horseId}', 2)">
+        Collapse to 2 Generations
+      </button>
+    `;
+  }
+  controls.innerHTML = controlsHTML;
 
   const offspring = herd.filter(
     h => String(h.sire) === String(horseId) || String(h.dam) === String(horseId)
@@ -1445,8 +1477,8 @@ function openHorsePedigree(horseId) {
       <h3>Offspring (${offspring.length})</h3>
       <div class="offspring-list">
         ${offspring.map(foal => `
-          <button type="button" class="offspring-pill" onclick="openHorsePedigree('${foal.id}')">
-            ${foal.name} <span>(${foal.gender || ''} • ${foal.breed || ''})</span>
+          <button type="button" class="offspring-pill" onclick="openHorsePedigree('${foal.id}', 2)">
+            ${formatHorseTitle(foal)} <span>(${foal.gender || ''} • ${foal.breed || ''})</span>
           </button>
         `).join("")}
       </div>
@@ -1457,6 +1489,12 @@ function openHorsePedigree(horseId) {
 
   modal.hidden = false;
   modal.querySelector(".pedigree-close-btn").focus();
+}
+
+function expandPedigreeDepth() {
+  if (currentPedigreeHorseId) {
+    openHorsePedigree(currentPedigreeHorseId, currentMaxGen + 1);
+  }
 }
 
 function closePedigreeModal() {
@@ -1472,7 +1510,7 @@ window.addEventListener("click", (e) => {
   if (e.target === modal) closePedigreeModal();
 });
 
-function buildPedigreeTree(horseId, currentGen = 1, maxGen = 3) {
+function buildPedigreeTree(horseId, currentGen = 1, maxGen = 2, treeState = { hasDeeperAncestors: false }) {
   if (!horseId) {
     return `<div class="pedigree-node unknown" role="treeitem">Unknown / Foundation</div>`;
   }
@@ -1483,18 +1521,20 @@ function buildPedigreeTree(horseId, currentGen = 1, maxGen = 3) {
     return `<div class="pedigree-node external" role="treeitem">${horseId} <span>(Outside Bloodline)</span></div>`;
   }
 
-  const sireHTML = currentGen < maxGen ? buildPedigreeTree(horse.sire, currentGen + 1, maxGen) : "";
-  const damHTML = currentGen < maxGen ? buildPedigreeTree(horse.dam, currentGen + 1, maxGen) : "";
-  const hasMoreParents = (horse.sire || horse.dam) && currentGen === maxGen;
+  if (currentGen === maxGen && (horse.sire || horse.dam)) {
+    treeState.hasDeeperAncestors = true;
+  }
+
+  const sireHTML = currentGen < maxGen ? buildPedigreeTree(horse.sire, currentGen + 1, maxGen, treeState) : "";
+  const damHTML = currentGen < maxGen ? buildPedigreeTree(horse.dam, currentGen + 1, maxGen, treeState) : "";
 
   return `
     <div class="pedigree-branch" role="treeitem" aria-expanded="${currentGen < maxGen}">
       <button type="button" class="pedigree-card ${horse.gender === 'F' ? 'mare-card' : 'stallion-card'}" 
-              onclick="openHorsePedigree('${horse.id}')" 
-              aria-label="Inspect ${horse.name}, ${horse.breed || ''}">
-        <strong>${horse.name}</strong>
+              onclick="openHorsePedigree('${horse.id}', 2)" 
+              aria-label="Inspect ${formatHorseTitle(horse)}, ${horse.breed || ''}">
+        <strong>${formatHorseTitle(horse)}</strong>
         <span>${horse.breed || ''} ${horse.origin ? '• ' + horse.origin : ''}</span>
-        ${hasMoreParents ? '<small class="expand-hint">Click to trace further &rarr;</small>' : ''}
       </button>
 
       ${currentGen < maxGen ? `
