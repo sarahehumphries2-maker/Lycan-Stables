@@ -1401,3 +1401,109 @@ if (typeof herd !== 'undefined' && Array.isArray(herd)) {
     horse.price = calculateHorsePrice(horse);
   });
 }
+// ==========================================
+// ACCESSIBLE EXPANDABLE PEDIGREE & OFFSPRING
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (!document.getElementById("pedigree-modal")) {
+    const modalHTML = `
+      <div id="pedigree-modal" class="pedigree-modal" role="dialog" aria-modal="true" aria-labelledby="pedigree-modal-title" hidden>
+        <div class="pedigree-modal-content">
+          <div class="pedigree-modal-header">
+            <h2 id="pedigree-modal-title">Horse Lineage</h2>
+            <button type="button" class="pedigree-close-btn" onclick="closePedigreeModal()" aria-label="Close pedigree">&times;</button>
+          </div>
+          <p class="pedigree-hint">Click any horse card to shift focus and explore their bloodline.</p>
+          <div id="pedigree-tree-container" class="pedigree-container" role="tree"></div>
+          <div id="pedigree-offspring-container" class="pedigree-offspring"></div>
+        </div>
+      </div>
+    `;
+    document.body.insertAdjacentHTML("beforeend", modalHTML);
+  }
+});
+
+function openHorsePedigree(horseId) {
+  const modal = document.getElementById("pedigree-modal");
+  const container = document.getElementById("pedigree-tree-container");
+  const offspringContainer = document.getElementById("pedigree-offspring-container");
+  const title = document.getElementById("pedigree-modal-title");
+
+  const rootHorse = herd.find(h => String(h.id) === String(horseId));
+  if (!rootHorse) return;
+
+  title.textContent = `${rootHorse.name} — Pedigree`;
+  container.innerHTML = buildPedigreeTree(horseId, 1, 3);
+
+  const offspring = herd.filter(
+    h => String(h.sire) === String(horseId) || String(h.dam) === String(horseId)
+  );
+
+  if (offspring.length > 0) {
+    offspringContainer.innerHTML = `
+      <h3>Offspring (${offspring.length})</h3>
+      <div class="offspring-list">
+        ${offspring.map(foal => `
+          <button type="button" class="offspring-pill" onclick="openHorsePedigree('${foal.id}')">
+            ${foal.name} <span>(${foal.gender || ''} • ${foal.breed || ''})</span>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  } else {
+    offspringContainer.innerHTML = "";
+  }
+
+  modal.hidden = false;
+  modal.querySelector(".pedigree-close-btn").focus();
+}
+
+function closePedigreeModal() {
+  const modal = document.getElementById("pedigree-modal");
+  if (modal) modal.hidden = true;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closePedigreeModal();
+});
+window.addEventListener("click", (e) => {
+  const modal = document.getElementById("pedigree-modal");
+  if (e.target === modal) closePedigreeModal();
+});
+
+function buildPedigreeTree(horseId, currentGen = 1, maxGen = 3) {
+  if (!horseId) {
+    return `<div class="pedigree-node unknown" role="treeitem">Unknown / Foundation</div>`;
+  }
+
+  const horse = herd.find(h => String(h.id) === String(horseId));
+
+  if (!horse) {
+    return `<div class="pedigree-node external" role="treeitem">${horseId} <span>(Outside Bloodline)</span></div>`;
+  }
+
+  const sireHTML = currentGen < maxGen ? buildPedigreeTree(horse.sire, currentGen + 1, maxGen) : "";
+  const damHTML = currentGen < maxGen ? buildPedigreeTree(horse.dam, currentGen + 1, maxGen) : "";
+  const hasMoreParents = (horse.sire || horse.dam) && currentGen === maxGen;
+
+  return `
+    <div class="pedigree-branch" role="treeitem" aria-expanded="${currentGen < maxGen}">
+      <button type="button" class="pedigree-card ${horse.gender === 'F' ? 'mare-card' : 'stallion-card'}" 
+              onclick="openHorsePedigree('${horse.id}')" 
+              aria-label="Inspect ${horse.name}, ${horse.breed || ''}">
+        <strong>${horse.name}</strong>
+        <span>${horse.breed || ''} ${horse.origin ? '• ' + horse.origin : ''}</span>
+        ${hasMoreParents ? '<small class="expand-hint">Click to trace further &rarr;</small>' : ''}
+      </button>
+
+      ${currentGen < maxGen ? `
+        <div class="pedigree-parents" role="group">
+          <div class="pedigree-line sire-line" aria-label="Sire line">${sireHTML}</div>
+          <div class="pedigree-line dam-line" aria-label="Dam line">${damHTML}</div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
