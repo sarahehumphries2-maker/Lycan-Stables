@@ -1784,7 +1784,6 @@ return `
 ${roleLabel}
 ${formatHorseTitle(horse)}
 ${horse.breed || ''} ${horse.origin ? '• ' + horse.origin : ''}
-${currentGen < maxGen ? `<div class="pedigree-parents" role="group"> <div class="pedigree-line">${sireHTML}</div> <div class="pedigree-line">${damHTML}</div> </div> : ''}
-
-`;
+${currentGen < maxGen ? `<div class="pedigree-parents" role="group"> <div class="pedigree-line">${sireHTML}</div> <div class="pedigree-line">${damHTML}</div> 
+</div>` : ''}
 }
