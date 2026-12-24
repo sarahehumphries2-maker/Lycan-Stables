@@ -1763,7 +1763,12 @@ return `
 }
 const horse = herd.find(h => String(h.id) === String(horseId));
 if (!horse) {
-return <div class="pedigree-node-box ${sideClass}" role="treeitem"> <span class="pedigree-role-label">${roleLabel}</span> <strong>${horseId}</strong> <span>Outside Bloodline</span> </div>;
+return `
+<div class="pedigree-node-box ${sideClass}" role="treeitem"> 
+<span class="pedigree-role-label">${roleLabel}</span> 
+<strong>${horseId}</strong> 
+<span>Outside Bloodline</span> 
+</div>`;
 }
 if (currentGen === maxGen && (horse.sire || horse.dam)) {
 treeState.hasDeeperAncestors = true;
