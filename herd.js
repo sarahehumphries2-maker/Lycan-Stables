@@ -1176,6 +1176,27 @@ const herd = [
     gallery: ["", ""],
     coat: "Unique Bred Coat"
   },
+  { id: "058",
+    name: "Test",
+    breed: "Irish Draught",
+    brand: "{LS}",
+    gender: "M",
+    origin: "Bred",
+    sire: "036",
+    dam: "026",
+    personality: "",
+    height: "18 hh",
+    stage: "Adult" or "Foal",
+    // active: false, // Uncomment ONLY to hide from Breeding dropdown (e.g., Mules or borrowed horses/horses no longer being bred)
+    bonding: "",
+    handling: "",
+    speed: "",
+    acceleration: "",
+    availability: "❌", 
+    img: "", 
+    gallery: ["", ""],
+    coat: "Unique Bred Coat" 
+  },
 ];
 
 
