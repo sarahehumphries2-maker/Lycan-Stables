@@ -1160,7 +1160,7 @@ const herd = [
     breed: "American Quarter Horse",
     brand: "{LS}",
     gender: "F",
-    origin: "Bred"
+    origin: "Bred",
     sire: "056",
     dam: "051",
     personality: "",
