@@ -398,7 +398,8 @@ const herd = [
     handling: "Elite",
     speed: "1+3/4/6",
     acceleration: "1+3/4/6",
-    availability: "✅",
+    customPrice: "Sold for $1200",
+    availability: "💸",
     coat: "Stable Coat"
   },
   { id: "021",
