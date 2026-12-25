@@ -943,7 +943,7 @@ const herd = [
     handling: "Heavy",
     speed: "2+0/5/6",
     acceleration: "1+0/4/5",
-    availability: "✅",
+    availability: "U+274c",
     img: "Ember(6).png", 
     gallery: ["Ember(6).png", "Ember(2).png", "Ember(3).png", 
       "Ember(4).png", "Ember(7).png", "Ember(8).png", 
