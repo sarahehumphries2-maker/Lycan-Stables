@@ -509,3 +509,10 @@
           <div class="price-tag">$140 <small>/ level</small></div>
           <ul>
             <li><strong>Skips the queue</strong> — moves straight to #1 priority in line</li>
+<script>
+    document.getElementById("lsNavToggleBtn").addEventListener("click", function () {
+    const nav = document.getElementById("lsNavLinks");
+    const isCollapsed = nav.classList.toggle("collapsed");
+    this.setAttribute("aria-expanded", !isCollapsed);
+  });
+</script>

@@ -627,6 +627,11 @@ document.querySelectorAll('input[name="foalTraining"]').forEach(radio => {
       copyOrderBtn.textContent = 'Copied to Clipboard!';
       setTimeout(() => { copyOrderBtn.textContent = 'Copy Discord Order Form'; }, 2000);
     });
+    document.getElementById("lsNavToggleBtn").addEventListener("click", function () {
+    const nav = document.getElementById("lsNavLinks");
+    const isCollapsed = nav.classList.toggle("collapsed");
+    this.setAttribute("aria-expanded", !isCollapsed);
+  });
   </script>
 </body>
 </html>

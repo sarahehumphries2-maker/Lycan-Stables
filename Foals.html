@@ -941,6 +941,11 @@
           }
         });
       })();
+      document.getElementById("lsNavToggleBtn").addEventListener("click", function () {
+    const nav = document.getElementById("lsNavLinks");
+    const isCollapsed = nav.classList.toggle("collapsed");
+    this.setAttribute("aria-expanded", !isCollapsed);
+  });
   </script>
 </body>
 </html>
