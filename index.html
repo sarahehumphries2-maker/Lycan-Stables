@@ -12,77 +12,96 @@
         margin: 0;
     }
     /* 2-inch top banner */
-    /* ==========================================
-   CLEAN COLLAPSIBLE TOP BANNER (YOUR THEME)
-   ========================================== */
 /* ==========================================
    LYCAN STABLES HEADER & COLLAPSIBLE NAV
    ========================================== */
-.ls-header {
-  background-color: #1b1b1b;
-  border-bottom: 2px solid #d9262e;
-  padding: 1rem 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+/* ==========================================
+   EXACT CSS FOR YOUR <header class="top-banner">
+   ========================================== */
+.top-banner {
+    min-height: 96px;
+    height: auto;
+    background-color: #1f1f1f;
+    border-bottom: 2px solid #780000;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 30px;
 }
 
-.ls-brand-logo {
-  font-size: 1.4rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  color: #f4f4f4;
-  text-decoration: none;
+.top-banner .logo {
+    height: 75px;
+    width: auto;
+    border-radius: 8px;
 }
 
-.ls-brand-logo span {
-  color: #d9262e;
+.top-banner h1 {
+    margin: 0;
+    font-family: Brush Script MT, Segoe Script, cursive;
+    font-size: 46px;
+    font-weight: normal;
+    animation: textColorShift 12s infinite alternate ease-in-out;
 }
 
+@keyframes textColorShift {
+    0% { color: #780000; }
+    20% { color: red; }
+    40% { color: #c77dff; }
+    60% { color: #4895ef; }
+    80% { color: #00b4d8; }
+    100% { color: #72efdd; }
+}
+
+/* ☰ Menu Button on the Right */
 .ls-nav-toggle {
-  background-color: #111111;
-  color: #f4f4f4;
-  border: 1px solid #d9262e;
-  border-radius: 6px;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
+    margin-left: auto;
+    background-color: #121212;
+    color: #f4f4f4;
+    border: 1px solid #d9262e;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
 }
 
 .ls-nav-toggle:hover {
-  background-color: #d9262e;
-  color: #ffffff;
+    background-color: #d9262e;
+    color: #ffffff;
 }
 
+/* Collapsible Navigation Links Row */
 .ls-nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-  align-items: center;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px 20px;
+    padding-top: 12px;
+    margin-top: 6px;
+    border-top: 1px solid #333333;
 }
 
 .ls-nav-links.collapsed {
-  display: none;
+    display: none;
 }
 
 .ls-nav-links a {
-  color: #b0b0b0;
-  text-decoration: none;
-  font-size: 0.92rem;
-  font-weight: 600;
-  transition: color 0.15s ease;
+    color: #b0b0b0;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: color 0.15s ease;
 }
 
 .ls-nav-links a:hover,
 .ls-nav-links a.active {
-  color: #d9262e;
+    color: #d9262e;
 }
             /* 1. Dimmed Full-Width Hero Banner with Text & Buttons Over Top */
     .hero-banner {
