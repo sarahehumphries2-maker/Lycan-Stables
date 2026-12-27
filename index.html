@@ -15,105 +15,74 @@
     /* ==========================================
    CLEAN COLLAPSIBLE TOP BANNER (YOUR THEME)
    ========================================== */
-.top-banner {
-    min-height: 96px;
-    height: auto;
-    background-color: #1f1f1f;
-    border-bottom: 2px solid #780000;
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 18px;
-    padding: 10px 30px;
-    position: relative;
+/* ==========================================
+   LYCAN STABLES HEADER & COLLAPSIBLE NAV
+   ========================================== */
+.ls-header {
+  background-color: #1b1b1b;
+  border-bottom: 2px solid #d9262e;
+  padding: 1rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.top-banner .logo {
-    height: 75px;
-    width: auto;
-    border-radius: 8px;
+.ls-brand-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #f4f4f4;
+  text-decoration: none;
 }
 
-.top-banner h1 {
-    margin: 0;
-    font-family: Brush Script MT, Segoe Script, cursive;
-    font-size: 46px;
-    font-weight: normal;
-    animation: textColorShift 12s infinite alternate ease-in-out;
+.ls-brand-logo span {
+  color: #d9262e;
 }
 
-@keyframes textColorShift {
-    0% { color: #780000; }
-    20% { color: red; }
-    40% { color: #c77dff; }
-    60% { color: #4895ef; }
-    80% { color: #00b4d8; }
-    100% { color: #72efdd; }
+.ls-nav-toggle {
+  background-color: #111111;
+  color: #f4f4f4;
+  border: 1px solid #d9262e;
+  border-radius: 6px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
 }
 
-/* Clean Menu Toggle Button on the Right */
-.menu-toggle-btn {
-    margin-left: auto;
-    background-color: #141414;
-    color: #ffffff;
-    border: 1px solid #780000;
-    border-radius: 6px;
-    padding: 10px 18px;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+.ls-nav-toggle:hover {
+  background-color: #d9262e;
+  color: #ffffff;
 }
 
-.menu-toggle-btn:hover {
-    background-color: #780000;
-    border-color: #ff3b3f;
+.ls-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: center;
 }
 
-/* Collapsible Drawer Underneath Banner */
-.nav-drawer {
-    background-color: #181818;
-    border-bottom: 2px solid #780000;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease-out;
+.ls-nav-links.collapsed {
+  display: none;
 }
 
-.nav-drawer.open {
-    max-height: 320px;
+.ls-nav-links a {
+  color: #b0b0b0;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
 }
 
-.nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px 24px;
-    padding: 16px 30px;
-    max-width: 100%;
-    margin: 0 auto;
-}
-
-.nav-links a {
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    padding: 6px 12px;
-    border-radius: 4px;
-    transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #4895ef;
-    background-color: #242424;
+.ls-nav-links a:hover,
+.ls-nav-links a.active {
+  color: #d9262e;
 }
             /* 1. Dimmed Full-Width Hero Banner with Text & Buttons Over Top */
     .hero-banner {
@@ -595,7 +564,10 @@
      <header class="top-banner">
         <img src="LYCAN.png" alt="Lycan Stables Logo" class="logo">
         <h1>Lycan Stables</h1>
-    <nav>
+        <button type="button" class="ls-nav-toggle" id="lsNavToggleBtn" aria-expanded="false" aria-controls="lsNavLinks">
+    &#9776; Menu
+  </button>
+    <nav class="ls-nav-links collapsed" id="lsNavLinks">
       <a href="index.html" class="active">Home</a>
       <a href="Catalogue.html">Catalogue</a>
       <a href="Horses For Sale.html">Horses For Sale</a>
@@ -768,6 +740,11 @@
 
         renderSpotlight(0);
       })();
+      document.getElementById("lsNavToggleBtn").addEventListener("click", function () {
+    const nav = document.getElementById("lsNavLinks");
+    const isCollapsed = nav.classList.toggle("collapsed");
+    this.setAttribute("aria-expanded", !isCollapsed);
+  });
     </script>
 </body>
 </html>
