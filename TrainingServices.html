@@ -12,38 +12,18 @@
         margin: 0;
     }
     /* 2-inch top banner */
+        /* === BANNER CSS START === */
     .top-banner {
         min-height: 96px;
         height: auto;
         background-color: #1f1f1f;
         border-bottom: 2px solid #780000;
         display: flex;
+        flex-wrap: wrap;
         justify-content: flex-start;
         align-items: center;
         gap: 18px;
         padding: 10px 30px;
-    }
-
-    .nav-links {
-        margin-left: auto;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 12px 20px;
-        max-width: 720px;
-    }
-
-    .nav-links a {
-        color: #ffffff;
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: bold;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-    }
-    .nav-links a:hover, 
-    .nav-links a.active {
-        color: #4895ef
     }
 
     .top-banner .logo {
@@ -51,6 +31,7 @@
         width: auto;
         border-radius: 8px;
     }
+
     .top-banner h1 {
         margin: 0;
         font-family: Brush Script MT, Segoe Script, cursive;
@@ -58,14 +39,64 @@
         font-weight: normal;
         animation: textColorShift 12s infinite alternate ease-in-out;
     }
-@keyframes textColorShift {
+
+    @keyframes textColorShift {
         0% { color: #780000; }
         20% { color: red; }
         40% { color: #c77dff; }
-        60% { color: #4895ef }
-        80% { color: #00b4d8 }
-        100% { color: #72efdd }
+        60% { color: #4895ef; }
+        80% { color: #00b4d8; }
+        100% { color: #72efdd; }
     }
+
+    .ls-nav-toggle {
+        margin-left: auto;
+        background-color: #121212;
+        color: #f4f4f4;
+        border: 1px solid #d9262e;
+        border-radius: 6px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+
+    .ls-nav-toggle:hover {
+        background-color: #d9262e;
+        color: #ffffff;
+    }
+
+    .ls-nav-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 12px 20px;
+        padding-top: 12px;
+        margin-top: 6px;
+        border-top: 1px solid #333333;
+    }
+
+    .ls-nav-links.collapsed {
+        display: none;
+    }
+
+    .ls-nav-links a {
+        color: #b0b0b0;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 600;
+        transition: color 0.15s ease;
+    }
+
+    .ls-nav-links a:hover,
+    .ls-nav-links a.active {
+        color: #d9262e;
+    }
+    /* === BANNER CSS END === */
     :root {
       --bg-dark: #111111;
       --bg-charcoal: #1b1b1b;
@@ -433,13 +464,16 @@
   <header class="top-banner">
         <img src="LYCAN.png" alt="Lycan Stables Logo" class="logo">
         <h1>Lycan Stables</h1>
-    <nav>
-      <a href="index.html">Home</a>
+        <button type="button" class="ls-nav-toggle" id="lsNavToggleBtn" aria-expanded="false" aria-controls="lsNavLinks">
+    &#9776; Menu
+  </button>
+    <nav class="ls-nav-links collapsed" id="lsNavLinks">
+      <a href="index.html" class="active">Home</a>
       <a href="Catalogue.html">Catalogue</a>
       <a href="Horses For Sale.html">Horses For Sale</a>
       <a href="Foals.html">Foals</a>
       <a href="BreedingPairs.html">Breeding Pairs</a>
-      <a href="TrainingServices.html" class="active">Training Service</a>
+      <a href="TrainingServices.html">Training Service</a>
       <a href="Ordering Info and Processes.html">Ordering Info</a>
     </nav>
   </header>
