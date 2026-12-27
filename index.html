@@ -12,60 +12,109 @@
         margin: 0;
     }
     /* 2-inch top banner */
-    .top-banner {
-        min-height: 96px;
-        height: auto;
-        background-color: #1f1f1f;
-        border-bottom: 2px solid #780000;
-        display: flex;
-        justify-content: flex-start;
-        align-items: center;
-        gap: 18px;
-        padding: 10px 30px;
-    }
+    /* ==========================================
+   CLEAN COLLAPSIBLE TOP BANNER (YOUR THEME)
+   ========================================== */
+.top-banner {
+    min-height: 96px;
+    height: auto;
+    background-color: #1f1f1f;
+    border-bottom: 2px solid #780000;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 18px;
+    padding: 10px 30px;
+    position: relative;
+}
 
-    .nav-links {
-        margin-left: auto;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 12px 20px;
-        max-width: 720px;
-    }
+.top-banner .logo {
+    height: 75px;
+    width: auto;
+    border-radius: 8px;
+}
 
-    .nav-links a {
-        color: #ffffff;
-        text-decoration: none;
-        font-size: 13px;
-        font-weight: bold;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-    }
-    .nav-links a:hover, 
-    .nav-links a.active {
-        color: #4895ef
-    }
+.top-banner h1 {
+    margin: 0;
+    font-family: Brush Script MT, Segoe Script, cursive;
+    font-size: 46px;
+    font-weight: normal;
+    animation: textColorShift 12s infinite alternate ease-in-out;
+}
 
-    .top-banner .logo {
-        height: 75px;
-        width: auto;
-        border-radius: 8px;
-    }
-    .top-banner h1 {
-        margin: 0;
-        font-family: Brush Script MT, Segoe Script, cursive;
-        font-size: 46px;
-        font-weight: normal;
-        animation: textColorShift 12s infinite alternate ease-in-out;
-    }
 @keyframes textColorShift {
-        0% { color: #780000; }
-        20% { color: red; }
-        40% { color: #c77dff; }
-        60% { color: #4895ef }
-        80% { color: #00b4d8 }
-        100% { color: #72efdd }
-        }
+    0% { color: #780000; }
+    20% { color: red; }
+    40% { color: #c77dff; }
+    60% { color: #4895ef; }
+    80% { color: #00b4d8; }
+    100% { color: #72efdd; }
+}
+
+/* Clean Menu Toggle Button on the Right */
+.menu-toggle-btn {
+    margin-left: auto;
+    background-color: #141414;
+    color: #ffffff;
+    border: 1px solid #780000;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-toggle-btn:hover {
+    background-color: #780000;
+    border-color: #ff3b3f;
+}
+
+/* Collapsible Drawer Underneath Banner */
+.nav-drawer {
+    background-color: #181818;
+    border-bottom: 2px solid #780000;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.nav-drawer.open {
+    max-height: 320px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 24px;
+    padding: 16px 30px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #4895ef;
+    background-color: #242424;
+}
             /* 1. Dimmed Full-Width Hero Banner with Text & Buttons Over Top */
     .hero-banner {
       position: relative;
