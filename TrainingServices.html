@@ -478,72 +478,183 @@
     </nav>
   </header>
 
-  <section class="hero">
-    <h1><span>Lycan Stables</span> Wrangler Training Service</h1>
-    <p>Dedicated hands-on bonding, handling, speed, and acceleration training run exclusively on our specialized Wrangler character—saving you time, effort, and in-game training expenses.</p>
-    <div class="slot-badge">Wrangler Training Slots: Open for Inquiries</div>
+    <section class="hero">
+    <h1><span>Ember Fangheart</span> — Wrangler Training Services</h1>
+    <p>Run exclusively by our Resident Trainer <strong>Ember Fangheart</strong> (Wrangler with the training XP boost) for faster bonding, handling, speed, and acceleration upgrades.</p>
+    <div class="slot-badge">5-Horse Cap Per Request • $0 Upfront (Pay on Pick-Up)</div>
   </section>
 
   <main class="container">
-        <!-- Service Tiers -->
-    <h2 class="section-title">Training Rates &amp; Tiers</h2>
+    <!-- 5 Training Options -->
+    <h2 class="section-title">Training Options &amp; Rates</h2>
     <div class="pricing-grid">
       <div class="service-card">
         <div>
-          <span class="tier-badge">Best Value • Standard Queue</span>
-          <h2>Standard Full-Bond Training</h2>
-          <div class="price-tag">$100 <small>/ level</small></div>
+          <span class="tier-badge">Option 1 • Most Popular</span>
+          <h2>Basic Training (Standard Queue)</h2>
+          <div class="price-tag">$100 <small>/ bar</small></div>
           <ul>
-            <li><strong>Full Bonding included</strong> at no extra charge before leveling stats</li>
-            <li>Applies equally to <strong>Handling, Speed &amp; Acceleration</strong> (100 XP/level)</li>
-            <li>Trained at peak Wrangler efficiency (40 XP/session)</li>
-            <li>Completed in standard queue order with progress updates</li>
+            <li><strong>Full Bonding INCLUDED</strong> at no extra charge</li>
+            <li>Applies equally to <strong>Speed, Accel &amp; Handling</strong></li>
+            <li>Trained faster with Ember's Wrangler XP boost</li>
+            <li>Completed in standard queue order</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="tier-badge">Option 2 • No Bonding Training</span>
+          <h2>Unbonded Training</h2>
+          <div class="price-tag">$120 <small>/ bar</small></div>
+          <ul>
+            <li>Avoids bonding training if you want to bond your horse yourself</li>
+            <li>Covers extra session cost &amp; time from lower bonding XP</li>
+            <li>Applies equally to <strong>Speed, Accel &amp; Handling</strong></li>
+            <li><em>Passive bonding gains during training are never charged extra</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="tier-badge">Option 3 • Pre-Bonded Discount</span>
+          <h2>Fully Bonded Training</h2>
+          <div class="price-tag">$80 <small>/ bar</small></div>
+          <ul>
+            <li>Discounted rate when your horse arrives <strong>already at max bond</strong></li>
+            <li>Applies equally to <strong>Speed, Accel &amp; Handling</strong></li>
+            <li>Fastest session turnaround at full Wrangler XP</li>
+            <li>Completed in standard queue order</li>
           </ul>
         </div>
       </div>
 
       <div class="service-card rush-card">
         <div>
-          <span class="tier-badge">First In Line • Express / Unbonded</span>
-          <h2>Priority Rush / No-Bonding Tier</h2>
-          <div class="price-tag">$140 <small>/ level</small></div>
+          <span class="tier-badge">Option 4 • #1 Queue Priority</span>
+          <h2>Priority Rush Training</h2>
+          <div class="price-tag">$140 <small>/ bar</small></div>
           <ul>
-            <li><strong>Skips the queue</strong> — moves straight to #1 priority in line</li>
-            <li>Covers rush turnaround <strong>with or without full bonding</strong></li>
-            <li>Ideal if you want stats leveled without bonding first (higher session cost)</li>
-            <li>Applies equally to <strong>Handling, Speed &amp; Acceleration</strong></li>
+            <li><strong>Sends you straight to the top of the queue</strong></li>
+            <li>Quicker turnaround rate for urgent sales or auctions</li>
+            <li><strong>Full Bonding INCLUDED</strong> in the price</li>
+            <li>Applies equally to <strong>Speed, Accel &amp; Handling</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div>
+          <span class="tier-badge">Option 5 • Custom Plan</span>
+          <h2>Custom Training Request</h2>
+          <div class="price-tag">Custom <small>Quote</small></div>
+          <ul>
+            <li>Anything not covered in Options 1–4</li>
+            <li>Bulk orders (over 5 horses) on a specific deadline</li>
+            <li>Partial bonding or mixed stat goals</li>
+            <li>Message us with your goals to work out a custom plan</li>
           </ul>
         </div>
       </div>
     </div>
 
-    <!-- Turnaround & Late Policy (Now cleanly BELOW the pricing cards) -->
+    <!-- Live Training Quote Calculator -->
+    <div class="calculator-box">
+      <h2 class="section-title">Training Quote Calculator</h2>
+      <p class="calc-desc">Select your training option (1–4) and enter the number of bars needed across Speed, Acceleration, and Handling to estimate your pick-up total.</p>
+
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="serviceTier">Training Method (Options 1–4)</label>
+          <select id="serviceTier" onchange="calculateTrainingQuote()">
+            <option value="100" selected>Option 1: Basic Training ($100/bar — Bond Included)</option>
+            <option value="120">Option 2: Unbonded Training ($120/bar — Avoids Bond)</option>
+            <option value="80">Option 3: Fully Bonded Discount ($80/bar — Arrives Max Bond)</option>
+            <option value="140">Option 4: Priority Rush ($140/bar — Top of Queue + Bond)</option>
+          </select>
+        </div>
+
+        <div class="calc-field">
+          <label for="speedLvls">Speed Bars Needed</label>
+          <input type="number" id="speedLvls" min="0" max="15" value="0" oninput="calculateTrainingQuote()" />
+        </div>
+
+        <div class="calc-field">
+          <label for="accelLvls">Acceleration Bars Needed</label>
+          <input type="number" id="accelLvls" min="0" max="15" value="0" oninput="calculateTrainingQuote()" />
+        </div>
+
+        <div class="calc-field">
+          <label for="handlingLvls">Handling Bars Needed</label>
+          <input type="number" id="handlingLvls" min="0" max="10" value="0" oninput="calculateTrainingQuote()" />
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-summary" id="calcSummary">0 total bars selected @ $100/bar</div>
+        <div class="calc-total" id="calcTotal">Estimated Pick-Up Total: $0</div>
+      </div>
+    </div>
+
+    <!-- Turnaround & Late Policy -->
     <div class="calculator-box">
       <h2 class="section-title">Turnaround &amp; Late Policy</h2>
       <div class="calc-grid">
         <div class="step-card">
           <span class="step-num">$50 / DAY OFF</span>
           <h3>Standard Late Credit (Large Orders)</h3>
-          <p>Every order receives an estimated finish date up front. If your horse isn't ready on time, you get <strong>$50 off per late day on large level orders (Over 5 Levels trained)</strong> (capped at 50% of the order total).</p>
+          <p>Every order receives an estimated finish date up front. If your horse isn't ready on time, you get <strong>$50 off per late day on large orders (Over 5 Bars trained)</strong> (capped at 50% of the order total).</p>
         </div>
         <div class="step-card">
           <span class="step-num">$25 / DAY OFF</span>
           <h3>Standard Late Credit (Small Orders)</h3>
-          <p>Every order receives an estimated finish date up front. If your horse isn't ready on time, you get <strong>$25 off per late day on small level orders (1–5 Levels trained)</strong> (capped at 50% of the order total).</p>
+          <p>Every order receives an estimated finish date up front. If your horse isn't ready on time, you get <strong>$25 off per late day on small orders (1–5 Bars trained)</strong> (capped at 50% of the order total).</p>
         </div>
         <div class="step-card">
           <span class="step-num">RUSH PROTECTION</span>
           <h3>Priority Rush Delay</h3>
-          <p>If a <strong>Priority Rush ($140/lvl)</strong> order runs past its promised finish date, your rate automatically drops to the <strong>Standard $100/lvl</strong> rate plus your applicable daily late credit.</p>
+          <p>If a <strong>Priority Rush ($140/bar)</strong> order runs past its promised finish date, your rate automatically drops to the <strong>Basic $100/bar</strong> rate plus your applicable daily late credit.</p>
         </div>
         <div class="step-card">
           <span class="step-num">FAIR &amp; CLEAR</span>
           <h3>Pickup &amp; Early Release</h3>
-          <p>The late clock stops as soon as we message you for pickup. If an unexpected delay comes up early, you can also pick up your horse as-is and pay only for completed levels.</p>
+          <p>The late clock stops as soon as we message you for pickup. If an unexpected delay comes up early, you can also pick up your horse as-is and pay only for completed bars.</p>
         </div>
       </div>
     </div>
-</main>
+
+    <!-- Acknowledgements & How It Works -->
+    <h2 class="section-title">How Training &amp; Pick-Up Works</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">CAPACITY</span>
+        <h3>5-Horse Request Cap</h3>
+        <p>To keep things fair across multiple players (45-horse total stable cap), requests are capped at <strong>5 horses per order</strong> unless arranged in advance via DMs.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">STEP 1</span>
+        <h3>Submit Request Format</h3>
+        <p>Send your Character Name, Horse Name(s) &amp; Brand (or username if unbranded), stats screenshot/levels, and chosen Option (1–5).</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">STEP 2</span>
+        <h3>Ember Trains Your Horse</h3>
+        <p>Transfer your horse to <strong>Ember Fangheart</strong> in-game. We train your requested bars and send progress updates along the way.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">PAY ON PICK-UP</span>
+        <h3>$0 Upfront • Optional Tips</h3>
+        <p><strong>No charge upfront</strong> — full payment is due upon pick-up of your trained horse(s). Tips are 100% optional and always appreciated!</p>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2>Ready to Book with Ember Fangheart?</h2>
+      <p>Check our ordering processes or copy our request format to claim your training slot today.</p>
+      <a href="Ordering Info and Processes.html" class="cta-btn">View Ordering Info &amp; Request Format</a>
+    </div>
+  </main>
 <script>
     document.getElementById("lsNavToggleBtn").addEventListener("click", function () {
     const nav = document.getElementById("lsNavLinks");
