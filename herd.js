@@ -1345,14 +1345,14 @@ const PRICING_CONFIG = {
   // Handling tier add-on (matches horse.handling or horse.handing)
   handling: {
     "Heavy": 0,
-    "Standard": 25,
-    "Race": 50,
-    "Elite": 75
+    "Standard": 30,
+    "Race": 60,
+    "Elite": 90
   },
 
   // Speed & Acceleration yellow bar pricing (+25 per bar, +115 per 5-bar bundle)
-  perYellowBar: 25,
-  fiveBarBundlePrice: 115
+  perYellowBar: 30,
+  fiveBarBundlePrice: 140
 };
 
 function countYellowBars(statStr) {
