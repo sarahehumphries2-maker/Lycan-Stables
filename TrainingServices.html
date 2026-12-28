@@ -661,4 +661,18 @@
     const isCollapsed = nav.classList.toggle("collapsed");
     this.setAttribute("aria-expanded", !isCollapsed);
   });
+  function calculateTrainingQuote() {
+      const rate = Number(document.getElementById("serviceTier").value) || 100;
+      const handling = Math.max(0, Number(document.getElementById("handlingLvls").value) || 0);
+      const speed = Math.max(0, Number(document.getElementById("speedLvls").value) || 0);
+      const accel = Math.max(0, Number(document.getElementById("accelLvls").value) || 0);
+
+      const totalBars = handling + speed + accel;
+      const totalCost = totalBars * rate;
+
+      document.getElementById("calcSummary").textContent =
+        `${totalBars} total bar${totalBars === 1 ? "" : "s"} (${speed} Speed, ${accel} Accel, ${handling} Handling) @ $${rate}/bar`;
+      document.getElementById("calcTotal").textContent =
+        `Estimated Pick-Up Total: $${totalCost.toLocaleString()}`;
+    }
 </script>
