@@ -656,23 +656,42 @@
     </div>
   </main>
 <script>
-    document.getElementById("lsNavToggleBtn").addEventListener("click", function () {
-    const nav = document.getElementById("lsNavLinks");
-    const isCollapsed = nav.classList.toggle("collapsed");
+  document.getElementById("lsNavToggleBtn").addEventListener("click", function () {
+    var nav = document.getElementById("lsNavLinks");
+    var isCollapsed = nav.classList.toggle("collapsed");
     this.setAttribute("aria-expanded", !isCollapsed);
   });
+
   function calculateTrainingQuote() {
-      const rate = Number(document.getElementById("serviceTier").value) || 100;
-      const handling = Math.max(0, Number(document.getElementById("handlingLvls").value) || 0);
-      const speed = Math.max(0, Number(document.getElementById("speedLvls").value) || 0);
-      const accel = Math.max(0, Number(document.getElementById("accelLvls").value) || 0);
+    var tierEl = document.getElementById("serviceTier");
+    var speedEl = document.getElementById("speedLvls");
+    var accelEl = document.getElementById("accelLvls");
+    var handlingEl = document.getElementById("handlingLvls");
+    var summaryEl = document.getElementById("calcSummary");
+    var totalEl = document.getElementById("calcTotal");
 
-      const totalBars = handling + speed + accel;
-      const totalCost = totalBars * rate;
+    if (!tierEl || !speedEl || !accelEl || !handlingEl) return;
 
-      document.getElementById("calcSummary").textContent =
-        `${totalBars} total bar${totalBars === 1 ? "" : "s"} (${speed} Speed, ${accel} Accel, ${handling} Handling) @ $${rate}/bar`;
-      document.getElementById("calcTotal").textContent =
-        `Estimated Pick-Up Total: $${totalCost.toLocaleString()}`;
+    var rate = Number(tierEl.value) || 100;
+    var speed = Math.max(0, Number(speedEl.value) || 0);
+    var accel = Math.max(0, Number(accelEl.value) || 0);
+    var handling = Math.max(0, Number(handlingEl.value) || 0);
+
+    var totalBars = speed + accel + handling;
+    var totalCost = totalBars * rate;
+    var barLabel = totalBars === 1 ? "bar" : "bars";
+
+    summaryEl.textContent = totalBars + " total " + barLabel + " selected (" + speed + " Speed, " + accel + " Accel, " + handling + " Handling) @ $" + rate + "/bar";
+    totalEl.textContent = "Estimated Pick-Up Total: $" + totalCost.toLocaleString();
+  }
+
+  ["serviceTier", "speedLvls", "accelLvls", "handlingLvls"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", calculateTrainingQuote);
+      el.addEventListener("change", calculateTrainingQuote);
     }
+  });
+
+  calculateTrainingQuote();
 </script>
