@@ -596,6 +596,17 @@
         <div class="calc-total" id="calcTotal">Estimated Pick-Up Total: $0</div>
       </div>
     </div>
+    <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #333333;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem;">
+          <label for="discordRequestOutput" style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #ff5c63;">
+            Ready-to-Copy Discord Request Form
+          </label>
+          <button type="button" id="copyDiscordBtn" class="cta-btn" style="padding: 0.45rem 1rem; font-size: 0.8rem; border: none; cursor: pointer;" onclick="copyDiscordRequest()">
+            Copy for Discord
+          </button>
+        </div>
+        <textarea id="discordRequestOutput" readonly rows="10" style="width: 100%; background: #111111; color: #f4f4f4; border: 1px solid #444444; border-radius: 6px; padding: 0.85rem; font-family: Consolas, monospace; font-size: 0.88rem; line-height: 1.5; resize: vertical;"></textarea>
+      </div>
 
     <!-- Turnaround & Late Policy -->
     <div class="calculator-box">
@@ -669,10 +680,12 @@
     var handlingEl = document.getElementById("handlingLvls");
     var summaryEl = document.getElementById("calcSummary");
     var totalEl = document.getElementById("calcTotal");
+    var discordBox = document.getElementById("discordRequestOutput");
 
     if (!tierEl || !speedEl || !accelEl || !handlingEl) return;
 
     var rate = Number(tierEl.value) || 100;
+    var optionLabel = tierEl.options[tierEl.selectedIndex].text.split(" (")[0];
     var speed = Math.max(0, Number(speedEl.value) || 0);
     var accel = Math.max(0, Number(accelEl.value) || 0);
     var handling = Math.max(0, Number(handlingEl.value) || 0);
@@ -683,6 +696,41 @@
 
     summaryEl.textContent = totalBars + " total " + barLabel + " selected (" + speed + " Speed, " + accel + " Accel, " + handling + " Handling) @ $" + rate + "/bar";
     totalEl.textContent = "Estimated Pick-Up Total: $" + totalCost.toLocaleString();
+
+    if (discordBox) {
+      discordBox.value =
+        "**{LS} Training Request**\n" +
+        "Character Name: \n" +
+        "Number of Horses: 1\n" +
+        "Horse Name(s): \n" +
+        "Horse Brand: \n" +
+        "Method of Training: " + optionLabel + " ($" + rate + "/bar)\n" +
+        "Bars Needed: " + speed + " Speed | " + accel + " Accel | " + handling + " Handling (" + totalBars + " total " + barLabel + ")\n" +
+        "Estimated Pick-Up Total: $" + totalCost.toLocaleString() + "\n" +
+        "Needed By (Optional): ";
+    }
+  }
+
+  function copyDiscordRequest() {
+    var discordBox = document.getElementById("discordRequestOutput");
+    var btn = document.getElementById("copyDiscordBtn");
+    if (!discordBox) return;
+
+    discordBox.select();
+    discordBox.setSelectionRange(0, 99999);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(discordBox.value);
+    } else {
+      document.execCommand("copy");
+    }
+
+    if (btn) {
+      btn.textContent = "Copied!";
+      setTimeout(function () {
+        btn.textContent = "Copy for Discord";
+      }, 2000);
+    }
   }
 
   ["serviceTier", "speedLvls", "accelLvls", "handlingLvls"].forEach(function (id) {
@@ -695,3 +743,4 @@
 
   calculateTrainingQuote();
 </script>
+
